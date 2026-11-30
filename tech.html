@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
 <title>技术交流 · 山西省标识行业协会</title>
 <style>
 /* ============ DESIGN TOKENS（与首页完全一致） ============ */
@@ -31,7 +32,7 @@ ul,ol{list-style:none}
 .header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:14px}
 .logo{width:70px;height:70px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.logo img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+.logo img{width:100%;height:100%;display:block;object-fit:contain;filter:none}
 .brand .cn{font-size:22px;font-weight:700;color:#fff;letter-spacing:2px;line-height:1.2;text-shadow:0 2px 10px rgba(3,18,40,.35)}
 .brand .en{display:block;font-family:Georgia,serif;font-size:9.5px;letter-spacing:2.2px;color:rgba(227,198,142,.92);margin-top:5px}
 .nav{display:flex;align-items:center;gap:42px}
@@ -206,6 +207,85 @@ body.static-export .side-nav{position:absolute;top:500px;transform:none;height:1
 body.static-export .sn-body{opacity:1;transform:translateY(-50%);pointer-events:auto}
 body.static-export .sn-fab{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ============================================================
+   响应式适配（移动端 / 平板）— 由 WorkBuddy 注入
+   桌面端 (>1024px) 保持原 1920 设计不变
+   ============================================================ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img{max-width:100%;height:auto}
+
+/* ---------- 平板：≤1024px ---------- */
+@media (max-width:1024px){
+  .page{width:100%!important;overflow:hidden}
+  .wrap{width:calc(100% - 48px)!important;max-width:100%!important}
+  .header{height:auto;min-height:72px;position:relative;background:rgba(14,47,92,.94)}
+  .header .wrap{flex-wrap:wrap;gap:12px;padding:12px 0}
+  .brand{gap:10px}
+  .brand .cn{font-size:18px}
+  .brand .en{font-size:8px}
+  .logo{width:54px;height:54px}
+  .nav{gap:18px;flex-wrap:wrap;justify-content:center;width:100%}
+  .nav a{font-size:13px;padding:8px 0}
+  .nav a:after{bottom:2px}
+  /* 内页双栏改单栏 */
+  .body-layout{grid-template-columns:1fr!important;gap:28px!important}
+  .art-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .article-head h1{font-size:30px}
+  .article-main{padding:32px 28px}
+  .side-nav{display:none!important}
+  /* 首页板块栅格降列 */
+  .dyn-grid,.nf-wrap,.tech-grid,.mem-grid,.pub-grid,.f-info{grid-template-columns:repeat(2,1fr)!important}
+}
+
+/* ---------- 手机：≤640px ---------- */
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)!important}
+  .header{position:relative}
+  .header .wrap{padding:10px 0;gap:8px}
+  .brand{width:100%;justify-content:center;text-align:center}
+  .brand .cn{font-size:16px;letter-spacing:1px}
+  .brand .en{font-size:7px;letter-spacing:1px}
+  .logo{width:46px;height:46px}
+  .nav{width:100%;gap:10px 16px;justify-content:center;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;
+       padding:6px 0 10px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{font-size:12.5px;white-space:nowrap;letter-spacing:.5px;padding:6px 0}
+  .nav a:after{bottom:0}
+  /* 标题/正文缩放 */
+  .article-head{padding-top:0}
+  .article-head .wrap{padding:28px 0 32px}
+  .article-head h1{font-size:22px;line-height:1.5;letter-spacing:1px}
+  .ah-meta{gap:12px;flex-wrap:wrap;font-size:10px}
+  .crumb{font-size:10px;flex-wrap:wrap;gap:6px}
+  .article-main{padding:24px 18px}
+  .lead{font-size:15px;line-height:1.9}
+  .art-h{font-size:18px;margin:28px 0 14px}
+  .art-p{font-size:14px;line-height:1.9}
+  .cover img{aspect-ratio:16/10}
+  .fact-strip{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+  .fact-strip b{font-size:16px}
+  .pager{flex-direction:column;gap:12px}
+  .pager a{width:100%;text-align:center}
+  .art-side{grid-template-columns:1fr}
+  /* 首页板块单列 */
+  .dyn-grid,.nf-wrap,.nf-main,.tech-grid,.mem-grid,.pub-grid,.f-info,.f-links{grid-template-columns:1fr!important}
+  .nf-left,.nf-list{min-width:0}
+  .mem-grid{grid-template-columns:repeat(2,1fr)!important}
+  .mem img{width:100%;height:auto;object-fit:contain}
+  .chead h2{font-size:22px}
+  .chead .en{font-size:11px}
+  .wm{font-size:48px!important;opacity:.35}
+  .bg-art{display:none!important}
+  .more-link{font-size:12px}
+  /* footer */
+  .footer-main{flex-direction:column;gap:24px}
+  .f-brand,.f-info{width:100%}
+  .f-col,.f-qr{margin-bottom:18px}
+  .f-bottom{flex-direction:column;gap:8px;text-align:center;font-size:10px}
+  /* 官网按钮 */
+  .official-site{padding:12px 18px;font-size:13px;width:100%;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -215,7 +295,7 @@ body.static-export .sn-fab{display:none}
   <header class="header">
     <div class="wrap">
       <a class="brand" href="index_gradient.html">
-        <span class="logo"><img src="assets/logo_mark_blue.png" alt="协会标志"></span>
+        <span class="logo"><img src="assets/logo_association_vertical.png" alt="山西省标识行业协会"></span>
         <span><span class="cn">山西省标识行业协会</span><span class="en">SHANXI SIGNAGE ASSOCIATION</span></span>
       </a>
       <nav class="nav">

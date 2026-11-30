@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
 <title>李俊 · 会长 · 太原市天河标识有限公司 · 山西省标识行业协会</title>
 <style>
 /* ============ DESIGN TOKENS（与首页完全一致） ============ */
@@ -28,7 +29,7 @@ ul{list-style:none}
 .header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:14px}
 .logo{width:70px;height:70px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.logo img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+.logo img{width:100%;height:100%;display:block;object-fit:contain;filter:none}
 .brand .cn{font-size:22px;font-weight:700;color:#fff;letter-spacing:2px;line-height:1.2;text-shadow:0 2px 10px rgba(3,18,40,.35)}
 .brand .en{font-family:Georgia,serif;font-size:9.5px;letter-spacing:2.2px;color:rgba(227,198,142,.92);margin-top:5px}
 .nav{display:flex;align-items:center;gap:42px}
@@ -89,6 +90,14 @@ ul{list-style:none}
 .pull-quote span{display:block;font-family:Georgia,serif;font-size:10.5px;letter-spacing:2px;color:var(--muted);margin-top:12px}
 .art-tags{display:flex;gap:10px;margin-top:38px;padding-top:22px;border-top:1px solid rgba(30,90,168,.12)}
 .art-tags span{font-size:11.5px;color:var(--body);letter-spacing:1px;padding:6px 12px;border-radius:2px;background:rgba(30,90,168,.07)}
+
+/* ===== 会员官网按钮 ===== */
+.official-site{display:inline-flex;align-items:center;gap:10px;margin:6px 0 8px;padding:14px 26px;
+  background:linear-gradient(135deg,#16407A,#2E72C0);color:#fff;font-size:14.5px;font-weight:600;letter-spacing:1px;
+  border-radius:3px;box-shadow:0 8px 22px rgba(22,64,122,.22);transition:transform .2s,box-shadow .2s}
+.official-site:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(22,64,122,.30)}
+.official-site .os-arrow{font-style:normal;font-size:17px;line-height:1}
+.official-site-note{font-size:12.5px;color:#8798AC;margin-left:12px;letter-spacing:.5px}
 .pager{display:flex;justify-content:space-between;gap:20px;margin-top:32px;padding-top:24px;border-top:1px dashed rgba(30,90,168,.16)}
 .pager a{flex:1;font-size:13px;color:var(--b-700);letter-spacing:.6px;line-height:1.6}
 .pager a:last-child{text-align:right}
@@ -169,6 +178,85 @@ body.static-export .side-nav{position:absolute;top:520px;transform:none;height:1
 body.static-export .sn-body{opacity:1;transform:translateY(-50%);pointer-events:auto}
 body.static-export .sn-fab{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ============================================================
+   响应式适配（移动端 / 平板）— 由 WorkBuddy 注入
+   桌面端 (>1024px) 保持原 1920 设计不变
+   ============================================================ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img{max-width:100%;height:auto}
+
+/* ---------- 平板：≤1024px ---------- */
+@media (max-width:1024px){
+  .page{width:100%!important;overflow:hidden}
+  .wrap{width:calc(100% - 48px)!important;max-width:100%!important}
+  .header{height:auto;min-height:72px;position:relative;background:rgba(14,47,92,.94)}
+  .header .wrap{flex-wrap:wrap;gap:12px;padding:12px 0}
+  .brand{gap:10px}
+  .brand .cn{font-size:18px}
+  .brand .en{font-size:8px}
+  .logo{width:54px;height:54px}
+  .nav{gap:18px;flex-wrap:wrap;justify-content:center;width:100%}
+  .nav a{font-size:13px;padding:8px 0}
+  .nav a:after{bottom:2px}
+  /* 内页双栏改单栏 */
+  .body-layout{grid-template-columns:1fr!important;gap:28px!important}
+  .art-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .article-head h1{font-size:30px}
+  .article-main{padding:32px 28px}
+  .side-nav{display:none!important}
+  /* 首页板块栅格降列 */
+  .dyn-grid,.nf-wrap,.tech-grid,.mem-grid,.pub-grid,.f-info{grid-template-columns:repeat(2,1fr)!important}
+}
+
+/* ---------- 手机：≤640px ---------- */
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)!important}
+  .header{position:relative}
+  .header .wrap{padding:10px 0;gap:8px}
+  .brand{width:100%;justify-content:center;text-align:center}
+  .brand .cn{font-size:16px;letter-spacing:1px}
+  .brand .en{font-size:7px;letter-spacing:1px}
+  .logo{width:46px;height:46px}
+  .nav{width:100%;gap:10px 16px;justify-content:center;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;
+       padding:6px 0 10px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{font-size:12.5px;white-space:nowrap;letter-spacing:.5px;padding:6px 0}
+  .nav a:after{bottom:0}
+  /* 标题/正文缩放 */
+  .article-head{padding-top:0}
+  .article-head .wrap{padding:28px 0 32px}
+  .article-head h1{font-size:22px;line-height:1.5;letter-spacing:1px}
+  .ah-meta{gap:12px;flex-wrap:wrap;font-size:10px}
+  .crumb{font-size:10px;flex-wrap:wrap;gap:6px}
+  .article-main{padding:24px 18px}
+  .lead{font-size:15px;line-height:1.9}
+  .art-h{font-size:18px;margin:28px 0 14px}
+  .art-p{font-size:14px;line-height:1.9}
+  .cover img{aspect-ratio:16/10}
+  .fact-strip{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+  .fact-strip b{font-size:16px}
+  .pager{flex-direction:column;gap:12px}
+  .pager a{width:100%;text-align:center}
+  .art-side{grid-template-columns:1fr}
+  /* 首页板块单列 */
+  .dyn-grid,.nf-wrap,.nf-main,.tech-grid,.mem-grid,.pub-grid,.f-info,.f-links{grid-template-columns:1fr!important}
+  .nf-left,.nf-list{min-width:0}
+  .mem-grid{grid-template-columns:repeat(2,1fr)!important}
+  .mem img{width:100%;height:auto;object-fit:contain}
+  .chead h2{font-size:22px}
+  .chead .en{font-size:11px}
+  .wm{font-size:48px!important;opacity:.35}
+  .bg-art{display:none!important}
+  .more-link{font-size:12px}
+  /* footer */
+  .footer-main{flex-direction:column;gap:24px}
+  .f-brand,.f-info{width:100%}
+  .f-col,.f-qr{margin-bottom:18px}
+  .f-bottom{flex-direction:column;gap:8px;text-align:center;font-size:10px}
+  /* 官网按钮 */
+  .official-site{padding:12px 18px;font-size:13px;width:100%;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -178,7 +266,7 @@ body.static-export .sn-fab{display:none}
   <header class="header">
     <div class="wrap">
       <a class="brand" href="index_gradient.html">
-        <span class="logo"><img src="assets/logo_mark_blue.png" alt="协会标志"></span>
+        <span class="logo"><img src="assets/logo_association_vertical.png" alt="山西省标识行业协会"></span>
         <span><span class="cn">山西省标识行业协会</span><span class="en">SHANXI SIGNAGE ASSOCIATION</span></span>
       </a>
       <nav class="nav">
@@ -214,7 +302,8 @@ body.static-export .sn-fab{display:none}
               <div class="cover-cap">协会领导资料图</div>
             </div>
           </figure>
-<p class="lead">李俊，现任山西省标识行业协会会长，任职企业为太原市天河标识有限公司。</p><div class="fact-strip"><div><b>会长<small></small></b><span>协会职务</span></div><div><b>天河标识<small></small></b><span>任职企业</span></div><div><b>01<small></small></b><span>领导班子序号</span></div></div><h2 class="art-h" id="sec1"><span class="hn">一</span>基本介绍</h2><p class="art-p">李俊，山西省标识行业协会会长，任职单位为太原市天河标识有限公司。</p><h2 class="art-h" id="sec2"><span class="hn">二</span>单位信息</h2><p class="art-p">企业名称：太原市天河标识有限公司。企业地址：太原市高新区长治路249号619室。</p><h2 class="art-h" id="sec3"><span class="hn">三</span>其他领导班子</h2><ul class="agenda"><li>雷 晶 · 秘书长</li><li>刘国耀 · 副秘书长</li><li>郭国立 · 执行会长</li></ul>
+<p class="lead">李俊，现任山西省标识行业协会会长，任职企业为太原市天河标识有限公司。</p><div class="fact-strip"><div><b>会长<small></small></b><span>协会职务</span></div><div><b>天河标识<small></small></b><span>任职企业</span></div><div><b>01<small></small></b><span>领导班子序号</span></div></div><h2 class="art-h" id="sec1"><span class="hn">一</span>基本介绍</h2><p class="art-p">李俊，山西省标识行业协会会长，任职单位为太原市天河标识有限公司。</p><h2 class="art-h" id="sec2"><span class="hn">二</span>单位信息</h2><p class="art-p">企业名称：太原市天河标识有限公司。企业地址：太原市高新区长治路249号619室。</p>
+          <div class="official-site-wrap"><a class="official-site" href="https://www.tianhe-sign.com" target="_blank" rel="noopener noreferrer">访问企业官网 <i class="os-arrow">↗</i></a></div><h2 class="art-h" id="sec3"><span class="hn">三</span>其他领导班子</h2><ul class="agenda"><li>雷 晶 · 秘书长</li><li>刘国耀 · 副秘书长</li><li>郭国立 · 执行会长</li></ul>
           <div class="art-tags"><span>协会领导</span><span>会长</span><span>会员风采</span></div>
           <div class="pager">
             <a href="people.html#leaders"><em>PREVIOUS</em>← 返回协会领导</a>
