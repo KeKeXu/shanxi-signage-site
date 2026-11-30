@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>会员风采 · 山西省标识行业协会</title>
+<style>
+:root{
+  --b-900:#0E2F5C; --b-800:#16407A; --b-700:#1E5AA8; --b-600:#2E72C0;
+  --b-500:#4A8FD8; --b-200:#C9DFF5; --b-100:#E8F1FC; --b-050:#F4F8FE;
+  --gold:#C79A4B; --gold-l:#E3C68E; --ink:#1B2C42; --body:#54677E; --muted:#8798AC;
+  --serif:"Source Han Serif SC","Noto Serif SC","STZhongsong","SimSun","Songti SC",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif;
+  --shadow-s:0 8px 24px rgba(18,58,110,.10), 0 2px 6px rgba(18,58,110,.05), inset 0 1px 0 rgba(255,255,255,.70);
+  --shadow-m:0 22px 50px rgba(18,58,110,.16), 0 6px 14px rgba(18,58,110,.08), inset 0 1px 0 rgba(255,255,255,.75);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#e8edf4}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+.page{width:1920px;margin:0 auto;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#F8FBFF 0%,#FFFFFF 18%,#F5F9FE 46%,#F0F6FD 74%,#EAF2FC 100%)}
+.wrap{width:1480px;margin:0 auto;position:relative}
+.bg-art{position:absolute;pointer-events:none;z-index:0;opacity:.28;background-position:center;background-repeat:no-repeat;background-size:contain;width:620px;height:560px;right:-50px;top:50px}
+.section-rule{height:1px;background:linear-gradient(90deg,transparent,rgba(30,90,168,.16) 18%,rgba(30,90,168,.18) 50%,rgba(30,90,168,.16) 82%,transparent);position:relative}
+.section-rule:after{content:'';position:absolute;left:50%;top:-4px;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:#F7FAFF;border:1px solid rgba(30,90,168,.26)}
+
+/* HEADER */
+.header{height:86px;background:transparent;position:absolute;left:0;right:0;top:0;z-index:20}
+.header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:70px;height:70px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.logo img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+.brand .cn{font-size:22px;font-weight:700;color:#fff;letter-spacing:2px;line-height:1.2;text-shadow:0 2px 10px rgba(3,18,40,.35)}
+.brand .en{display:block;font-family:Georgia,serif;font-size:9.5px;letter-spacing:2.2px;color:rgba(227,198,142,.92);margin-top:5px}
+.nav{display:flex;align-items:center;gap:38px}
+.nav a{font-size:15px;color:rgba(255,255,255,.82);letter-spacing:1.2px;position:relative;padding:30px 0;transition:color .2s}
+.nav a:after{content:'';position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--gold-l);border-radius:2px;transition:width .26s}
+.nav a:hover,.nav a.on{color:#fff;font-weight:700}
+.nav a:hover:after,.nav a.on:after{width:26px}
+
+/* HERO */
+.inner-hero{height:368px;position:relative;overflow:hidden;padding-top:86px;
+  background:linear-gradient(180deg,#111D49 0%,#1E2F6B 30%,#33479A 62%,#4A61B0 100%)}
+.ih-bg{position:absolute;inset:0;background:url('assets/hero-people.svg') right center/cover no-repeat;opacity:.95}
+.ih-tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,38,.94) 0%,rgba(18,28,70,.86) 26%,rgba(38,54,118,.50) 52%,rgba(72,94,170,.06) 76%,transparent 100%)}
+.ih-grid{position:absolute;inset:0;pointer-events:none;opacity:.09;
+  background-image:linear-gradient(30deg,rgba(180,195,240,.06) 1px,transparent 1px),linear-gradient(150deg,rgba(180,195,240,.06) 1px,transparent 1px);background-size:96px 96px}
+.ih-rule{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#EBCB8B 0%,rgba(235,203,139,.62) 34%,rgba(235,203,139,.10) 68%,transparent 100%)}
+.inner-hero .wrap{height:100%;position:relative;z-index:4;padding-top:46px}
+.crumb{display:flex;align-items:center;gap:11px;font-size:12px;letter-spacing:1.6px;color:rgba(255,255,255,.62)}
+.crumb a:hover{color:var(--gold-l)}
+.crumb i{font-style:normal;color:rgba(227,198,142,.75)}
+.ih-tag{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:2.4px;color:#EBCB8B;margin-top:26px}
+.ih-tag i{display:block;width:30px;height:2px;background:#EBCB8B}
+.inner-hero h1{font-family:var(--serif);font-size:52px;font-weight:700;color:#fff;letter-spacing:12px;margin-top:10px;line-height:1.2;text-shadow:0 3px 16px rgba(0,0,0,.4)}
+.inner-hero h1 em{font-style:normal;color:#F2DCA6}
+.ih-sub{font-size:13.5px;color:rgba(255,255,255,.84);letter-spacing:2px;margin-top:14px}
+.ih-meta{display:flex;gap:26px;margin-top:22px;font-family:Georgia,serif;font-size:11px;letter-spacing:1.4px;color:rgba(255,255,255,.6)}
+.ih-meta b{color:var(--gold-l);font-size:15px;margin-right:6px}
+
+/* 章节头 */
+.chapter{padding:82px 0 88px;position:relative}
+.ch-head{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:22px;padding-bottom:20px;border-bottom:2px solid var(--b-900);position:relative;z-index:2}
+.ch-no{font-family:Georgia,serif;font-size:52px;font-weight:700;color:rgba(199,154,75,.38);line-height:.86;letter-spacing:-3px;user-select:none;align-self:center}
+.ch-title b{display:block;font-family:var(--serif);font-size:27px;color:var(--b-900);letter-spacing:5px;line-height:1.2}
+.ch-title em{display:block;font-family:Georgia,serif;font-size:10.5px;font-style:normal;letter-spacing:3.2px;color:var(--gold);margin-top:9px}
+.ch-note{font-size:11.5px;color:var(--muted);letter-spacing:2px;padding-bottom:4px}
+
+/* 协会领导 */
+.leaders{background:linear-gradient(118deg,#FFFEFA 0%,#F8FBFF 60%,#EDF4FC 100%)}
+.leader-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px;position:relative;z-index:2}
+.leader-card{position:relative;background:rgba(255,255,255,.86);border:1px solid rgba(30,90,168,.08);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-s);transition:transform .3s,box-shadow .3s}
+.leader-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-m)}
+.lc-photo{height:248px;position:relative;overflow:hidden;background:linear-gradient(135deg,#DCE9F8,#B9D2EC)}
+.lc-photo img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block;transition:transform .6s}
+.leader-card:hover .lc-photo img{transform:scale(1.05)}
+.lc-avatar{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:88px;color:rgba(255,255,255,.86);background:linear-gradient(135deg,var(--b-700),var(--b-500))}
+.lc-role{position:absolute;left:16px;top:16px;z-index:3;background:var(--gold);color:#152B45;font-size:11px;font-weight:700;letter-spacing:2px;padding:7px 13px;border-radius:2px}
+.lc-no{position:absolute;right:16px;bottom:12px;z-index:3;font-family:Georgia,serif;font-size:34px;font-weight:700;color:rgba(255,255,255,.48);letter-spacing:-1px}
+.lc-body{padding:22px 22px 24px}
+.lc-body h4{font-family:var(--serif);font-size:22px;color:var(--b-900);letter-spacing:3px}
+.lc-title{font-size:12.5px;color:var(--b-700);line-height:1.65;margin-top:9px;letter-spacing:.4px}
+.lc-info{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(30,90,168,.14)}
+.lc-info div{display:flex;gap:10px;font-size:11.5px;color:var(--body);line-height:1.7;margin-top:5px}
+.lc-info b{color:var(--muted);font-weight:400;flex:0 0 30px}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;background:rgba(255,255,255,.78);border-radius:14px;box-shadow:var(--shadow-s);overflow:hidden;position:relative;z-index:2}
+.stat-strip .st{text-align:center;padding:28px 0;border-right:1px solid rgba(30,90,168,.10)}
+.stat-strip .st:last-child{border-right:0}
+.stat-strip b{font-family:Georgia,serif;font-size:38px;color:var(--b-800)}
+.stat-strip b small{font-size:14px;color:var(--gold);margin-left:4px;font-family:var(--sans)}
+.stat-strip span{display:block;font-size:12.5px;color:var(--muted);letter-spacing:2px;margin-top:8px}
+
+/* 会员单位 logo 墙 */
+.member-units{background:linear-gradient(118deg,#EEF5FD 0%,#E7F1FC 60%,#F6FAFF 100%)}
+.logo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px;position:relative;z-index:2}
+.logo-cell{height:112px;background:rgba(255,255,255,.90);border:1px solid rgba(30,90,168,.08);border-radius:10px;box-shadow:var(--shadow-s);display:flex;align-items:center;justify-content:center;padding:16px;transition:transform .25s,box-shadow .25s}
+.logo-cell:hover{transform:translateY(-4px);box-shadow:var(--shadow-m)}
+.logo-cell img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.logo-note{text-align:center;margin-top:26px;font-size:12px;color:var(--muted);letter-spacing:2px;position:relative;z-index:2}
+
+/* 会员活动 */
+.events{background:linear-gradient(118deg,#FFFEFA 0%,#F8FBFF 60%,#EDF4FC 100%)}
+.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;position:relative;z-index:2}
+.event-card{border-radius:14px;overflow:hidden;background:rgba(255,255,255,.86);border:1px solid rgba(30,90,168,.08);box-shadow:var(--shadow-s);transition:transform .3s,box-shadow .3s}
+.event-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-m)}
+.ev-pic{height:210px;overflow:hidden;background:#dce8f5;position:relative}
+.ev-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.event-card:hover .ev-pic img{transform:scale(1.05)}
+.ev-tag{position:absolute;left:16px;top:16px;z-index:3;background:rgba(255,255,255,.94);color:var(--b-800);font-size:10.5px;letter-spacing:1.6px;padding:6px 11px;border-radius:2px}
+.ev-body{padding:22px 22px 24px}
+.ev-body h4{font-size:16px;color:var(--b-900);line-height:1.6;letter-spacing:.4px}
+.ev-date{font-family:Georgia,serif;font-size:11px;color:var(--muted);letter-spacing:1.4px;margin-top:12px}
+
+/* FOOTER */
+.footer{background:radial-gradient(900px 380px at 78% 0%,rgba(90,150,225,.16),transparent 72%),linear-gradient(118deg,#0B2A4C 0%,#09233F 46%,#06172D 100%);color:rgba(255,255,255,.68);position:relative;overflow:hidden}
+.footer:before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(30deg,rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(150deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:88px 88px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%,#000);mask-image:linear-gradient(90deg,transparent,#000 42%,#000)}
+.f-top-rule{height:3px;position:relative;z-index:3;background:linear-gradient(90deg,#E3C68E 0%,rgba(227,198,142,.62) 34%,rgba(227,198,142,.10) 68%,transparent 100%)}
+.footer-main{padding:70px 0 52px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr);gap:88px;position:relative;z-index:2}
+.f-kicker{font-family:Georgia,serif;font-size:9.5px;letter-spacing:2.6px;color:rgba(227,198,142,.86)}
+.f-title{font-size:22px;font-weight:700;color:#fff;letter-spacing:3px;margin-top:7px}
+.f-since{font-family:Georgia,serif;font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.42);margin-top:6px}
+.f-info{display:grid;grid-template-columns:1fr 1.15fr .8fr;gap:44px}
+.f-col h4,.f-qr h4{font-size:12px;color:#E3C68E;letter-spacing:2.6px;margin-bottom:22px;position:relative;padding-bottom:12px}
+.f-col h4:after,.f-qr h4:after{content:'';position:absolute;left:0;bottom:0;width:42px;height:2px;background:linear-gradient(90deg,#E3C68E,rgba(227,198,142,.15))}
+.f-links{display:grid;grid-template-columns:1fr 1fr;gap:11px 18px}
+.f-links a{font-size:12.5px;color:rgba(255,255,255,.62);transition:color .2s,transform .2s}
+.f-links a:hover{color:#E3C68E;transform:translateX(3px)}
+.f-ct li{display:flex;gap:10px;font-size:12px;margin-bottom:12px;line-height:1.65;color:rgba(255,255,255,.62)}
+.f-ct li b{color:#E3C68E;font-weight:400;flex-shrink:0}
+.qr{width:94px;height:94px;background:#fff;border-radius:10px;padding:7px;margin:0 0 10px;box-shadow:0 10px 24px rgba(0,0,0,.24)}
+.qr img{width:100%;height:100%;object-fit:contain}
+.f-bottom{border-top:1px solid rgba(227,198,142,.22);padding:20px 0 24px;display:flex;align-items:center;gap:26px;font-size:11px;letter-spacing:1px;position:relative;z-index:2}
+.f-bottom .f-copy{color:rgba(255,255,255,.72)}
+.f-bottom .f-meta{color:rgba(255,255,255,.38);margin-left:auto}
+
+/* 右侧浮标 */
+.side-nav{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:80;width:148px;height:52px;transition:height .34s cubic-bezier(.22,.61,.36,1)}
+.sn-fab{position:absolute;right:0;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;border-radius:50%;
+  background:linear-gradient(135deg,#2E7BD6,#1B4E8C);cursor:pointer;z-index:6;padding:0;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(30,90,168,.42),inset 0 1px 0 rgba(255,255,255,.30);transition:opacity .26s ease,transform .3s ease}
+.sn-fab i{width:25px;height:25px;display:block;background:url('assets/member-logos/侧边栏索引图标_选中.png') center center/25px 25px no-repeat;filter:brightness(0) invert(1)}
+.sn-fab:after{content:'';position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(74,143,216,.55);animation:snPulse 2.4s ease-out infinite}
+@keyframes snPulse{0%{transform:scale(.86);opacity:.85}70%{transform:scale(1.4);opacity:0}100%{transform:scale(1.4);opacity:0}}
+.sn-body{position:absolute;right:0;top:50%;width:148px;display:flex;flex-direction:column;gap:14px;align-items:stretch;
+  transform:translateY(-50%) translateX(26px) scale(.94);transform-origin:right center;opacity:0;pointer-events:none;
+  transition:opacity .30s ease,transform .34s cubic-bezier(.22,.61,.36,1)}
+.side-nav:hover,.side-nav.open{height:190px}
+.side-nav:hover .sn-body,.side-nav.open .sn-body{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.side-nav:hover .sn-fab,.side-nav.open .sn-fab{opacity:0;transform:translateY(-50%) scale(.6);pointer-events:none}
+.sn-curve{position:absolute;left:0;top:0;width:148px;height:166px;overflow:visible;pointer-events:none;z-index:0}
+.sn-curve path{fill:none;stroke:rgba(74,143,216,.62);stroke-width:1.6;stroke-dasharray:4 6;stroke-linecap:round}
+.sn-item{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;color:#5F7188;cursor:pointer;text-decoration:none;white-space:nowrap;transition:color .25s;z-index:1}
+.sn-item .sn-txt{flex:1;text-align:center;font-size:12px;letter-spacing:1px;transition:all .25s;text-shadow:0 1px 8px rgba(255,255,255,.96),0 1px 3px rgba(255,255,255,.92)}
+.sn-item .sn-dot{flex:0 0 20px;width:20px;height:20px;display:block;background:url('assets/member-logos/侧边栏索引图标.png') center center/19px 19px no-repeat;transition:transform .28s,filter .28s}
+.sn-item:hover{color:var(--b-700)}
+.sn-item:hover .sn-txt{letter-spacing:1.6px}
+.sn-item:hover .sn-dot{transform:scale(1.12) rotate(22deg)}
+.sn-item.on{color:var(--b-700)}
+.sn-item.on .sn-txt{position:relative;color:#fff;font-weight:700;letter-spacing:1.4px;text-shadow:none;z-index:0}
+.sn-item.on .sn-txt:before{content:'';position:absolute;left:-5px;right:-5px;top:-7px;bottom:-7px;z-index:-1;background:linear-gradient(135deg,#2E7BD6 0%,#1B4E8C 100%);border-radius:15px;box-shadow:0 5px 14px rgba(30,90,168,.34),inset 0 1px 0 rgba(255,255,255,.28)}
+.sn-item.on .sn-dot{filter:drop-shadow(0 0 6px rgba(74,143,216,.55));background-image:url('assets/member-logos/侧边栏索引图标_选中.png');background-size:21px 21px;transform:none}
+body.static-export .side-nav{position:absolute;top:620px;transform:none;height:190px}
+body.static-export .sn-body{opacity:1;transform:translateY(-50%);pointer-events:auto}
+body.static-export .sn-fab{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="index_gradient.html">
+        <span class="logo"><img src="assets/logo_mark_blue.png" alt="协会标志"></span>
+        <span><span class="cn">山西省标识行业协会</span><span class="en">SHANXI SIGNAGE ASSOCIATION</span></span>
+      </a>
+      <nav class="nav">
+        <a href="index_gradient.html">首页</a>
+        <a href="about.html">协会概况</a>
+        <a href="member.html">会员服务</a>
+        <a href="news.html">新闻动态</a>
+        <a href="tech.html">技术交流</a>
+        <a class="on" href="people.html">会员风采</a>
+        <a href="contact.html">联系我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="inner-hero" id="top">
+    <div class="ih-bg"></div><div class="ih-tint"></div><div class="ih-grid"></div><div class="ih-rule"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="index_gradient.html">首页</a><i>/</i><span>会员风采</span></div>
+      <div class="ih-tag"><i></i><span>MEMBER PROFILE</span></div>
+      <h1>会员<em>风采</em></h1>
+      <div class="ih-sub">协会领导与优秀会员单位代表，凝聚行业力量，共绘标识新图景。</div>
+    </div>
+  </section>
+
+  <section class="chapter leaders" id="leaders">
+    <div class="bg-art" style="background-image:url('assets/patterns/art-geometry.svg')"></div>
+    <div class="wrap">
+      <div class="ch-head">
+        <div class="ch-no">01</div>
+        <div class="ch-title"><b>协会领导</b><em>ASSOCIATION LEADERS</em></div>
+        <div class="ch-note">协会领导与秘书处成员</div>
+      </div>
+      <div class="leader-grid">
+        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_lijun.jpg" alt="李俊"><span class="lc-role">会长</span><span class="lc-no">01</span></div><div class="lc-body"><h4>李 俊</h4><div class="lc-title">会长 · 太原市天河标识有限公司</div><div class="lc-info"><div><b>企业</b><span>太原市天河标识有限公司</span></div><div><b>地址</b><span>太原市高新区长治路249号619室</span></div></div></div></div>
+        <div class="leader-card"><div class="lc-photo"><div class="lc-avatar">雷</div><span class="lc-role">秘书长</span><span class="lc-no">02</span></div><div class="lc-body"><h4>雷 晶</h4><div class="lc-title">秘书长 · 山西省标识行业协会秘书处</div><div class="lc-info"><div><b>企业</b><span>山西省标识行业协会秘书处</span></div><div><b>地址</b><span>太原市迎泽区迎东广告园3号楼104室</span></div></div></div></div>
+        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_liuguoyao.jpg" alt="刘国耀"><span class="lc-role">副秘书长</span><span class="lc-no">03</span></div><div class="lc-body"><h4>刘国耀</h4><div class="lc-title">副秘书长 · 太原市迎泽区国华电子器材经销部</div><div class="lc-info"><div><b>企业</b><span>国华电子器材经销部</span></div><div><b>地址</b><span>太原市迎泽区新建路42号-7</span></div></div></div></div>
+        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_guoguoli.jpg" alt="郭国立"><span class="lc-role">执行会长</span><span class="lc-no">04</span></div><div class="lc-body"><h4>郭国立</h4><div class="lc-title">执行会长 · 太原市泰和国力广告有限公司</div><div class="lc-info"><div><b>企业</b><span>太原市泰和国力广告有限公司</span></div><div><b>地址</b><span>太原市小店区亲贤北街茂业天地三号楼</span></div></div></div></div>
+        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_linzhu.jpg" alt="林柱"><span class="lc-role">副会长</span><span class="lc-no">05</span></div><div class="lc-body"><h4>林 柱</h4><div class="lc-title">副会长 · 山西典亮科技有限公司</div><div class="lc-info"><div><b>企业</b><span>山西典亮科技有限公司</span></div><div><b>地址</b><span>太原市迎泽区建设南路73号中正悦湾</span></div></div></div></div>
+        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_guohailong.jpg" alt="郭海龙"><span class="lc-role">副会长</span><span class="lc-no">06</span></div><div class="lc-body"><h4>郭海龙</h4><div class="lc-title">副会长 · 山西极目标识设计制作股份有限公司</div><div class="lc-info"><div><b>企业</b><span>山西极目标识设计制作股份有限公司</span></div><div><b>地址</b><span>临汾市秦蜀路40号</span></div></div></div></div>
+        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_zhengwenjun.jpg" alt="郑文君"><span class="lc-role">副会长</span><span class="lc-no">07</span></div><div class="lc-body"><h4>郑文君</h4><div class="lc-title">副会长 · 阳泉正是电器有限公司</div><div class="lc-info"><div><b>企业</b><span>阳泉正是电器有限公司</span></div><div><b>地址</b><span>阳泉市城区晋东化工厂内</span></div></div></div></div>
+        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_pengzhilin.jpg" alt="彭支林"><span class="lc-role">副会长</span><span class="lc-no">08</span></div><div class="lc-body"><h4>彭支林</h4><div class="lc-title">副会长 · 太原市森奥标识设计制作有限公司</div><div class="lc-info"><div><b>企业</b><span>太原市森奥标识设计制作有限公司</span></div><div><b>地址</b><span>太原市小店区体育路亲贤苑1号楼</span></div></div></div></div>
+      </div>
+      <div class="stat-strip">
+        <div class="st"><b>8<small>位</small></b><span>协会领导</span></div>
+        <div class="st"><b>121<small>家</small></b><span>会员单位</span></div>
+        <div class="st"><b>10<small>家</small></b><span>副会长单位</span></div>
+        <div class="st"><b>14<small>家</small></b><span>理事单位</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="section-rule"></div>
+
+  <section class="chapter member-units" id="units">
+    <div class="wrap">
+      <div class="ch-head">
+        <div class="ch-no">02</div>
+        <div class="ch-title"><b>会员单位</b><em>MEMBER UNITS</em></div>
+        <div class="ch-note">部分会员单位标识展示</div>
+      </div>
+      <div class="logo-grid" id="logoWall"></div>
+      <div class="logo-note">— 以上为部分会员单位展示（排名不分先后） —</div>
+    </div>
+  </section>
+  <div class="section-rule"></div>
+
+  <section class="chapter events" id="events">
+    <div class="wrap">
+      <div class="ch-head">
+        <div class="ch-no">03</div>
+        <div class="ch-title"><b>会员活动</b><em>MEMBER ACTIVITIES</em></div>
+        <div class="ch-note">交流 · 竞赛 · 公益</div>
+      </div>
+      <div class="event-grid">
+        <div class="event-card"><div class="ev-pic"><img src="assets/news/1-1Z312094620M5.jpg" alt="常务理事会议"><span class="ev-tag">协会会议</span></div><div class="ev-body"><h4>第一届第五次常务理事会议在太原召开</h4><div class="ev-date">2019-03-12</div></div></div>
+        <div class="event-card"><div class="ev-pic"><img src="assets/association_group.jpg" alt="职业技能大赛山西赛区"><span class="ev-tag">品牌活动</span></div><div class="ev-body"><h4>首届全国标识行业职业技能大赛山西赛区圆满成功</h4><div class="ev-date">2017-08-12</div></div></div>
+        <div class="event-card"><div class="ev-pic"><img src="assets/banner_landscape.jpg" alt="公益活动"><span class="ev-tag">公益活动</span></div><div class="ev-body"><h4>“关爱老人，走进敬老院”公益活动</h4><div class="ev-date">2017-12-27</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="f-top-rule"></div>
+    <div class="wrap footer-main">
+      <div class="f-brand"><div>
+        <div class="f-kicker">SHANXI SIGNAGE ASSOCIATION</div>
+        <div class="f-title">山西省标识行业协会</div>
+        <div class="f-since">EST. 2015 · TAIYUAN</div>
+      </div></div>
+      <div class="f-info">
+        <div class="f-col"><h4>快速导航</h4><div class="f-links"><a href="index_gradient.html">协会首页</a><a href="about.html">协会介绍</a><a href="news.html">新闻动态</a><a href="member.html">会员服务</a><a href="tech.html">技术交流</a><a href="people.html">会员风采</a><a href="contact.html">联系我们</a></div></div>
+        <div class="f-col"><h4>联系我们</h4><ul class="f-ct"><li><b>地址</b><span>山西省太原市小店区亲贤北街157号</span></li><li><b>电话</b><span>15383613821、15383613823</span></li><li><b>微信/QQ</b><span>2694870406</span></li><li><b>邮箱</b><span>2694870406@qq.com</span></li></ul></div>
+        <div class="f-qr"><h4>微信公众号</h4><div class="qr"><img src="assets/about_qrcode.png" alt="协会微信公众号二维码"></div></div>
+      </div>
+    </div>
+    <div class="wrap f-bottom"><span class="f-copy">© 2017 山西省标识行业协会 版权所有</span><span class="f-meta">会员风采 · Member Profile</span></div>
+  </footer>
+
+</div>
+
+<nav class="side-nav" aria-label="章节导航">
+  <button class="sn-fab" type="button" aria-label="展开章节导航"><i></i></button>
+  <div class="sn-body">
+    <svg class="sn-curve" viewBox="0 0 148 166" aria-hidden="true">
+      <path d="M10,8 C34,18 34,28 10,40 C-14,52 -14,62 10,74 C34,86 34,96 10,108 C-14,120 -14,130 10,142 C34,154 34,164 10,176"/>
+      <path d="M138,8 C114,18 114,28 138,40 C162,52 162,62 138,74 C114,86 114,96 138,108 C162,120 162,130 138,142 C114,154 114,164 138,176"/>
+    </svg>
+    <a class="sn-item on" href="#top"><i class="sn-dot"></i><span class="sn-txt">页面顶部</span><i class="sn-dot"></i></a>
+    <a class="sn-item" href="#leaders"><i class="sn-dot"></i><span class="sn-txt">协会领导</span><i class="sn-dot"></i></a>
+    <a class="sn-item" href="#units"><i class="sn-dot"></i><span class="sn-txt">会员单位</span><i class="sn-dot"></i></a>
+    <a class="sn-item" href="#events"><i class="sn-dot"></i><span class="sn-txt">会员活动</span><i class="sn-dot"></i></a>
+  </div>
+</nav>
+
+<script>
+if(location.search.indexOf('static')>=0) document.body.classList.add('static-export');
+
+var LOGOS=[
+ ['天河.jpg','太原市天河标识有限公司'],['森奥.jpg','太原市森奥标识设计制作有限公司'],['世纪品胜.jpg','山西世纪品盛广告有限公司'],
+ ['乾城广告.jpg','山西乾城广告装饰工程有限公司'],['介休天马.jpg','介休天马'],['东方.jpg','东方'],
+ ['太原市华太交通设施有限公司.jpg','太原市华太交通设施有限公司'],['太原市华通英豪标识设计制造有限公司.jpg','太原市华通英豪标识设计制造有限公司'],
+ ['山西大韵广告有限公司.jpg','山西大韵广告有限公司'],['山西恒祥文化传媒有限公司.jpg','山西恒祥文化传媒有限公司'],
+ ['山西泓名显示科技有限公司.jpg','山西泓名显示科技有限公司'],['山西黑马.jpg','山西黑马标识'],
+ ['阳泉正是.jpg','阳泉正是电器有限公司'],['阳泉大成广告有限公司.jpg','阳泉大成广告有限公司'],['阳泉银雨.jpg','阳泉银雨标识'],
+ ['忻州美尔策.jpg','忻州市美尔策广告有限公司'],['灵石县明达广告装饰有限公司.jpg','灵石县明达广告装饰有限公司'],['鑫立等.jpg','山西鑫立等广告喷印有限公司'],
+ ['长治焦点.jpg','长治市城区焦点广告设计部'],['鸿山.jpg','鸿山'],['鹏源.jpg','鹏源'],['义信利.jpg','山西义信利装饰工程有限公司'],
+ ['君悦文化.jpg','君悦文化'],['很牛标识.jpg','很牛标识'],['太原冰冰传媒有限公司.jpg','太原冰冰传媒有限公司'],
+ ['昂木.jpg','昂木'],['朔州市朔城区尚唯广告服务部.jpg','朔州市朔城区尚唯广告服务部'],['盛世烜垚.jpg','盛世烜垚'],
+ ['真迪.jpg','真迪'],['内蒙奔赴.jpg','内蒙奔赴'],['山西黑马标识.jpg','山西黑马标识'],['泓名显示.jpg','泓名显示'],
+ ['阳泉大禹致诚.jpg','阳泉大禹致诚'],['太原市万柏林区路艺久广告制作服务部.jpg','太原市万柏林区路艺久广告制作服务部']
+];
+document.getElementById('logoWall').innerHTML=LOGOS.map(function(l){
+  return '<div class="logo-cell"><img src="assets/member-logos/'+l[0]+'" alt="'+l[1]+'"></div>';
+}).join('');
+
+(function(){
+  var nav=document.querySelector('.side-nav'), items=[].slice.call(document.querySelectorAll('.sn-item'));
+  var ids=items.map(function(a){return a.getAttribute('href').slice(1)});
+  function activate(){
+    if(document.body.classList.contains('static-export')){items.forEach(function(a,i){a.classList.toggle('on',i===0)});return}
+    var y=window.pageYOffset+window.innerHeight*.34, cur=0;
+    ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top+window.pageYOffset<=y)cur=i});
+    items.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  window.addEventListener('scroll',activate,{passive:true});activate();
+  items.forEach(function(a){a.addEventListener('click',function(e){
+    e.preventDefault();nav.classList.remove('open');
+    var t=document.querySelector(a.getAttribute('href'));
+    if(t)window.scrollTo({top:Math.round(t.getBoundingClientRect().top+window.pageYOffset-10),behavior:'smooth'});
+  })});
+  var fab=document.querySelector('.sn-fab');
+  fab.addEventListener('click',function(e){e.stopPropagation();nav.classList.toggle('open')});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))nav.classList.remove('open')});
+})();
+
+if(location.search.indexOf('extract')>=0) document.title='HEIGHT:'+document.body.scrollHeight;
+</script>
+</body>
+</html>
