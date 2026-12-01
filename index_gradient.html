@@ -465,6 +465,7 @@ img{max-width:100%;height:auto}
   .hero-in{width:100%!important;max-width:100%!important}
   .h-tag,.h-title,.h-sub{max-width:100%!important}
   .dyn-grid,.nf-wrap,.tech-grid,.pub-grid,.f-info{grid-template-columns:1fr!important}
+  .honor-grid,.tech-panel,.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
   .mem-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
           .article-head h1{font-size:24px}
   .article-main{padding:26px 20px}
@@ -498,6 +499,26 @@ img{max-width:100%;height:auto}
   .fact-strip b{font-size:15px}
   .art-side{grid-template-columns:1fr!important}
   .mem-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  /* 手机端四列卡片改两列并压缩尺寸，避免拥挤 */
+  .honor-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .honor-item{padding:12px 10px;gap:8px;flex-direction:column;text-align:center;align-items:center}
+  .honor-item .hi-ico{width:36px;height:36px}
+  .honor-item b{font-size:12.5px;letter-spacing:0}
+  .honor-item span{font-size:10px;line-height:1.4;margin-top:3px}
+  .tech-panel{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .tech-card{height:180px}
+  .tech-card .tc-cap{padding:32px 10px 10px}
+  .tech-card .tc-cap b{font-size:11.5px;line-height:1.45}
+  .tech-card .tc-date{font-size:11px}
+  .people-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .person{height:230px;border-radius:12px}
+  .person .p-avatar{width:56px;height:56px;font-size:24px}
+  .person .p-body{padding:10px;border-radius:0 0 12px 12px}
+  .person .p-body h4{font-size:13px}
+  .person .p-title{font-size:10px}
+  .person .p-info{margin-top:7px;padding-top:7px}
+  .person .p-info div{font-size:9.5px;gap:4px;line-height:1.5}
+  .person .p-role{font-size:9px;right:8px;top:8px;padding:4px 7px}
   .wm{font-size:40px!important;opacity:.3}
   .more-link{font-size:11px}
   .chead h2{font-size:20px}
