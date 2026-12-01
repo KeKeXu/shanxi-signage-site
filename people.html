@@ -301,6 +301,23 @@ img{max-width:100%;height:auto}
 @media (max-width:640px){
   .menu-toggle{width:38px;height:36px}
 }
+
+/* ===== 响应式补全 v5：手机端多列网格降列（纯 CSS3） ===== */
+@media (max-width:900px){
+  .leader-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+  .stat-strip{grid-template-columns:repeat(2,1fr)!important}
+  .logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+  .event-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+}
+@media (max-width:640px){
+  .leader-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .stat-strip{grid-template-columns:repeat(2,1fr)!important}
+  .stat-strip .st{padding:18px 0}
+  .stat-strip b{font-size:26px}
+  .logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+  .event-grid{grid-template-columns:1fr!important;gap:14px!important}
+}
+
 </style>
 </head>
 <body>
