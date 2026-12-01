@@ -419,6 +419,48 @@ img{max-width:100%;height:auto}
   .g-contact{grid-template-columns:1fr!important;gap:10px!important}
 }
 
+
+/* ===== 会员服务新增板块：入会流程 / 规章制度 / 会员申请 ===== */
+.flow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px;position:relative;z-index:2}
+.flow-step{background:rgba(255,255,255,.82);border:1px solid rgba(30,90,168,.09);border-radius:12px;padding:26px 22px;box-shadow:var(--shadow-s);position:relative;transition:transform .28s,box-shadow .28s}
+.flow-step:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(30,90,168,.16)}
+.flow-step .fs-num{font-family:Georgia,serif;font-size:40px;font-weight:700;line-height:1;color:rgba(199,154,75,.42)}
+.flow-step .fs-ico{width:42px;height:42px;border-radius:50%;background:linear-gradient(140deg,var(--b-600),var(--b-800));color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;margin:14px 0 12px}
+.flow-step h4{font-size:16px;color:var(--b-900);letter-spacing:1px}
+.flow-step p{font-size:12.5px;color:var(--body);line-height:1.8;margin-top:9px}
+.flow-step:not(:last-child):after{content:'→';position:absolute;right:-17px;top:52px;font-size:20px;color:var(--gold);z-index:3}
+.rules-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px;position:relative;z-index:2}
+.rule-card{display:flex;align-items:flex-start;gap:16px;background:rgba(255,255,255,.82);border:1px solid rgba(30,90,168,.09);border-left:3px solid var(--gold);border-radius:10px;padding:22px 22px;box-shadow:var(--shadow-s);transition:transform .25s,background .25s}
+.rule-card:hover{transform:translateX(4px);background:#fff}
+.rule-card .rc-ico{width:44px;height:44px;flex-shrink:0;border-radius:10px;background:linear-gradient(140deg,rgba(30,90,168,.10),rgba(199,154,75,.14));display:flex;align-items:center;justify-content:center;color:var(--b-700);font-size:20px}
+.rule-card b{display:block;font-size:16px;color:var(--b-900);letter-spacing:1px}
+.rule-card p{font-size:12.5px;color:var(--body);line-height:1.75;margin-top:7px}
+.rule-card .rc-tag{display:inline-block;margin-top:10px;font-size:10.5px;letter-spacing:1px;color:var(--b-700);background:rgba(30,90,168,.07);padding:3px 10px;border-radius:12px}
+.apply-wrap{display:grid;grid-template-columns:1.2fr .9fr;gap:28px;margin-top:8px;position:relative;z-index:2}
+.apply-main{background:rgba(255,255,255,.85);border:1px solid rgba(30,90,168,.09);border-radius:12px;padding:30px 32px;box-shadow:var(--shadow-s)}
+.apply-main h4{font-size:16px;color:var(--b-900);letter-spacing:1px;margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+.apply-main h4:first-child{margin-top:0}
+.apply-main h4:before{content:'';width:4px;height:16px;background:var(--gold);border-radius:2px}
+.apply-main ol,.apply-main ul{margin:0;padding-left:22px}
+.apply-main li{font-size:13.5px;color:var(--body);line-height:2}
+.apply-side{background:linear-gradient(155deg,var(--b-800),var(--b-900));border-radius:12px;padding:32px 28px;color:#fff;box-shadow:var(--shadow-s)}
+.apply-side h4{font-size:17px;letter-spacing:2px;color:var(--gold-l);margin-bottom:18px}
+.apply-side .as-row{border-bottom:1px solid rgba(255,255,255,.14);padding:12px 0;font-size:13px;line-height:1.7}
+.apply-side .as-row b{display:block;color:rgba(255,255,255,.62);font-size:11px;letter-spacing:1px;margin-bottom:3px}
+.apply-side .as-btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;padding:14px;border:1px solid rgba(227,198,142,.7);border-radius:8px;color:var(--gold-l);font-size:14px;letter-spacing:2px;text-decoration:none;transition:all .25s}
+.apply-side .as-btn:hover{background:var(--gold);color:var(--b-900);border-color:var(--gold)}
+@media (max-width:900px){
+  .flow-steps{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+  .flow-step:not(:last-child):after{display:none}
+  .rules-list{grid-template-columns:1fr!important}
+  .apply-wrap{grid-template-columns:1fr!important}
+}
+@media (max-width:640px){
+  .flow-steps{grid-template-columns:1fr!important}
+  .flow-step{padding:20px 18px}
+  .apply-main{padding:22px 18px}
+}
+
 </style>
 </head>
 <body>
@@ -432,17 +474,12 @@ img{max-width:100%;height:auto}
         <span><span class="cn">山西省标识行业协会</span><span class="en">SHANXI SIGNAGE ASSOCIATION</span></span>
       </a>
 <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
-      <nav class="nav">
-        <a href="index_gradient.html">首页</a><a href="about.html">协会概况</a>
-        <a href="news.html">新闻动态</a><a href="tech.html">技术交流</a>
-        <div class="nav-item" id="serviceNav">
-          <a class="on" href="member.html">会员服务<i class="caret"></i></a>
-          <div class="nav-drop"><div class="nd-list" id="navSections">
-            <a class="on" href="#guide">入会须知</a><a href="#roster">会员名单</a><a href="#events">会员活动</a>
-          </div></div>
-        </div>
-        <a href="people.html">会员风采</a><a href="contact.html">联系我们</a>
-      </nav>
+      <nav class="nav"><a href="about.html">关于协会</a>
+        <a href="news.html">协会动态</a>
+        <a href="tech.html">行业资讯</a>
+        <a href="member.html" class="on">会员服务</a>
+        <a href="people.html">会员风采</a>
+        <a href="contact.html">联系我们</a></nav>
     </div>
   </header>
 
@@ -457,11 +494,26 @@ img{max-width:100%;height:auto}
     </div>
   </section>
 
-  <!-- 3 入会须知 -->
+
+  <!-- 3 入会流程 -->
+  <section class="flow" id="flow">
+    <div class="bg-art" style="background-image:url('assets/patterns/art-archway.svg')"></div>
+    <div class="wrap">
+      <div class="chead"><div class="chead-deco d1"></div><span class="ch-num">01</span><div class="en">Membership Process</div><h2>入会流程</h2><p>依章申请 · 规范审批 · 共建共享</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">&#8599;</i></a></div>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="fs-num">01</div><div class="fs-ico">&#9998;</div><h4>提交申请</h4><p>递交书面入会申请，提供年检营业执照复印件（盖章），填写《会员登记表》。</p></div>
+        <div class="flow-step"><div class="fs-num">02</div><div class="fs-ico">&#128269;</div><h4>秘书处初审</h4><p>秘书处对申请材料进行初审，材料齐全且符合条件的进入审批程序。</p></div>
+        <div class="flow-step"><div class="fs-num">03</div><div class="fs-ico">&#9878;</div><h4>审批通过</h4><p>由分管副会长提交常务理事会批准，审核批准时间一般为一个月。</p></div>
+        <div class="flow-step"><div class="fs-num">04</div><div class="fs-ico">&#127942;</div><h4>缴费颁证</h4><p>获批准后缴纳会费，秘书处颁发会员证，并在协会网站予以公布。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 入会须知 -->
   <section class="guide" id="guide">
     <div class="bg-art" style="background-image:url('assets/patterns/art-archway.svg')"></div>
     <div class="wrap">
-      <div class="chead"><div class="chead-deco d1"></div><span class="ch-num">01</span><div class="en">Membership Guide</div><h2>入会须知</h2><p>依章入会 · 规范管理 · 共建共享</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
+      <div class="chead"><div class="chead-deco d1"></div><span class="ch-num">02</span><div class="en">Membership Guide</div><h2>入会须知</h2><p>依章入会 · 规范管理 · 共建共享</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
       <div class="guide-wrap">
         <div class="guide-side">
           <h3>入会流程导览</h3>
@@ -486,11 +538,62 @@ img{max-width:100%;height:auto}
     </div>
   </section>
 
-  <!-- 4 会员名单 -->
+
+  <!-- 规章制度 -->
+  <section class="rules" id="rules">
+    <div class="bg-art" style="background-image:url('assets/patterns/art-network.svg')"></div>
+    <div class="wrap">
+      <div class="chead"><div class="chead-deco d2"></div><span class="ch-num">03</span><div class="en">Rules &amp; Regulations</div><h2>规章制度</h2><p>依章治会 · 规范管理 · 公开透明</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">&#8599;</i></a></div>
+      <div class="rules-list">
+        <div class="rule-card"><div class="rc-ico">&#167;</div><div><b>山西省标识行业协会章程</b><p>协会根本制度，共九章四十九条，经第三届第一次会员大会表决通过。</p><span class="rc-tag">会员大会通过</span></div></div>
+        <div class="rule-card"><div class="rc-ico">&#165;</div><div><b>会费收取标准及管理办法</b><p>会长单位20000元/年、副会长单位10000元/年、理事单位5000元/年、会员单位1000元/年。</p><span class="rc-tag">2024年通过</span></div></div>
+        <div class="rule-card"><div class="rc-ico">&#128203;</div><div><b>社会团体财务管理制度</b><p>规范财务收支、预算编制与支出审批，共五章十四条。</p><span class="rc-tag">财务管理</span></div></div>
+        <div class="rule-card"><div class="rc-ico">&#128100;</div><div><b>人事管理制度</b><p>岗位设置、招聘录用、考核奖惩，共十二章四十八条。</p><span class="rc-tag">人事管理</span></div></div>
+        <div class="rule-card"><div class="rc-ico">&#128274;</div><div><b>印章管理制度</b><p>公章规格与使用审批流程，"先审批、后用印"，共七章十八条。</p><span class="rc-tag">印章管理</span></div></div>
+        <div class="rule-card"><div class="rc-ico">&#128193;</div><div><b>档案管理制度</b><p>归档范围、归档时间与保管期限，共六章十二条。</p><span class="rc-tag">档案管理</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 会员申请 -->
+  <section class="apply" id="apply">
+    <div class="bg-art" style="background-image:url('assets/patterns/art-hall.svg')"></div>
+    <div class="wrap">
+      <div class="chead"><div class="chead-deco d3"></div><span class="ch-num">04</span><div class="en">Membership Application</div><h2>会员申请</h2><p>欢迎加入 · 携手发展 · 共建行业生态</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">&#8599;</i></a></div>
+      <div class="apply-wrap">
+        <div class="apply-main">
+          <h4>入会条件</h4>
+          <ol>
+            <li>拥护协会章程，有加入协会的意愿；</li>
+            <li>在国家相关部门合法登记注册的企事业单位；</li>
+            <li>参加或支持本行业工作和活动。</li>
+          </ol>
+          <h4>需提交的材料</h4>
+          <ul>
+            <li>递交书面入会申请书；</li>
+            <li>年检营业执照 / 事业单位法人证书 / 社团登记证副本复印件（加盖公章）；</li>
+            <li>填写完整的《山西省标识行业协会会员登记表》；</li>
+            <li>按规定标准缴纳会费（每年6月30日前）。</li>
+          </ul>
+          <h4>会员申请说明</h4>
+          <p style="font-size:13.5px;color:var(--body);line-height:2">本协会会员均为单位会员。申请经秘书处初审、常务理事会批准后，由秘书处颁发会员证并在协会网站公布。会员单位可享受协会提供的11项服务。</p>
+        </div>
+        <div class="apply-side">
+          <h4>入会咨询</h4>
+          <div class="as-row"><b>联系电话</b>15536996051</div>
+          <div class="as-row"><b>电子邮箱</b>553997060@qq.com</div>
+          <div class="as-row"><b>办公地址</b>山西省太原市晋源区万科公园大道B3座723室</div>
+          <a class="as-btn" href="assets/会员登记表.docx">下载入会申请表 &#8595;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 会员名单 -->
   <section class="roster" id="roster">
     <div class="bg-art" style="background-image:url('assets/patterns/art-network.svg')"></div>
     <div class="wrap">
-      <div class="chead"><div class="chead-deco d2"></div><span class="ch-num">02</span><div class="en">Our Members</div><h2>会员名单</h2><p>覆盖标识规划 · 设计 · 制作 · 安装全产业链</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
+      <div class="chead"><div class="chead-deco d2"></div><span class="ch-num">05</span><div class="en">Our Members</div><h2>会员名单</h2><p>覆盖标识规划 · 设计 · 制作 · 安装全产业链</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
       <div class="stat-bar">
         <div class="st"><b>117<small>家</small></b><span>会员单位</span></div>
         <div class="st"><b>2<small>位</small></b><span>名誉会长</span></div>
@@ -512,7 +615,7 @@ img{max-width:100%;height:auto}
   <section class="events" id="events">
     <div class="bg-art" style="background-image:url('assets/patterns/art-hall.svg')"></div>
     <div class="wrap">
-      <div class="chead"><div class="chead-deco d3"></div><span class="ch-num">03</span><div class="en">Member Activities</div><h2>会员活动</h2><p>交流 · 协作 · 共同发展</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
+      <div class="chead"><div class="chead-deco d3"></div><span class="ch-num">06</span><div class="en">Member Activities</div><h2>会员活动</h2><p>交流 · 协作 · 共同发展</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
       <div class="act-feature">
         <div class="act-main">
           <img src="assets/association_group.jpg" alt="全国首届标识行业职业技能大赛山西赛区合影">
@@ -545,7 +648,7 @@ img{max-width:100%;height:auto}
         </div></div>
       </div>
       <div class="f-info">
-        <div class="f-col"><h4>快速导航</h4><div class="f-links"><a href="index_gradient.html">协会首页</a><a href="about.html">协会介绍</a><a href="index_gradient.html#news">新闻动态</a><a href="index_gradient.html#service">供求信息</a><a href="member.html">会员服务</a><a href="index_gradient.html#tech">行业资讯</a><a href="index_gradient.html#service">广告招募</a><a href="contact.html">联系我们</a></div></div>
+        <div class="f-col"><h4>快速导航</h4><div class="f-links"><a href="index_gradient.html">协会首页</a><a href="about.html">协会介绍</a><a href="news.html">协会动态</a><a href="index_gradient.html#service">供求信息</a><a href="member.html">会员服务</a><a href="index_gradient.html#tech">行业资讯</a><a href="index_gradient.html#service">广告招募</a><a href="contact.html">联系我们</a></div></div>
         <div class="f-col"><h4>联系我们</h4><ul class="f-ct"><li><b>地址</b><span>太原市迎泽区迎东广告园3号楼104室</span></li><li><b>电话</b><span>15536996051</span></li></ul></div>
         <div class="f-qr"><h4>微信公众号</h4><div class="qr"><img src="assets/about_qrcode.png" alt="协会微信公众号二维码"></div></div>
       </div>
@@ -563,9 +666,11 @@ img{max-width:100%;height:auto}
       <path d="M10,8 C34,18 34,28 10,40 C-14,52 -14,62 10,74 C34,86 34,96 10,108"/>
       <path d="M138,8 C114,18 114,28 138,40 C162,52 162,62 138,74 C114,86 114,96 138,108"/>
     </svg>
-    <a class="sn-item on" href="#guide"><i class="sn-dot"></i><span class="sn-txt">入会须知</span><i class="sn-dot"></i></a>
+    <a class="sn-item on" href="#flow"><i class="sn-dot"></i><span class="sn-txt">入会流程</span><i class="sn-dot"></i></a>
+    <a class="sn-item" href="#guide"><i class="sn-dot"></i><span class="sn-txt">入会须知</span><i class="sn-dot"></i></a>
+    <a class="sn-item" href="#rules"><i class="sn-dot"></i><span class="sn-txt">规章制度</span><i class="sn-dot"></i></a>
+    <a class="sn-item" href="#apply"><i class="sn-dot"></i><span class="sn-txt">会员申请</span><i class="sn-dot"></i></a>
     <a class="sn-item" href="#roster"><i class="sn-dot"></i><span class="sn-txt">会员名单</span><i class="sn-dot"></i></a>
-    <a class="sn-item" href="#events"><i class="sn-dot"></i><span class="sn-txt">会员活动</span><i class="sn-dot"></i></a>
   </div>
 </nav>
 
