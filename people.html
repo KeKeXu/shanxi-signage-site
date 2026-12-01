@@ -350,11 +350,14 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
 
 
 /* ===== 会员风采：按职务层级分类展示 ===== */
-.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;position:relative;z-index:2}
-.cat-cell{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.82);border:1px solid rgba(30,90,168,.09);border-radius:8px;padding:14px 16px;box-shadow:var(--shadow-s);transition:transform .22s,box-shadow .22s}
-.cat-cell:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,90,168,.14)}
-.cat-cell .cc-no{font-family:Georgia,serif;font-size:18px;font-weight:700;color:rgba(199,154,75,.55);flex-shrink:0;min-width:26px}
-.cat-cell .cc-name{font-size:13px;color:var(--b-900);line-height:1.5;letter-spacing:.3px}
+.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px;position:relative;z-index:2}
+.cat-cell{min-height:140px;background:#fff;border:1px solid rgba(30,90,168,.07);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 12px 10px;box-shadow:var(--shadow-s);transition:all .25s;position:relative;overflow:hidden}
+.cat-cell:hover{transform:translateY(-4px);box-shadow:var(--shadow-m)}
+.cat-cell .lc-logo{height:66px;width:100%;display:flex;align-items:center;justify-content:center}
+.cat-cell .lc-logo img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .3s}
+.cat-cell:hover .lc-logo img{transform:scale(1.05)}
+.cat-cell .lc-textlogo{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--b-800);letter-spacing:1px;text-align:center;line-height:1.3;padding:0 4px}
+.cat-cell .lc-name{width:100%;margin-top:9px;padding-top:9px;border-top:1px solid rgba(30,90,168,.08);font-size:11.5px;color:#334A63;line-height:1.45;text-align:center;min-height:42px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .role-cat{padding:34px 0;border-bottom:1px solid rgba(30,90,168,.08);scroll-margin-top:90px}
 .role-cat:last-of-type{border-bottom:0}
 .role-cat .rc-head{display:flex;align-items:center;gap:14px;margin-bottom:4px}
@@ -365,10 +368,14 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
 .role-cat .rc-sub{font-size:12.5px;color:var(--muted);line-height:1.8;margin:6px 0 0 18px}
 .role-cat .rc-pres{display:inline-flex;align-items:center;gap:8px;margin-top:14px;margin-left:18px;padding:10px 18px;background:linear-gradient(135deg,rgba(199,154,75,.16),rgba(199,154,75,.04));border:1px solid rgba(199,154,75,.35);border-radius:8px;font-size:13.5px;color:var(--b-900);font-weight:700;letter-spacing:.5px}
 .role-cat .rc-pres i{font-style:normal;color:var(--gold)}
-@media (max-width:1100px){.cat-grid{grid-template-columns:repeat(2,1fr)!important}}
+@media (max-width:1100px){.cat-grid{grid-template-columns:repeat(4,1fr)!important}}
+@media (max-width:900px){.cat-grid{grid-template-columns:repeat(3,1fr)!important}}
 @media (max-width:640px){
-  .cat-grid{grid-template-columns:1fr!important;gap:8px!important}
-  .cat-cell{padding:12px 14px}
+  .cat-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+  .cat-cell{padding:12px 10px;min-height:126px}
+  .cat-cell .lc-logo{height:56px}
+  .cat-cell .lc-textlogo{font-size:16px}
+  .cat-cell .lc-name{font-size:10.5px;min-height:36px}
   .role-cat .rc-head b{font-size:16px}
 }
 
@@ -399,42 +406,14 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
       <div class="crumb"><a href="index_gradient.html">首页</a><i>/</i><span>会员风采</span></div>
       <div class="ih-tag"><i></i><span>MEMBER PROFILE</span></div>
       <h1>会员<em>风采</em></h1>
-      <div class="ih-sub">协会领导与优秀会员单位代表，凝聚行业力量，共绘标识新图景。</div>
+      <div class="ih-sub">汇聚会员单位力量，共绘标识行业新图景。</div>
     </div>
   </section>
-
-  <section class="chapter leaders" id="leaders">
-    <div class="bg-art" style="background-image:url('assets/patterns/art-geometry.svg')"></div>
-    <div class="wrap">
-      <div class="ch-head">
-        <div class="ch-no">01</div>
-        <div class="ch-title"><b>协会领导</b><em>ASSOCIATION LEADERS</em></div>
-        <div class="ch-note">协会领导与秘书处成员</div>
-      </div>
-      <div class="leader-grid">
-        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_lijun.jpg" alt="李俊"><span class="lc-role">会长</span><span class="lc-no">01</span></div><div class="lc-body"><h4>李 俊</h4><div class="lc-title">会长 · 太原市天河标识有限公司</div><div class="lc-info"><div><b>企业</b><span>太原市天河标识有限公司</span></div><div><b>地址</b><span>太原市高新区长治路249号619室</span></div></div></div></div>
-        <div class="leader-card"><div class="lc-photo"><div class="lc-avatar">雷</div><span class="lc-role">秘书长</span><span class="lc-no">02</span></div><div class="lc-body"><h4>雷 晶</h4><div class="lc-title">秘书长 · 山西省标识行业协会秘书处</div><div class="lc-info"><div><b>企业</b><span>山西省标识行业协会秘书处</span></div><div><b>地址</b><span>太原市迎泽区迎东广告园3号楼104室</span></div></div></div></div>
-        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_liuguoyao.jpg" alt="刘国耀"><span class="lc-role">副秘书长</span><span class="lc-no">03</span></div><div class="lc-body"><h4>刘国耀</h4><div class="lc-title">副秘书长 · 太原市迎泽区国华电子器材经销部</div><div class="lc-info"><div><b>企业</b><span>国华电子器材经销部</span></div><div><b>地址</b><span>太原市迎泽区新建路42号-7</span></div></div></div></div>
-        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_guoguoli.jpg" alt="郭国立"><span class="lc-role">执行会长</span><span class="lc-no">04</span></div><div class="lc-body"><h4>郭国立</h4><div class="lc-title">执行会长 · 太原市泰和国力广告有限公司</div><div class="lc-info"><div><b>企业</b><span>太原市泰和国力广告有限公司</span></div><div><b>地址</b><span>太原市小店区亲贤北街茂业天地三号楼</span></div></div></div></div>
-        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_linzhu.jpg" alt="林柱"><span class="lc-role">副会长</span><span class="lc-no">05</span></div><div class="lc-body"><h4>林 柱</h4><div class="lc-title">副会长 · 山西典亮科技有限公司</div><div class="lc-info"><div><b>企业</b><span>山西典亮科技有限公司</span></div><div><b>地址</b><span>太原市迎泽区建设南路73号中正悦湾</span></div></div></div></div>
-        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_guohailong.jpg" alt="郭海龙"><span class="lc-role">副会长</span><span class="lc-no">06</span></div><div class="lc-body"><h4>郭海龙</h4><div class="lc-title">副会长 · 山西极目标识设计制作股份有限公司</div><div class="lc-info"><div><b>企业</b><span>山西极目标识设计制作股份有限公司</span></div><div><b>地址</b><span>临汾市秦蜀路40号</span></div></div></div></div>
-        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_zhengwenjun.jpg" alt="郑文君"><span class="lc-role">副会长</span><span class="lc-no">07</span></div><div class="lc-body"><h4>郑文君</h4><div class="lc-title">副会长 · 阳泉正是电器有限公司</div><div class="lc-info"><div><b>企业</b><span>阳泉正是电器有限公司</span></div><div><b>地址</b><span>阳泉市城区晋东化工厂内</span></div></div></div></div>
-        <div class="leader-card"><div class="lc-photo"><img src="assets/leader_pengzhilin.jpg" alt="彭支林"><span class="lc-role">副会长</span><span class="lc-no">08</span></div><div class="lc-body"><h4>彭支林</h4><div class="lc-title">副会长 · 太原市森奥标识设计制作有限公司</div><div class="lc-info"><div><b>企业</b><span>太原市森奥标识设计制作有限公司</span></div><div><b>地址</b><span>太原市小店区体育路亲贤苑1号楼</span></div></div></div></div>
-      </div>
-      <div class="stat-strip">
-        <div class="st"><b>8<small>位</small></b><span>协会领导</span></div>
-        <div class="st"><b>117<small>家</small></b><span>会员单位</span></div>
-        <div class="st"><b>10<small>家</small></b><span>副会长单位</span></div>
-        <div class="st"><b>28<small>位</small></b><span>理事成员</span></div>
-      </div>
-    </div>
-  </section>
-  <div class="section-rule"></div>
 
   <section class="chapter role-directory" id="directory">
     <div class="wrap">
       <div class="ch-head">
-        <div class="ch-no">02</div>
+        <div class="ch-no">01</div>
         <div class="ch-title"><b>会员分类</b><em>MEMBERS BY CATEGORY</em></div>
         <div class="ch-note">按职务层级浏览 · 共 121 家会员单位</div>
       </div>
@@ -442,180 +421,168 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
         <div class="rc-head"><span class="rc-bar"></span><b>名誉会长单位</b><em>HONORARY CHAIR</em><span class="rc-count">共 2 家</span></div>
         <div class="rc-pres"><i>★</i> 会长单位：太原市天河标识有限公司</div>
         <div class="cat-grid">
-          <div class="cat-cell"><span class="cc-no">01</span><span class="cc-name">太原真彩盛世商用标识系统工程有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">02</span><span class="cc-name">太原市森奥标识设计制作有限公司</span></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">真彩盛世商用标</span></div><div class="lc-name" title="太原真彩盛世商用标识系统工程有限公司">太原真彩盛世商用标识系统工程有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/森奥.jpg" alt="太原市森奥标识设计制作有限公司"></div><div class="lc-name" title="太原市森奥标识设计制作有限公司">太原市森奥标识设计制作有限公司</div></div>
         </div>
       </div>
       <div class="role-cat" id="expo">
         <div class="rc-head"><span class="rc-bar"></span><b>会展单位</b><em>EXHIBITION</em><span class="rc-count">共 1 家</span></div>
         <div class="cat-grid">
-          <div class="cat-cell"><span class="cc-no">01</span><span class="cc-name">山西美陈特装会展文化有限公司</span></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">美陈特装会展文</span></div><div class="lc-name" title="山西美陈特装会展文化有限公司">山西美陈特装会展文化有限公司</div></div>
         </div>
       </div>
       <div class="role-cat" id="secretary">
         <div class="rc-head"><span class="rc-bar"></span><b>秘书长单位</b><em>SECRETARY GENERAL</em><span class="rc-count">共 1 家</span></div>
         <div class="cat-grid">
-          <div class="cat-cell"><span class="cc-no">01</span><span class="cc-name">山西天兴标识设计制作有限公司</span></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">天兴标识设计制</span></div><div class="lc-name" title="山西天兴标识设计制作有限公司">山西天兴标识设计制作有限公司</div></div>
         </div>
       </div>
       <div class="role-cat" id="deputy-secretary">
         <div class="rc-head"><span class="rc-bar"></span><b>副秘书长单位</b><em>DEPUTY SECRETARY</em><span class="rc-count">共 1 家</span></div>
         <div class="cat-grid">
-          <div class="cat-cell"><span class="cc-no">01</span><span class="cc-name">太原市迎泽区国耀电子器材经销部</span></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">迎泽区国耀电子</span></div><div class="lc-name" title="太原市迎泽区国耀电子器材经销部">太原市迎泽区国耀电子器材经销部</div></div>
         </div>
       </div>
       <div class="role-cat" id="vice-chair">
         <div class="rc-head"><span class="rc-bar"></span><b>副会长单位</b><em>VICE CHAIR</em><span class="rc-count">共 10 家</span></div>
         <div class="cat-grid">
-          <div class="cat-cell"><span class="cc-no">01</span><span class="cc-name">山西盛世泰合广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">02</span><span class="cc-name">山西典亮科技有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">03</span><span class="cc-name">山西极目标识设计制作股份有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">04</span><span class="cc-name">交城县万森广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">05</span><span class="cc-name">山西众合聚星灯箱器材有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">06</span><span class="cc-name">山西百利源装饰工程有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">07</span><span class="cc-name">太原市天天展览服务有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">08</span><span class="cc-name">大同市新博宇广告装饰有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">09</span><span class="cc-name">山西响当当工程有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">10</span><span class="cc-name">山西荣腾光电科技有限责任公司</span></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">盛世泰合广告</span></div><div class="lc-name" title="山西盛世泰合广告有限公司">山西盛世泰合广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">典亮科技</span></div><div class="lc-name" title="山西典亮科技有限公司">山西典亮科技有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">极目标识设计制</span></div><div class="lc-name" title="山西极目标识设计制作股份有限公司">山西极目标识设计制作股份有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">交城县万森广告</span></div><div class="lc-name" title="交城县万森广告有限公司">交城县万森广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">众合聚星灯箱器</span></div><div class="lc-name" title="山西众合聚星灯箱器材有限公司">山西众合聚星灯箱器材有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">百利源装饰工程</span></div><div class="lc-name" title="山西百利源装饰工程有限公司">山西百利源装饰工程有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">天天展览服务</span></div><div class="lc-name" title="太原市天天展览服务有限公司">太原市天天展览服务有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">新博宇广告装饰</span></div><div class="lc-name" title="大同市新博宇广告装饰有限公司">大同市新博宇广告装饰有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">响当当工程</span></div><div class="lc-name" title="山西响当当工程有限公司">山西响当当工程有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">荣腾光电科技</span></div><div class="lc-name" title="山西荣腾光电科技有限责任公司">山西荣腾光电科技有限责任公司</div></div>
         </div>
       </div>
       <div class="role-cat" id="chief-supervisor">
         <div class="rc-head"><span class="rc-bar"></span><b>监事长单位</b><em>CHIEF SUPERVISOR</em><span class="rc-count">共 1 家</span></div>
         <div class="cat-grid">
-          <div class="cat-cell"><span class="cc-no">01</span><span class="cc-name">山西匠心广告有限公司</span></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">匠心广告</span></div><div class="lc-name" title="山西匠心广告有限公司">山西匠心广告有限公司</div></div>
         </div>
       </div>
       <div class="role-cat" id="supervisor">
         <div class="rc-head"><span class="rc-bar"></span><b>监事单位</b><em>SUPERVISOR</em><span class="rc-count">共 1 家</span></div>
         <div class="cat-grid">
-          <div class="cat-cell"><span class="cc-no">01</span><span class="cc-name">山西华威盛世光电科技有限公司</span></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">华威盛世光电科</span></div><div class="lc-name" title="山西华威盛世光电科技有限公司">山西华威盛世光电科技有限公司</div></div>
         </div>
       </div>
       <div class="role-cat" id="director">
         <div class="rc-head"><span class="rc-bar"></span><b>理事单位</b><em>DIRECTOR</em><span class="rc-count">共 13 家</span></div>
         <div class="cat-grid">
-          <div class="cat-cell"><span class="cc-no">01</span><span class="cc-name">太原富多彩传媒科技有限责任公司</span></div>
-          <div class="cat-cell"><span class="cc-no">02</span><span class="cc-name">太原光美达照明科技有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">03</span><span class="cc-name">太原金利永源商贸有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">04</span><span class="cc-name">太原市金甲天源电子科技有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">05</span><span class="cc-name">山西千煌涂料有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">06</span><span class="cc-name">山西众和曌鑫广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">07</span><span class="cc-name">山西世纪阳光广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">08</span><span class="cc-name">山西鑫立等广告喷印有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">09</span><span class="cc-name">山西晋美标识有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">10</span><span class="cc-name">山西世纪品盛广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">11</span><span class="cc-name">山西大唐龙腾照明科技有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">12</span><span class="cc-name">山西众诚广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">13</span><span class="cc-name">太原唐漆彩商贸有限公司</span></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">富多彩传媒科技</span></div><div class="lc-name" title="太原富多彩传媒科技有限责任公司">太原富多彩传媒科技有限责任公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">光美达照明科技</span></div><div class="lc-name" title="太原光美达照明科技有限公司">太原光美达照明科技有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">金利永源商贸</span></div><div class="lc-name" title="太原金利永源商贸有限公司">太原金利永源商贸有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">金甲天源电子科</span></div><div class="lc-name" title="太原市金甲天源电子科技有限公司">太原市金甲天源电子科技有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">千煌涂料</span></div><div class="lc-name" title="山西千煌涂料有限公司">山西千煌涂料有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">众和曌鑫广告</span></div><div class="lc-name" title="山西众和曌鑫广告有限公司">山西众和曌鑫广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">世纪阳光广告</span></div><div class="lc-name" title="山西世纪阳光广告有限公司">山西世纪阳光广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/鑫立等.jpg" alt="山西鑫立等广告喷印有限公司"></div><div class="lc-name" title="山西鑫立等广告喷印有限公司">山西鑫立等广告喷印有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">晋美标识</span></div><div class="lc-name" title="山西晋美标识有限公司">山西晋美标识有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/世纪品胜.jpg" alt="山西世纪品盛广告有限公司"></div><div class="lc-name" title="山西世纪品盛广告有限公司">山西世纪品盛广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">大唐龙腾照明科</span></div><div class="lc-name" title="山西大唐龙腾照明科技有限公司">山西大唐龙腾照明科技有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">众诚广告</span></div><div class="lc-name" title="山西众诚广告有限公司">山西众诚广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">唐漆彩商贸</span></div><div class="lc-name" title="太原唐漆彩商贸有限公司">太原唐漆彩商贸有限公司</div></div>
         </div>
       </div>
       <div class="role-cat" id="member">
         <div class="rc-head"><span class="rc-bar"></span><b>会员单位</b><em>MEMBER</em><span class="rc-count">共 90 家</span></div>
         <div class="cat-grid">
-          <div class="cat-cell"><span class="cc-no">01</span><span class="cc-name">山西昂木广告有限责任公司</span></div>
-          <div class="cat-cell"><span class="cc-no">02</span><span class="cc-name">山西万众钣金制造有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">03</span><span class="cc-name">山西泓名显示科技有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">04</span><span class="cc-name">阳泉正是电器有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">05</span><span class="cc-name">山西雄驰商贸有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">06</span><span class="cc-name">太原联诚蓝旗灯箱制作有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">07</span><span class="cc-name">山西甬乐标识设计有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">08</span><span class="cc-name">山西宏科标识广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">09</span><span class="cc-name">山西奥美广告标识工程有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">10</span><span class="cc-name">太原鸿缘盛世雕刻工艺有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">11</span><span class="cc-name">山西章源石油科技工程股份有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">12</span><span class="cc-name">太原市腾元光电技术发展有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">13</span><span class="cc-name">山西新升达广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">14</span><span class="cc-name">太原市华通英豪标识设计制造有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">15</span><span class="cc-name">山西乾城广告装饰工程有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">16</span><span class="cc-name">山西新太阳广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">17</span><span class="cc-name">太原同城速印广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">18</span><span class="cc-name">山西（太谷）广告产业园</span></div>
-          <div class="cat-cell"><span class="cc-no">19</span><span class="cc-name">山西义信利装饰工程有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">20</span><span class="cc-name">太原市同心立达广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">21</span><span class="cc-name">山西大韵广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">22</span><span class="cc-name">山西天异标识有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">23</span><span class="cc-name">忻州市美尔策广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">24</span><span class="cc-name">阳泉东森装饰工程有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">25</span><span class="cc-name">阳泉大成广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">26</span><span class="cc-name">阳泉市大禹致诚广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">27</span><span class="cc-name">阳泉市城区银雨标识标牌制作中心</span></div>
-          <div class="cat-cell"><span class="cc-no">28</span><span class="cc-name">阳泉市城区正平字牌加工厂</span></div>
-          <div class="cat-cell"><span class="cc-no">29</span><span class="cc-name">侯马市多彩广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">30</span><span class="cc-name">山西福运标识制作有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">31</span><span class="cc-name">朔州市朔城区尚唯广告服务部</span></div>
-          <div class="cat-cell"><span class="cc-no">32</span><span class="cc-name">太原颐秀展示广告有限责任公司</span></div>
-          <div class="cat-cell"><span class="cc-no">33</span><span class="cc-name">长治市城区焦点广告设计部</span></div>
-          <div class="cat-cell"><span class="cc-no">34</span><span class="cc-name">长治市领驭传媒有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">35</span><span class="cc-name">太原市艾思达广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">36</span><span class="cc-name">山西嘉慧特恺广告标识有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">37</span><span class="cc-name">山西李星广告工程有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">38</span><span class="cc-name">山西晟扬文化传媒有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">39</span><span class="cc-name">山西小牛人广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">40</span><span class="cc-name">吕梁先锋广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">41</span><span class="cc-name">孝义市福明广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">42</span><span class="cc-name">山西超概念文化传媒有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">43</span><span class="cc-name">山西华杰广告安装</span></div>
-          <div class="cat-cell"><span class="cc-no">44</span><span class="cc-name">山西黑马标识广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">45</span><span class="cc-name">山西传美园林景观雕塑有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">46</span><span class="cc-name">山西鹏源文化传媒有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">47</span><span class="cc-name">山西艾威广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">48</span><span class="cc-name">代县科宇文化传媒有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">49</span><span class="cc-name">太原市华太交通设施有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">50</span><span class="cc-name">山西恒祥文化传媒有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">51</span><span class="cc-name">山西浩钰广告科技工程有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">52</span><span class="cc-name">山西很牛标识制作有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">53</span><span class="cc-name">山西正兴达广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">54</span><span class="cc-name">朔州匠鑫标识广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">55</span><span class="cc-name">山西工正标识科技有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">56</span><span class="cc-name">山西真迪文化传播有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">57</span><span class="cc-name">山西精艺诚广告展示制品有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">58</span><span class="cc-name">昔阳县鸿山广告制作中心</span></div>
-          <div class="cat-cell"><span class="cc-no">59</span><span class="cc-name">灵石县明达广告装饰有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">60</span><span class="cc-name">山西盛世景行传媒有限公司（盛景广告）</span></div>
-          <div class="cat-cell"><span class="cc-no">61</span><span class="cc-name">山西步睿沃电子科技有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">62</span><span class="cc-name">太原冰冰做字传媒有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">63</span><span class="cc-name">太原市小店区陆壹玖广告服务部</span></div>
-          <div class="cat-cell"><span class="cc-no">64</span><span class="cc-name">太原宸栋空间艺术工程有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">65</span><span class="cc-name">襄垣县东杰时代广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">66</span><span class="cc-name">太原市小店区思洋工作设计室</span></div>
-          <div class="cat-cell"><span class="cc-no">67</span><span class="cc-name">内蒙古奔赴设计有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">68</span><span class="cc-name">山西莆卓文化传媒有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">69</span><span class="cc-name">太原市小店区金恒图文服务部</span></div>
-          <div class="cat-cell"><span class="cc-no">70</span><span class="cc-name">山西尚品彩灯艺术有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">71</span><span class="cc-name">太原新耀辉传媒有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">72</span><span class="cc-name">山西闪亮广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">73</span><span class="cc-name">太原市钳毕广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">74</span><span class="cc-name">太原市迎泽区恒通广告工作室</span></div>
-          <div class="cat-cell"><span class="cc-no">75</span><span class="cc-name">太原北同广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">76</span><span class="cc-name">山西东知缘光电科技有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">77</span><span class="cc-name">安徽韦达铝材有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">78</span><span class="cc-name">安徽精典实业有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">79</span><span class="cc-name">山西能装会修工程管理公司</span></div>
-          <div class="cat-cell"><span class="cc-no">80</span><span class="cc-name">山西诚星达广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">81</span><span class="cc-name">佑德（山西）场景智造股份有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">82</span><span class="cc-name">山西盛世烜垚文化艺术有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">83</span><span class="cc-name">太原市迎东仓储广告园</span></div>
-          <div class="cat-cell"><span class="cc-no">84</span><span class="cc-name">山西创艺鼎鑫广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">85</span><span class="cc-name">山西天丽夜景照明工程有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">86</span><span class="cc-name">太原市小店区金润堂广告工作室</span></div>
-          <div class="cat-cell"><span class="cc-no">87</span><span class="cc-name">广州闻信展览服务有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">88</span><span class="cc-name">太原华明星广告有限公司</span></div>
-          <div class="cat-cell"><span class="cc-no">89</span><span class="cc-name">南宁市经开区全之德精密五金工具铺</span></div>
-          <div class="cat-cell"><span class="cc-no">90</span><span class="cc-name">山西日日昌广告材料有限公司</span></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/昂木.jpg" alt="山西昂木广告有限责任公司"></div><div class="lc-name" title="山西昂木广告有限责任公司">山西昂木广告有限责任公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">万众钣金制造</span></div><div class="lc-name" title="山西万众钣金制造有限公司">山西万众钣金制造有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/泓名显示.jpg" alt="山西泓名显示科技有限公司"></div><div class="lc-name" title="山西泓名显示科技有限公司">山西泓名显示科技有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/阳泉正是.jpg" alt="阳泉正是电器有限公司"></div><div class="lc-name" title="阳泉正是电器有限公司">阳泉正是电器有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">雄驰商贸</span></div><div class="lc-name" title="山西雄驰商贸有限公司">山西雄驰商贸有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">联诚蓝旗灯箱制</span></div><div class="lc-name" title="太原联诚蓝旗灯箱制作有限公司">太原联诚蓝旗灯箱制作有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">甬乐标识设计</span></div><div class="lc-name" title="山西甬乐标识设计有限公司">山西甬乐标识设计有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">宏科标识广告</span></div><div class="lc-name" title="山西宏科标识广告有限公司">山西宏科标识广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">奥美广告标识工</span></div><div class="lc-name" title="山西奥美广告标识工程有限公司">山西奥美广告标识工程有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">鸿缘盛世雕刻工</span></div><div class="lc-name" title="太原鸿缘盛世雕刻工艺有限公司">太原鸿缘盛世雕刻工艺有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">章源石油科技工</span></div><div class="lc-name" title="山西章源石油科技工程股份有限公司">山西章源石油科技工程股份有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">腾元光电技术发</span></div><div class="lc-name" title="太原市腾元光电技术发展有限公司">太原市腾元光电技术发展有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">新升达广告</span></div><div class="lc-name" title="山西新升达广告有限公司">山西新升达广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/太原市华通英豪标识设计制造有限公司.jpg" alt="太原市华通英豪标识设计制造有限公司"></div><div class="lc-name" title="太原市华通英豪标识设计制造有限公司">太原市华通英豪标识设计制造有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/乾城广告.jpg" alt="山西乾城广告装饰工程有限公司"></div><div class="lc-name" title="山西乾城广告装饰工程有限公司">山西乾城广告装饰工程有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">新太阳广告</span></div><div class="lc-name" title="山西新太阳广告有限公司">山西新太阳广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">同城速印广告</span></div><div class="lc-name" title="太原同城速印广告有限公司">太原同城速印广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">（太谷）广告产</span></div><div class="lc-name" title="山西（太谷）广告产业园">山西（太谷）广告产业园</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/义信利.jpg" alt="山西义信利装饰工程有限公司"></div><div class="lc-name" title="山西义信利装饰工程有限公司">山西义信利装饰工程有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">同心立达广告</span></div><div class="lc-name" title="太原市同心立达广告有限公司">太原市同心立达广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/山西大韵广告有限公司.jpg" alt="山西大韵广告有限公司"></div><div class="lc-name" title="山西大韵广告有限公司">山西大韵广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">天异标识</span></div><div class="lc-name" title="山西天异标识有限公司">山西天异标识有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/忻州美尔策.jpg" alt="忻州市美尔策广告有限公司"></div><div class="lc-name" title="忻州市美尔策广告有限公司">忻州市美尔策广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">东森装饰工程</span></div><div class="lc-name" title="阳泉东森装饰工程有限公司">阳泉东森装饰工程有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/阳泉大成广告有限公司.jpg" alt="阳泉大成广告有限公司"></div><div class="lc-name" title="阳泉大成广告有限公司">阳泉大成广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/阳泉大禹致诚.jpg" alt="阳泉市大禹致诚广告有限公司"></div><div class="lc-name" title="阳泉市大禹致诚广告有限公司">阳泉市大禹致诚广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">城区银雨标识标</span></div><div class="lc-name" title="阳泉市城区银雨标识标牌制作中心">阳泉市城区银雨标识标牌制作中心</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">城区正平字牌</span></div><div class="lc-name" title="阳泉市城区正平字牌加工厂">阳泉市城区正平字牌加工厂</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">多彩广告</span></div><div class="lc-name" title="侯马市多彩广告有限公司">侯马市多彩广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">福运标识制作</span></div><div class="lc-name" title="山西福运标识制作有限公司">山西福运标识制作有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/朔州市朔城区尚唯广告服务部.jpg" alt="朔州市朔城区尚唯广告服务部"></div><div class="lc-name" title="朔州市朔城区尚唯广告服务部">朔州市朔城区尚唯广告服务部</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">颐秀展示广告</span></div><div class="lc-name" title="太原颐秀展示广告有限责任公司">太原颐秀展示广告有限责任公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/长治焦点.jpg" alt="长治市城区焦点广告设计部"></div><div class="lc-name" title="长治市城区焦点广告设计部">长治市城区焦点广告设计部</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">领驭传媒</span></div><div class="lc-name" title="长治市领驭传媒有限公司">长治市领驭传媒有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">艾思达广告</span></div><div class="lc-name" title="太原市艾思达广告有限公司">太原市艾思达广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">嘉慧特恺广告标</span></div><div class="lc-name" title="山西嘉慧特恺广告标识有限公司">山西嘉慧特恺广告标识有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">李星广告工程</span></div><div class="lc-name" title="山西李星广告工程有限公司">山西李星广告工程有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">晟扬文化传媒</span></div><div class="lc-name" title="山西晟扬文化传媒有限公司">山西晟扬文化传媒有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">小牛人广告</span></div><div class="lc-name" title="山西小牛人广告有限公司">山西小牛人广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">吕梁先锋广告</span></div><div class="lc-name" title="吕梁先锋广告有限公司">吕梁先锋广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">福明广告</span></div><div class="lc-name" title="孝义市福明广告有限公司">孝义市福明广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">超概念文化传媒</span></div><div class="lc-name" title="山西超概念文化传媒有限公司">山西超概念文化传媒有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">华杰广告安装</span></div><div class="lc-name" title="山西华杰广告安装">山西华杰广告安装</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/山西黑马标识.jpg" alt="山西黑马标识广告有限公司"></div><div class="lc-name" title="山西黑马标识广告有限公司">山西黑马标识广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">传美园林景观雕</span></div><div class="lc-name" title="山西传美园林景观雕塑有限公司">山西传美园林景观雕塑有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/鹏源.jpg" alt="山西鹏源文化传媒有限公司"></div><div class="lc-name" title="山西鹏源文化传媒有限公司">山西鹏源文化传媒有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">艾威广告</span></div><div class="lc-name" title="山西艾威广告有限公司">山西艾威广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">科宇文化传媒</span></div><div class="lc-name" title="代县科宇文化传媒有限公司">代县科宇文化传媒有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/太原市华太交通设施有限公司.jpg" alt="太原市华太交通设施有限公司"></div><div class="lc-name" title="太原市华太交通设施有限公司">太原市华太交通设施有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/山西恒祥文化传媒有限公司.jpg" alt="山西恒祥文化传媒有限公司"></div><div class="lc-name" title="山西恒祥文化传媒有限公司">山西恒祥文化传媒有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">浩钰广告科技工</span></div><div class="lc-name" title="山西浩钰广告科技工程有限公司">山西浩钰广告科技工程有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/很牛标识.jpg" alt="山西很牛标识制作有限公司"></div><div class="lc-name" title="山西很牛标识制作有限公司">山西很牛标识制作有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">正兴达广告</span></div><div class="lc-name" title="山西正兴达广告有限公司">山西正兴达广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">朔州匠鑫标识广</span></div><div class="lc-name" title="朔州匠鑫标识广告有限公司">朔州匠鑫标识广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">工正标识科技</span></div><div class="lc-name" title="山西工正标识科技有限公司">山西工正标识科技有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/真迪.jpg" alt="山西真迪文化传播有限公司"></div><div class="lc-name" title="山西真迪文化传播有限公司">山西真迪文化传播有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">精艺诚广告展示</span></div><div class="lc-name" title="山西精艺诚广告展示制品有限公司">山西精艺诚广告展示制品有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/鸿山.jpg" alt="昔阳县鸿山广告制作中心"></div><div class="lc-name" title="昔阳县鸿山广告制作中心">昔阳县鸿山广告制作中心</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/灵石县明达广告装饰有限公司.jpg" alt="灵石县明达广告装饰有限公司"></div><div class="lc-name" title="灵石县明达广告装饰有限公司">灵石县明达广告装饰有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">盛世景行传媒（</span></div><div class="lc-name" title="山西盛世景行传媒有限公司（盛景广告）">山西盛世景行传媒有限公司（盛景广告）</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">步睿沃电子科技</span></div><div class="lc-name" title="山西步睿沃电子科技有限公司">山西步睿沃电子科技有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/太原冰冰传媒有限公司.jpg" alt="太原冰冰做字传媒有限公司"></div><div class="lc-name" title="太原冰冰做字传媒有限公司">太原冰冰做字传媒有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">小店区陆壹玖广</span></div><div class="lc-name" title="太原市小店区陆壹玖广告服务部">太原市小店区陆壹玖广告服务部</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">宸栋空间艺术工</span></div><div class="lc-name" title="太原宸栋空间艺术工程有限公司">太原宸栋空间艺术工程有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">东杰时代广告</span></div><div class="lc-name" title="襄垣县东杰时代广告有限公司">襄垣县东杰时代广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">小店区思洋工作</span></div><div class="lc-name" title="太原市小店区思洋工作设计室">太原市小店区思洋工作设计室</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/内蒙奔赴.jpg" alt="内蒙古奔赴设计有限公司"></div><div class="lc-name" title="内蒙古奔赴设计有限公司">内蒙古奔赴设计有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">莆卓文化传媒</span></div><div class="lc-name" title="山西莆卓文化传媒有限公司">山西莆卓文化传媒有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">小店区金恒图文</span></div><div class="lc-name" title="太原市小店区金恒图文服务部">太原市小店区金恒图文服务部</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">尚品彩灯艺术</span></div><div class="lc-name" title="山西尚品彩灯艺术有限公司">山西尚品彩灯艺术有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">新耀辉传媒</span></div><div class="lc-name" title="太原新耀辉传媒有限公司">太原新耀辉传媒有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">闪亮广告</span></div><div class="lc-name" title="山西闪亮广告有限公司">山西闪亮广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">钳毕广告</span></div><div class="lc-name" title="太原市钳毕广告有限公司">太原市钳毕广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">迎泽区恒通广告</span></div><div class="lc-name" title="太原市迎泽区恒通广告工作室">太原市迎泽区恒通广告工作室</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">北同广告</span></div><div class="lc-name" title="太原北同广告有限公司">太原北同广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">东知缘光电科技</span></div><div class="lc-name" title="山西东知缘光电科技有限公司">山西东知缘光电科技有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">韦达铝材</span></div><div class="lc-name" title="安徽韦达铝材有限公司">安徽韦达铝材有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">精典实业</span></div><div class="lc-name" title="安徽精典实业有限公司">安徽精典实业有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">能装会修工程管</span></div><div class="lc-name" title="山西能装会修工程管理公司">山西能装会修工程管理公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">诚星达广告</span></div><div class="lc-name" title="山西诚星达广告有限公司">山西诚星达广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">佑德（山西）场</span></div><div class="lc-name" title="佑德（山西）场景智造股份有限公司">佑德（山西）场景智造股份有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><img src="assets/member-logos/盛世烜垚.jpg" alt="山西盛世烜垚文化艺术有限公司"></div><div class="lc-name" title="山西盛世烜垚文化艺术有限公司">山西盛世烜垚文化艺术有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">迎东仓储广告园</span></div><div class="lc-name" title="太原市迎东仓储广告园">太原市迎东仓储广告园</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">创艺鼎鑫广告</span></div><div class="lc-name" title="山西创艺鼎鑫广告有限公司">山西创艺鼎鑫广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">天丽夜景照明工</span></div><div class="lc-name" title="山西天丽夜景照明工程有限公司">山西天丽夜景照明工程有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">小店区金润堂广</span></div><div class="lc-name" title="太原市小店区金润堂广告工作室">太原市小店区金润堂广告工作室</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">闻信展览服务</span></div><div class="lc-name" title="广州闻信展览服务有限公司">广州闻信展览服务有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">华明星广告</span></div><div class="lc-name" title="太原华明星广告有限公司">太原华明星广告有限公司</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">经开区全之德精</span></div><div class="lc-name" title="南宁市经开区全之德精密五金工具铺">南宁市经开区全之德精密五金工具铺</div></div>
+          <div class="cat-cell"><div class="lc-logo"><span class="lc-textlogo">日日昌广告材料</span></div><div class="lc-name" title="山西日日昌广告材料有限公司">山西日日昌广告材料有限公司</div></div>
         </div>
       </div>
-    </div>
-  </section>
-  <div class="section-rule"></div>
-  <section class="chapter member-units" id="units">
-    <div class="wrap">
-      <div class="ch-head">
-        <div class="ch-no">03</div>
-        <div class="ch-title"><b>会员单位</b><em>MEMBER UNITS</em></div>
-        <div class="ch-note">部分会员单位标识展示</div>
-      </div>
-      <div class="logo-grid" id="logoWall"></div>
-      <div class="logo-note">— 以上为部分会员单位展示（排名不分先后） —</div>
     </div>
   </section>
   <div class="section-rule"></div>
@@ -623,7 +590,7 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
   <section class="chapter events" id="events">
     <div class="wrap">
       <div class="ch-head">
-        <div class="ch-no">04</div>
+        <div class="ch-no">02</div>
         <div class="ch-title"><b>会员活动</b><em>MEMBER ACTIVITIES</em></div>
         <div class="ch-note">交流 · 竞赛 · 公益</div>
       </div>
@@ -662,9 +629,7 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
       <path d="M138,8 C114,18 114,28 138,40 C162,52 162,62 138,74 C114,86 114,96 138,108 C162,120 162,130 138,142 C114,154 114,164 138,176"/>
     </svg>
     <a class="sn-item on" href="#top"><i class="sn-dot"></i><span class="sn-txt">页面顶部</span><i class="sn-dot"></i></a>
-    <a class="sn-item" href="#leaders"><i class="sn-dot"></i><span class="sn-txt">协会领导</span><i class="sn-dot"></i></a>
     <a class="sn-item" href="#directory"><i class="sn-dot"></i><span class="sn-txt">会员分类</span><i class="sn-dot"></i></a>
-    <a class="sn-item" href="#units"><i class="sn-dot"></i><span class="sn-txt">会员单位</span><i class="sn-dot"></i></a>
     <a class="sn-item" href="#events"><i class="sn-dot"></i><span class="sn-txt">会员活动</span><i class="sn-dot"></i></a>
   </div>
 </nav>
@@ -686,9 +651,7 @@ var LOGOS=[
  ['真迪.jpg','真迪'],['内蒙奔赴.jpg','内蒙奔赴'],['山西黑马标识.jpg','山西黑马标识'],['泓名显示.jpg','泓名显示'],
  ['阳泉大禹致诚.jpg','阳泉大禹致诚'],['太原市万柏林区路艺久广告制作服务部.jpg','太原市万柏林区路艺久广告制作服务部']
 ];
-document.getElementById('logoWall').innerHTML=LOGOS.map(function(l){
-  return '<div class="logo-cell"><img src="assets/member-logos/'+l[0]+'" alt="'+l[1]+'"></div>';
-}).join('');
+
 
 (function(){
   var nav=document.querySelector('.side-nav'), items=[].slice.call(document.querySelectorAll('.sn-item'));

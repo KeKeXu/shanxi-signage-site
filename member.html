@@ -490,7 +490,7 @@ img{max-width:100%;height:auto}
       <div class="crumb"><a href="index_gradient.html">首页</a><i>/</i><span>会员服务</span></div>
       <div class="ih-tag"><i></i><span>MEMBER SERVICES</span></div>
       <h1>会员<em>服务</em></h1>
-      <div class="ih-sub">入会须知 · 会员名单 · 会员活动　|　服务会员发展 · 共建行业生态</div>
+      <div class="ih-sub">入会流程 · 入会须知 · 规章制度 · 会员申请　|　服务会员发展 · 共建行业生态</div>
     </div>
   </section>
 
@@ -589,53 +589,6 @@ img{max-width:100%;height:auto}
     </div>
   </section>
 
-  <!-- 会员名单 -->
-  <section class="roster" id="roster">
-    <div class="bg-art" style="background-image:url('assets/patterns/art-network.svg')"></div>
-    <div class="wrap">
-      <div class="chead"><div class="chead-deco d2"></div><span class="ch-num">05</span><div class="en">Our Members</div><h2>会员名单</h2><p>覆盖标识规划 · 设计 · 制作 · 安装全产业链</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
-      <div class="stat-bar">
-        <div class="st"><b>117<small>家</small></b><span>会员单位</span></div>
-        <div class="st"><b>2<small>位</small></b><span>名誉会长</span></div>
-        <div class="st"><b>28<small>位</small></b><span>理事成员</span></div>
-        <div class="st"><b>3<small>名</small></b><span>监事</span></div>
-      </div>
-      <div class="sub-head">按职务层级浏览 <small>BY POSITION</small></div>
-      <div class="role-tabs" id="roleTabs">
-        <!-- 由 JS 渲染职务筛选按钮，联动下方会员单位标识 -->
-      </div>
-      <div class="logo-wall" id="logoWall">
-        <!-- 由 JS 渲染客户提供的会员 logo，按职务筛选 -->
-      </div>
-      <div class="logo-note" id="logoNote">— 以上为部分会员单位标识展示（排名不分先后） —</div>
-    </div>
-  </section>
-
-  <!-- 5 会员活动 -->
-  <section class="events" id="events">
-    <div class="bg-art" style="background-image:url('assets/patterns/art-hall.svg')"></div>
-    <div class="wrap">
-      <div class="chead"><div class="chead-deco d3"></div><span class="ch-num">06</span><div class="en">Member Activities</div><h2>会员活动</h2><p>交流 · 协作 · 共同发展</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
-      <div class="act-feature">
-        <div class="act-main">
-          <img src="assets/association_group.jpg" alt="全国首届标识行业职业技能大赛山西赛区合影">
-          <div class="af-badge">品牌活动</div>
-          <div class="af-body">
-            <div class="af-date">2017 . 08 . 12</div>
-            <h3>首届全国标识行业职业技能大赛山西赛区圆满成功</h3>
-            <p>协会组织会员单位参与全国首届标识行业职业技能大赛山西赛区赛事，以赛促学、以赛促训，展现山西标识行业从业者专业风采。</p>
-          </div>
-        </div>
-        <div class="act-list">
-          <div class="act-item"><div class="ai-pic"><img src="assets/banner_association.jpg" alt="常务理事会议"></div><div class="ai-b"><div class="ai-tag">协会会议</div><h4>第一届第五次常务理事会议在太原召开</h4><div class="ai-date">2019-03-12</div></div></div>
-          <div class="act-item"><div class="ai-pic"><img src="assets/leader_lijun.jpg" alt="会员走访"></div><div class="ai-b"><div class="ai-tag">会员走访</div><h4>协会走访副会长单位——山西典亮科技有限公司</h4><div class="ai-date">2026-07-16</div></div></div>
-          <div class="act-item"><div class="ai-pic"><img src="assets/case_foreign_01.png" alt="行业交流"></div><div class="ai-b"><div class="ai-tag">行业交流</div><h4>协会组织会员参加全国标识行业职业技能大赛</h4><div class="ai-date">2017-08-25</div></div></div>
-          <div class="act-item"><div class="ai-pic"><img src="assets/banner_landscape.jpg" alt="公益活动"></div><div class="ai-b"><div class="ai-tag">公益活动</div><h4>“关爱老人，走进敬老院”公益活动</h4><div class="ai-date">2017-12-27</div></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 6 FOOTER -->
   <footer class="footer">
     <div class="f-top-rule"></div>
@@ -670,7 +623,6 @@ img{max-width:100%;height:auto}
     <a class="sn-item" href="#guide"><i class="sn-dot"></i><span class="sn-txt">入会须知</span><i class="sn-dot"></i></a>
     <a class="sn-item" href="#rules"><i class="sn-dot"></i><span class="sn-txt">规章制度</span><i class="sn-dot"></i></a>
     <a class="sn-item" href="#apply"><i class="sn-dot"></i><span class="sn-txt">会员申请</span><i class="sn-dot"></i></a>
-    <a class="sn-item" href="#roster"><i class="sn-dot"></i><span class="sn-txt">会员名单</span><i class="sn-dot"></i></a>
   </div>
 </nav>
 
@@ -886,15 +838,6 @@ var LOGO_ROLE={
       b.classList.add('on'); apply(b.getAttribute('data-r'));
     });
   });
-})();
-
-/* header「会员服务」下拉：触屏点击展开 / 外部点击收起 */
-(function(){
-  var item=document.getElementById('serviceNav'), trig=item.querySelector('a');
-  trig.addEventListener('click',function(e){
-    if(window.matchMedia('(hover: none)').matches){e.preventDefault();item.classList.toggle('open')}
-  });
-  document.addEventListener('click',function(e){if(!item.contains(e.target)) item.classList.remove('open')});
 })();
 
 /* 子栏目锚点 + 侧边索引：滚动高亮与平滑滚动 */
