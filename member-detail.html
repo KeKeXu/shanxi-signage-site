@@ -342,6 +342,11 @@ img{max-width:100%;height:auto}
 .nd-list a.on:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
 body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer-events:auto;top:74px;right:0}
 
+.cover-ph{height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(145deg,#EEF5FD,#E3EEFA);border-radius:4px}
+.cover-ph span{width:96px;height:96px;border-radius:50%;background:linear-gradient(145deg,#2E7BD6,#15427C);color:#fff;font-family:var(--serif);font-size:44px;display:flex;align-items:center;justify-content:center}
+.cover-ph small{font-size:13px;color:var(--muted);letter-spacing:2px}
+.rel-ph{width:64px;height:64px;border-radius:8px;background:linear-gradient(145deg,#EEF5FD,#E3EEFA);color:var(--b-700);display:flex;align-items:center;justify-content:center;font-size:24px;font-family:var(--serif)}
+.rel-t a{color:inherit;text-decoration:none}.rel-t a:hover{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -355,12 +360,48 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
         <span><span class="cn">山西省标识行业协会</span><span class="en">SHANXI SIGNAGE ASSOCIATION</span></span>
       </a>
 <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
-      <nav class="nav"><a href="about.html">关于协会</a>
+      <nav class="nav">
+        <div class="nav-item" id="aboutNav">
+          <a href="javascript:;" class="on">关于协会<i class="caret"></i></a>
+          <div class="nav-drop"><div class="nd-list">
+            <a href="about.html?sec=intro">协会简介</a>
+            <a href="about.html?sec=structure">协会机构</a>
+            <a href="about.html?sec=history">发展历程</a>
+          </div></div>
+        </div>
         <a href="news.html">协会动态</a>
-        <a href="tech.html">行业资讯</a>
-        <a href="member.html" class="on">会员服务</a>
-        <a href="people.html">会员风采</a>
-        <a href="contact.html">联系我们</a></nav>
+        <div class="nav-item" id="industryNav">
+          <a href="javascript:;">行业资讯<i class="caret"></i></a>
+          <div class="nav-drop"><div class="nd-list">
+            <a href="tech.html?sec=latest">最新资讯</a>
+            <a href="tech.html?sec=archive">技术交流</a>
+          </div></div>
+        </div>
+        <div class="nav-item" id="serviceNav">
+          <a href="javascript:;">会员服务<i class="caret"></i></a>
+          <div class="nav-drop"><div class="nd-list">
+            <a href="member.html?sec=flow">入会流程</a>
+            <a href="member.html?sec=guide">入会须知</a>
+            <a href="member.html?sec=rules">规章制度</a>
+            <a href="member.html?sec=apply">会员申请</a>
+          </div></div>
+        </div>
+        <div class="nav-item" id="peopleNav">
+          <a href="javascript:;">会员风采<i class="caret"></i></a>
+          <div class="nav-drop"><div class="nd-list">
+            <a href="people.html?sec=honor">名誉会长单位</a>
+            <a href="people.html?sec=chairman">会展单位</a>
+            <a href="people.html?sec=secretary">秘书长单位</a>
+            <a href="people.html?sec=deputy">副秘书长单位</a>
+            <a href="people.html?sec=vice">副会长单位</a>
+            <a href="people.html?sec=chief">监事长单位</a>
+            <a href="people.html?sec=supervisor">监事单位</a>
+            <a href="people.html?sec=director">理事单位</a>
+            <a href="people.html?sec=member">会员单位</a>
+          </div></div>
+        </div>
+        <a href="contact.html">联系我们</a>
+      </nav>
     </div>
   </header>
 
@@ -427,7 +468,7 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
         <div class="f-since">EST. 2015 · TAIYUAN</div>
       </div></div></div>
       <div class="f-info">
-        <div class="f-col"><h4>快速导航</h4><div class="f-links"><a href="index_gradient.html">协会首页</a><a href="about.html">协会介绍</a><a href="news.html">协会动态</a><a href="index_gradient.html#service">供求信息</a><a href="member.html">会员服务</a><a href="index_gradient.html#tech">行业资讯</a><a href="index_gradient.html#service">广告招募</a><a href="contact.html">联系我们</a></div></div>
+        <div class="f-col"><h4>快速导航</h4><div class="f-links"><a href="index_gradient.html">协会首页</a><a href="about.html">关于协会</a><a href="about.html?sec=history">发展历程</a><a href="news.html">协会动态</a><a href="tech.html">行业资讯</a><a href="member.html">会员服务</a><a href="people.html">会员风采</a><a href="contact.html">联系我们</a></div></div>
         <div class="f-col"><h4>联系我们</h4><ul class="f-ct"><li><b>地址</b><span>太原市迎泽区迎东广告园3号楼104室</span></li><li><b>电话</b><span>15536996051</span></li></ul></div>
         <div class="f-qr"><h4>微信公众号</h4><div class="qr"><img src="assets/about_qrcode.png" alt="协会微信公众号二维码"></div></div>
       </div>
@@ -484,6 +525,116 @@ if(location.search.indexOf('static')>=0) document.body.classList.add('static-exp
   });
   window.addEventListener('resize',function(){if(window.innerWidth>900) close()});
 })();
+</script>
+<script>
+/* ===== 领导动态详情：根据 URL ?id= 渲染对应领导 ===== */
+(function(){
+  var LEADERS=[
+    {id:'lijun',n:'李 俊',nn:'李俊',r:'会长',e:'太原市天河标识有限公司',a:'太原市高新区长治路249号619室',img:'assets/leader_lijun.jpg',short:'天河标识',site:'https://www.tianhe-sign.com'},
+    {id:'leijing',n:'雷 晶',nn:'雷晶',r:'秘书长',e:'山西省标识行业协会秘书处',a:'太原市迎泽区迎东广告园3号楼104室',img:'',short:'协会秘书处',site:''},
+    {id:'liuguoyao',n:'刘国耀',nn:'刘国耀',r:'副秘书长',e:'国华电子器材经销部',a:'太原市迎泽区新建路42号-7',img:'assets/leader_liuguoyao.jpg',short:'国华电子',site:''},
+    {id:'guoguoli',n:'郭国立',nn:'郭国立',r:'执行会长',e:'太原市泰和国力广告有限公司',a:'太原市小店区亲贤北街茂业天地三号楼',img:'assets/leader_guoguoli.jpg',short:'泰和国力',site:''},
+    {id:'linzhu',n:'林 柱',nn:'林柱',r:'副会长',e:'山西典亮科技有限公司',a:'太原市迎泽区建设南路73号中正悦湾',img:'assets/leader_linzhu.jpg',short:'典亮科技',site:''},
+    {id:'guohailong',n:'郭海龙',nn:'郭海龙',r:'副会长',e:'山西极目标识设计制作股份有限公司',a:'临汾市秦蜀路40号',img:'assets/leader_guohailong.jpg',short:'极目标识',site:''},
+    {id:'zhengwenjun',n:'郑文君',nn:'郑文君',r:'副会长',e:'阳泉正是电器有限公司',a:'阳泉市城区晋东化工厂内',img:'assets/leader_zhengwenjun.jpg',short:'正是电器',site:''},
+    {id:'pengzhilin',n:'彭支林',nn:'彭支林',r:'副会长',e:'太原市森奥标识设计制作有限公司',a:'太原市小店区体育路亲贤苑1号楼',img:'assets/leader_pengzhilin.jpg',short:'森奥标识',site:''}
+  ];
+  var q=(location.search.match(/[?&]id=([^&]+)/)||[])[1]||'lijun';
+  var d=LEADERS.filter(function(x){return x.id===q})[0]||LEADERS[0];
+  var idx=LEADERS.indexOf(d), no=('0'+(idx+1)).slice(-2);
+  var cn=['一','二','三','四','五','六','七','八','九'];
+
+  // 标题区
+  document.title=d.nn+' · '+d.r+' · '+d.e+' · 山西省标识行业协会';
+  var h1=document.querySelector('.article-head h1'); if(h1) h1.textContent=d.nn+' · '+d.r+' · '+d.e;
+  var meta=document.querySelector('.ah-meta');
+  if(meta) meta.innerHTML='<span><b>职务</b> '+d.r+'</span><span><b>企业</b> '+d.e+'</span>';
+  var crumbLast=document.querySelector('.article-head .crumb span:last-child');
+  if(crumbLast) crumbLast.textContent=d.nn;
+
+  // 封面图
+  var cover=document.querySelector('.cover img');
+  if(cover){
+    if(d.img){cover.src=d.img;cover.alt=d.nn+' · '+d.r+' · '+d.e;cover.style.display='';}
+    else{
+      var ph=document.createElement('div');
+      ph.className='cover-ph';
+      ph.innerHTML='<span>'+d.nn.charAt(0)+'</span><small>'+d.nn+' · '+d.r+'</small>';
+      var cw=cover.parentNode; cw.innerHTML=''; cw.appendChild(ph);
+    }
+  }
+
+  // 正文主区（lead + fact-strip + 两个 art-p + 官网 + agenda）
+  var ac=document.getElementById('articleContent');
+  if(ac){
+    var others=LEADERS.filter(function(x){return x.id!==d.id}).slice(0,3)
+      .map(function(x){return '<li>'+x.n+' · '+x.r+'</li>'}).join('');
+    var siteHtml=d.site?'<div class="official-site-wrap"><a class="official-site" href="'+d.site+'" target="_blank" rel="noopener noreferrer">访问企业官网 <i class="os-arrow">↗</i></a></div>':'';
+    var html='<p class="lead">'+d.nn+'，现任山西省标识行业协会'+d.r+'，任职企业为'+d.e+'。</p>'
+      +'<div class="fact-strip"><div><b>'+d.r+'<small></small></b><span>协会职务</span></div>'
+      +'<div><b>'+d.short+'<small></small></b><span>任职企业</span></div>'
+      +'<div><b>'+no+'<small></small></b><span>领导班子序号</span></div></div>'
+      +'<h2 class="art-h" id="sec1"><span class="hn">一</span>基本介绍</h2>'
+      +'<p class="art-p">'+d.nn+'，山西省标识行业协会'+d.r+'，任职单位为'+d.e+'。</p>'
+      +'<h2 class="art-h" id="sec2"><span class="hn">二</span>单位信息</h2>'
+      +'<p class="art-p">企业名称：'+d.e+'。企业地址：'+d.a+'。</p>'
+      +siteHtml
+      +'<h2 class="art-h" id="sec3"><span class="hn">三</span>其他领导班子</h2>'
+      +'<ul class="agenda">'+others+'</ul>'
+      +'<div class="art-tags"><span>协会领导</span><span>'+d.r+'</span><span>会员风采</span></div>'
+      +'<div class="pager"><a href="about.html#structure"><em>PREVIOUS</em>← 返回协会机构</a>'
+      +'<a href="member-detail.html?id='+LEADERS[(idx+1)%LEADERS.length].id+'"><em>NEXT</em>下一位领导 →</a></div>';
+    // 保留 figure.cover-wrap，替换其后的内容
+    var fig=ac.querySelector('.cover-wrap');
+    ac.innerHTML='';
+    if(fig) ac.appendChild(fig);
+    var tmp=document.createElement('div'); tmp.innerHTML=html;
+    while(tmp.firstChild) ac.appendChild(tmp.firstChild);
+  }
+
+  // 相关领导（取其他3位）
+  var relBox=document.querySelector('.art-side .side-box:nth-child(2)');
+  if(relBox){
+    var rels=LEADERS.filter(function(x){return x.id!==d.id}).slice(0,3).map(function(x){
+      var pic=x.img?'<img src="'+x.img+'" alt="'+x.nn+'">':'<div class="rel-ph">'+x.nn.charAt(0)+'</div>';
+      return '<div class="rel-item"><a class="rel-pic" href="member-detail.html?id='+x.id+'">'+pic+'</a>'
+        +'<div><div class="rel-t"><a href="member-detail.html?id='+x.id+'">'+x.n+' · '+x.r+'</a></div><div class="rel-d"></div></div></div>';
+    }).join('');
+    var h3=relBox.querySelector('h3');
+    relBox.innerHTML=''; if(h3) relBox.appendChild(h3);
+    var tmp2=document.createElement('div'); tmp2.innerHTML=rels;
+    while(tmp2.firstChild) relBox.appendChild(tmp2.firstChild);
+  }
+})();
+</script>
+
+<script>
+/* 二级菜单跳转：只显示所选板块 */
+(function(){
+  var m=location.search.match(/[?&]sec=([^&]+)/); if(!m) return;
+  var sec=decodeURIComponent(m[1]);
+  var map={intro:1,structure:1,latest:1,archive:1,flow:1,guide:1,rules:1,apply:1};
+  if(!map[sec]) return;
+  document.body.classList.add('sec-only');
+  /* 隐藏其它内容板块 */
+  var sections=['intro','structure','latest','archive','flow','guide','rules','apply'];
+  sections.forEach(function(id){
+    var el=document.getElementById(id);
+    if(el && id!==sec) el.style.display='none';
+  });
+  /* 侧栏只保留当前板块与顶部 */
+  [].slice.call(document.querySelectorAll('.sn-item')).forEach(function(a){
+    var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#' && h.slice(1)!==sec && h.slice(1)!=='top') a.style.display='none';
+  });
+  /* 高亮对应二级菜单 */
+  [].slice.call(document.querySelectorAll('.nd-list a')).forEach(function(a){
+    a.classList.toggle('on',(a.getAttribute('href')||'').indexOf('sec='+sec)>=0);
+  });
+})();
+
+
+
 </script>
 </body>
 </html>

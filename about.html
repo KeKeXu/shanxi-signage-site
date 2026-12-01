@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
-<title>协会概况 · 山西省标识行业协会</title>
+<title>关于协会 · 山西省标识行业协会</title>
 <style>
 /* ============ DESIGN TOKENS（与首页完全一致） ============ */
 :root{
@@ -71,7 +71,7 @@ ul{list-style:none}
 .nav a:after{content:'';position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--gold-l);border-radius:2px;transition:width .26s}
 .nav a:hover,.nav a.on{color:#fff;font-weight:700}
 .nav a:hover:after,.nav a.on:after{width:26px}
-/* 协会概况：栏目下拉（CONTENTS） */
+/* 关于协会：栏目下拉（CONTENTS） */
 .nav-item{position:relative;height:100%;display:flex;align-items:center}
 .nav-item>a{display:flex;align-items:center;gap:8px}
 .nav-item .caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid rgba(255,255,255,.72);transition:transform .25s}
@@ -155,30 +155,6 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
 .tl-item b{display:block;font-size:13.5px;color:var(--b-900);letter-spacing:.5px;margin-top:9px}
 .tl-item p{font-size:12px;color:var(--body);line-height:1.8;margin-top:8px}
 
-/* ===== 5 协会章程 ===== */
-.ch-wrap{display:grid;grid-template-columns:330px 1fr;gap:36px;margin-top:46px;position:relative;z-index:2}
-.ch-side{border-radius:16px;padding:24px 20px;background:rgba(255,255,255,.80);border:1px solid rgba(30,90,168,.08);box-shadow:var(--shadow-s);align-self:start}
-.ch-side h3{font-size:14px;color:var(--b-900);letter-spacing:2px;padding-bottom:16px;border-bottom:1px solid rgba(30,90,168,.12);display:flex;align-items:center;gap:10px}
-.ch-side h3:before{content:'';width:4px;height:16px;background:var(--gold);border-radius:2px}
-.ch-list{margin-top:12px}
-.ch-list button{width:100%;text-align:left;border:0;background:transparent;cursor:pointer;padding:13px 14px;border-radius:9px;font-size:13.5px;color:var(--body);letter-spacing:.6px;display:flex;align-items:center;gap:12px;transition:all .22s;font-family:inherit}
-.ch-list button i{font-family:Georgia,serif;font-size:11px;font-style:normal;color:var(--b-500);flex-shrink:0;width:20px}
-.ch-list button:hover{background:rgba(30,90,168,.06);color:var(--b-700)}
-.ch-list button.on{background:linear-gradient(100deg,rgba(30,90,168,.12),rgba(74,143,216,.05));color:var(--b-900);font-weight:700;box-shadow:inset 3px 0 0 var(--b-600)}
-.ch-list button.on i{color:var(--gold)}
-.ch-main{border-radius:16px;padding:34px 40px 36px;background:rgba(255,255,255,.86);border:1px solid rgba(30,90,168,.08);box-shadow:var(--shadow-s);min-height:430px}
-.ch-panel{display:none}
-.ch-panel.on{display:block;animation:chFade .35s ease}
-@keyframes chFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.ch-panel .ch-t{font-family:var(--serif);font-size:26px;color:var(--b-900);letter-spacing:3px;padding-bottom:18px;border-bottom:2px solid rgba(199,154,75,.35);position:relative}
-.ch-panel .ch-t:after{content:'';position:absolute;left:0;bottom:-2px;width:96px;height:2px;background:var(--gold)}
-.ch-panel .ch-range{font-size:12px;color:var(--muted);letter-spacing:1.4px;margin-top:12px}
-.ch-articles{margin-top:22px}
-.ch-art{display:flex;gap:16px;padding:15px 0;border-bottom:1px dashed rgba(30,90,168,.13)}
-.ch-art:last-child{border-bottom:0}
-.ch-art b{flex-shrink:0;width:76px;font-size:13px;color:var(--b-700);letter-spacing:.5px;font-weight:700;line-height:1.9}
-.ch-art p{flex:1;font-size:14px;line-height:1.95;color:#3E5269;letter-spacing:.3px}
-
 /* ===== 6 组织架构 ===== */
 .org-chart{margin-top:46px;position:relative;z-index:2;background:rgba(255,255,255,.78);border:1px solid rgba(30,90,168,.08);border-radius:18px;box-shadow:var(--shadow-s);padding:30px 40px 26px}
 .org-chart svg{display:block;width:100%;height:auto}
@@ -191,6 +167,11 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
 /* 领导班子（复用首页人物卡） */
 .leader-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;z-index:2}
 .person{position:relative;height:320px;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,var(--b-100),#DFEAF8);box-shadow:var(--shadow-s);transition:transform .32s,box-shadow .32s}
+.person{position:relative;display:block;text-decoration:none;cursor:pointer;transition:transform .28s,box-shadow .28s}
+.person:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(30,90,168,.18)}
+.p-more{position:absolute;right:16px;top:16px;font-size:11px;letter-spacing:1px;color:var(--b-600);opacity:0;transition:opacity .25s}
+.person:hover .p-more{opacity:1}
+
 .person:hover{transform:translateY(-7px);box-shadow:var(--shadow-m)}
 .person .p-photo{position:absolute;inset:0;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .person .p-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;position:relative;z-index:1;transition:transform .6s}
@@ -203,20 +184,6 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
 .person .p-info{margin-top:11px;padding-top:11px;border-top:1px solid rgba(30,90,168,.12)}
 .person .p-info div{display:flex;gap:8px;font-size:11.5px;color:var(--body);line-height:1.6}
 .person .p-info div b{color:var(--muted);font-weight:400;flex-shrink:0}
-
-/* ===== 7 荣誉资质 ===== */
-.qual{margin-top:46px;display:grid;grid-template-columns:1fr 300px;gap:20px;position:relative;z-index:2}
-.qual-main{padding:26px 30px;border-radius:16px;background:rgba(255,255,255,.82);border:1px solid rgba(30,90,168,.08);box-shadow:var(--shadow-s)}
-.qual-main h3{font-size:16px;color:var(--b-900);letter-spacing:2px;display:flex;align-items:center;gap:11px}
-.qual-main h3:before{content:'';width:4px;height:17px;background:var(--gold);border-radius:2px}
-.qual-list{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin-top:18px}
-.ql{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed rgba(30,90,168,.13)}
-.ql b{flex-shrink:0;width:92px;font-size:12.5px;color:var(--muted);font-weight:400;letter-spacing:.5px}
-.ql span{font-size:13.5px;color:var(--ink);line-height:1.7;letter-spacing:.3px}
-.qual-qr{padding:24px;border-radius:16px;background:rgba(255,255,255,.86);border:1px solid rgba(30,90,168,.08);box-shadow:var(--shadow-s);text-align:center}
-.qual-qr img{width:132px;height:132px;object-fit:contain;display:block;margin:0 auto}
-.qual-qr b{display:block;font-size:13.5px;color:var(--b-900);letter-spacing:1.4px;margin-top:12px}
-.qual-qr span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:1px;margin-top:6px;line-height:1.7}
 
 /* ===== 10 FOOTER（与首页完全一致） ===== */
 .footer{background:radial-gradient(900px 380px at 78% 0%,rgba(90,150,225,.16),transparent 72%),linear-gradient(118deg,#0B2A4C 0%,#09233F 46%,#06172D 100%);color:rgba(255,255,255,.68);position:relative;overflow:hidden}
@@ -450,6 +417,58 @@ img{max-width:100%;height:auto}
   .leader-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 }
 
+
+/* ===== 发展历程（图文时间轴） ===== */
+.history{padding:92px 0 88px;position:relative;background:linear-gradient(118deg,#FFFEFA 0%,#F6FAFF 58%,#EDF4FC 100%)}
+.hist-v{position:relative;margin-top:46px;z-index:2}
+.hist-v:before{content:'';position:absolute;left:155px;top:12px;bottom:12px;width:2px;background:linear-gradient(180deg,rgba(30,90,168,.10),var(--b-600) 22%,var(--gold) 86%,rgba(199,154,75,.12))}
+.hist-row{display:grid;grid-template-columns:156px 1fr;position:relative;padding-bottom:32px}
+.hist-row:last-child{padding-bottom:0}
+.hist-yr{position:relative;padding:20px 24px 0 0;text-align:right}
+.hist-yr b{display:block;font-family:Georgia,serif;font-size:20px;color:var(--b-800);letter-spacing:.2px;white-space:nowrap}
+.hist-yr span{display:block;font-size:12px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+.hist-yr:after{content:'';position:absolute;right:-7px;top:25px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--b-600);box-shadow:0 0 0 5px rgba(74,143,216,.10);z-index:2}
+.hist-row:last-child .hist-yr:after{border-color:var(--gold);box-shadow:0 0 0 5px rgba(199,154,75,.16)}
+.hist-card{margin-left:34px;background:rgba(255,255,255,.82);border:1px solid rgba(30,90,168,.09);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(30,90,168,.045)}
+.hist-gal{display:grid;gap:6px;background:rgba(30,90,168,.05);padding:8px}
+.hist-gal.g1{grid-template-columns:1fr;max-width:720px;margin:0 auto}
+.hist-gal.g2{grid-template-columns:repeat(2,1fr)}
+.hist-gal.g3{grid-template-columns:repeat(3,1fr)}
+.hist-gal.g4{grid-template-columns:repeat(3,1fr)}
+.hist-gal a{position:relative;display:block;overflow:hidden;background:#dce8f5;aspect-ratio:3/2}
+.hist-gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .45s ease}
+.hist-gal a:hover img{transform:scale(1.06)}
+.hist-gal a:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.hist-body{padding:18px 24px 20px}
+.hist-body h3{font-size:16.5px;color:var(--b-900);letter-spacing:2px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.hist-body h3:before{content:'';width:4px;height:17px;background:var(--gold);border-radius:2px}
+.hist-body ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:9px 28px}
+.hist-body li{font-size:12.5px;color:var(--body);line-height:1.8;padding-left:15px;position:relative}
+.hist-body li:before{content:'';position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--gold-l)}
+.hist-body li b{color:var(--b-800);font-weight:700}
+@media (max-width:900px){
+  .hist-v:before{left:13px}
+  .hist-row{grid-template-columns:1fr;padding-left:32px}
+  .hist-yr{text-align:left;padding:0 0 10px}
+  .hist-yr b{font-size:20px}
+  .hist-yr span{margin-top:2px}
+  .hist-yr:after{left:-25px;right:auto;top:6px}
+  .hist-card{margin-left:0}
+  .hist-gal{gap:5px;padding:6px}
+  .hist-gal.g1{max-width:100%}
+  .hist-body{padding:16px 18px}
+  .hist-body ul{grid-template-columns:1fr}
+  .hist-body li{font-size:12.5px}
+}
+@media (max-width:640px){
+  .hist-row{padding-left:26px}
+  .hist-v:before{left:7px}
+  .hist-yr:after{left:-25px}
+  .hist-gal{gap:4px;padding:5px}
+  .hist-gal.g2,.hist-gal.g3,.hist-gal.g4{grid-template-columns:repeat(2,1fr)}
+  .hist-body{padding:14px 15px}
+  .hist-body h3{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -463,12 +482,48 @@ img{max-width:100%;height:auto}
         <div><div class="cn">山西省标识行业协会</div><div class="en">SHANXI SIGN INDUSTRY ASSOCIATION</div></div>
       </div>
 <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
-      <nav class="nav"><a href="about.html" class="on">关于协会</a>
+      <nav class="nav">
+        <div class="nav-item" id="aboutNav">
+          <a href="javascript:;" class="on">关于协会<i class="caret"></i></a>
+          <div class="nav-drop"><div class="nd-list">
+            <a href="about.html?sec=intro">协会简介</a>
+            <a href="about.html?sec=structure">协会机构</a>
+            <a href="about.html?sec=history">发展历程</a>
+          </div></div>
+        </div>
         <a href="news.html">协会动态</a>
-        <a href="tech.html">行业资讯</a>
-        <a href="member.html">会员服务</a>
-        <a href="people.html">会员风采</a>
-        <a href="contact.html">联系我们</a></nav>
+        <div class="nav-item" id="industryNav">
+          <a href="javascript:;">行业资讯<i class="caret"></i></a>
+          <div class="nav-drop"><div class="nd-list">
+            <a href="tech.html?sec=latest">最新资讯</a>
+            <a href="tech.html?sec=archive">技术交流</a>
+          </div></div>
+        </div>
+        <div class="nav-item" id="serviceNav">
+          <a href="javascript:;">会员服务<i class="caret"></i></a>
+          <div class="nav-drop"><div class="nd-list">
+            <a href="member.html?sec=flow">入会流程</a>
+            <a href="member.html?sec=guide">入会须知</a>
+            <a href="member.html?sec=rules">规章制度</a>
+            <a href="member.html?sec=apply">会员申请</a>
+          </div></div>
+        </div>
+        <div class="nav-item" id="peopleNav">
+          <a href="javascript:;">会员风采<i class="caret"></i></a>
+          <div class="nav-drop"><div class="nd-list">
+            <a href="people.html?sec=honor">名誉会长单位</a>
+            <a href="people.html?sec=chairman">会展单位</a>
+            <a href="people.html?sec=secretary">秘书长单位</a>
+            <a href="people.html?sec=deputy">副秘书长单位</a>
+            <a href="people.html?sec=vice">副会长单位</a>
+            <a href="people.html?sec=chief">监事长单位</a>
+            <a href="people.html?sec=supervisor">监事单位</a>
+            <a href="people.html?sec=director">理事单位</a>
+            <a href="people.html?sec=member">会员单位</a>
+          </div></div>
+        </div>
+        <a href="contact.html">联系我们</a>
+      </nav>
     </div>
   </header>
 
@@ -478,8 +533,8 @@ img{max-width:100%;height:auto}
     <div class="wrap">
       <div class="crumb"><a href="index_gradient.html">首页</a><i>/</i><span>关于协会</span></div>
       <div class="ih-tag"><i></i><span>ABOUT THE ASSOCIATION</span></div>
-      <h1>协会<em>概况</em></h1>
-      <div class="ih-sub">服务 · 自律 · 协调发展　|　做政府与会员之间的桥梁纽带</div>
+      <h1>关于<em>协会</em></h1>
+      <div class="ih-sub">服务、自律、协调发展　|　搭建政府与会员之间的桥梁纽带</div>
     </div>
   </section>
 
@@ -498,40 +553,6 @@ img{max-width:100%;height:auto}
           <div class="ip-main"><img src="assets/about_meeting_room.jpg" alt="协会会议室"><div class="cap"><b>协会办公 · 会议室</b><span>ASSOCIATION OFFICE · MEETING ROOM</span></div></div>
         </div>
       </div>
-      <div class="tl-head">发展历程</div>
-      <div class="timeline">
-        <div class="tl-item"><div class="dot"></div><div class="yr">2015</div><b>协会正式成立</b><p>10 月 23 日经山西省民政厅批准注册成立，选举产生第一届领导班子。</p></div>
-        <div class="tl-item"><div class="dot"></div><div class="yr">2023</div><b>助力高质量发展</b><p>全体会员响应号召，发挥行业工匠精神与创新精神，服务社会经济与行业提升。</p></div>
-        <div class="tl-item"><div class="dot"></div><div class="yr">2024</div><b>第三届班子产生</b><p>1 月 13 日召开第三届第一次会员大会，选举产生新一届协会领导班子。</p></div>
-        <div class="tl-item"><div class="dot"></div><div class="yr">2025</div><b>入驻迎东广告园</b><p>7 月 27 日协会办公室正式入驻，服务能力与行业影响力全面提升。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 协会章程 -->
-  <section class="charter sections-bg" id="charter">
-    <div class="bg-art" style="background-image:url('assets/patterns/art-archway.svg')"></div>
-    <div class="wrap">
-      <div class="chead"><div class="chead-deco d2"></div><span class="ch-num">02</span><div class="en">Association Charter</div><h2>协会章程</h2><p>共九章四十九条 · 2024 年 1 月 13 日表决通过</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
-      <div class="ch-wrap">
-        <div class="ch-side">
-          <h3>章程目录</h3>
-          <div class="ch-list" id="chList">
-            <button class="on" data-i="0"><i>01</i>第一章 总 则</button>
-            <button data-i="1"><i>02</i>第二章 业务范围</button>
-            <button data-i="2"><i>03</i>第三章 会员</button>
-            <button data-i="3"><i>04</i>第四章 组织机构和负责人</button>
-            <button data-i="4"><i>05</i>第五章 监事会</button>
-            <button data-i="5"><i>06</i>第六章 资产管理、使用原则</button>
-            <button data-i="6"><i>07</i>第七章 章程的修改程序</button>
-            <button data-i="7"><i>08</i>第八章 终止程序</button>
-            <button data-i="8"><i>09</i>第九章 附则</button>
-          </div>
-        </div>
-        <div class="ch-main" id="chMain">
-          <!-- 面板由 JS 按真实条款渲染 -->
-        </div>
-      </div>
     </div>
   </section>
 
@@ -539,7 +560,7 @@ img{max-width:100%;height:auto}
   <section class="structure" id="structure">
     <div class="bg-art" style="background-image:url('assets/patterns/art-pagoda.svg')"></div>
     <div class="wrap">
-      <div class="chead"><div class="chead-deco d3"></div><span class="ch-num">03</span><div class="en">Association Organization</div><h2>协会机构</h2><p>会员大会 · 理事会 · 监事会 · 秘书处</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
+      <div class="chead"><div class="chead-deco d3"></div><span class="ch-num">02</span><div class="en">Association Organization</div><h2>协会机构</h2><p>会员大会 · 理事会 · 监事会 · 秘书处</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
       <div class="org-chart">
         <svg viewBox="0 0 1240 580" aria-label="协会组织架构图">
           <defs>
@@ -596,25 +617,19 @@ img{max-width:100%;height:auto}
     </div>
   </section>
 
-  <!-- 7 荣誉资质 -->
-  <section class="honor sections-bg" id="honor">
+
+  <!-- 发展历程 -->
+  <section class="history" id="history">
+    <div class="bg-art" style="background-image:url('assets/patterns/art-hall.svg')"></div>
     <div class="wrap">
-      <div class="chead"><div class="chead-deco d1"></div><span class="ch-num">04</span><div class="en">Honors & Qualifications</div><h2>荣誉资质</h2><p>登记信息 · 资质展示</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
-      <div class="qual">
-        <div class="qual-main">
-          <h3>登记与资质信息</h3>
-          <div class="qual-list">
-            <div class="ql"><b>协会名称</b><span>山西省标识行业协会（简称"山西标协"）</span></div>
-            <div class="ql"><b>英文名称</b><span>Shanxi Sign Industry Association（SXSIA）</span></div>
-            <div class="ql"><b>成立时间</b><span>2015 年 10 月 23 日</span></div>
-            <div class="ql"><b>法人资格</b><span>具有独立社团法人资格</span></div>
-            <div class="ql"><b>登记机关</b><span>山西省民政厅</span></div>
-            <div class="ql"><b>行业主管</b><span>山西省市场监督管理局广告监督管理处</span></div>
-            <div class="ql"><b>协会性质</b><span>地方性、行业性、非营利性社会组织</span></div>
-            <div class="ql"><b>办公地址</b><span>太原市迎泽区迎东广告园 3 号楼 104 室</span></div>
-          </div>
-        </div>
-        <div class="qual-qr"><img src="assets/about_qrcode.png" alt="协会微信公众号二维码"><b>协会微信公众号</b><span>扫码关注 · 获取协会最新动态</span></div>
+      <div class="chead"><div class="chead-deco d2"></div><span class="ch-num">03</span><div class="en">Development History</div><h2>发展历程</h2><p>2015—2025 · 十年深耕，与行业共成长</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
+      <div class="hist-v">
+        <div class="hist-row"><div class="hist-yr"><b>2015—2016</b><span>奠基启航</span></div><div class="hist-card"><div class="hist-gal g2"><a href="assets/history/h01.jpg" target="_blank" title="协会成立初期座谈与成立大会合影 1"><img src="assets/history/h01.jpg" alt="协会成立初期座谈与成立大会合影 1" loading="lazy"></a><a href="assets/history/h02.jpg" target="_blank" title="协会成立初期座谈与成立大会合影 2"><img src="assets/history/h02.jpg" alt="协会成立初期座谈与成立大会合影 2" loading="lazy"></a></div><div class="hist-body"><h3 style="margin-bottom:6px">奠基启航 · 重要纪事</h3><p style="font-size:11px;color:var(--muted);letter-spacing:1px;margin:0 0 10px">协会成立初期座谈与成立大会合影</p><ul><li><b>协会诞生：</b>2015年10月23日，山西省标识行业协会正式成立，首批会员单位携手搭建行业交流平台，标志着山西标识行业步入规范化、协作化发展新阶段。</li><li><b>首任领导班子选举：</b>民主推选会长、秘书长及理事会成员，确立“服务、自律、协调发展”三大核心职能，为行业发展锚定方向。</li></ul></div></div></div>
+        <div class="hist-row"><div class="hist-yr"><b>2017—2018</b><span>聚力成长</span></div><div class="hist-card"><div class="hist-gal g1"><a href="assets/history/h03.jpg" target="_blank" title="首届全国标识行业职业技能大赛·山西赛区 1"><img src="assets/history/h03.jpg" alt="首届全国标识行业职业技能大赛·山西赛区 1" loading="lazy"></a></div><div class="hist-body"><h3 style="margin-bottom:6px">聚力成长 · 重要纪事</h3><p style="font-size:11px;color:var(--muted);letter-spacing:1px;margin:0 0 10px">首届全国标识行业职业技能大赛·山西赛区</p><ul><li><b>标准先行，规范行业：</b>规范协会工作活动程序，完善经费管理规范，遵守维护流程规定。</li><li><b>技术赋能，驱动创新：</b>举办首届全国标识行业职业技能大赛·山西赛区“大森林数控杯”职业技能大赛，搭建会员交流桥梁。</li><li><b>诚信体系认定：</b>开展《诚信企业》认定与山西省标识企业资质等级认定，形成行业自律规范与共同遵守的行为准则。</li></ul></div></div></div>
+        <div class="hist-row"><div class="hist-yr"><b>2019—2020</b><span>深化服务</span></div><div class="hist-card"><div class="hist-gal g4"><a href="assets/history/h04.jpg" target="_blank" title="换届、公益捐赠与各地联络中心授牌 1"><img src="assets/history/h04.jpg" alt="换届、公益捐赠与各地联络中心授牌 1" loading="lazy"></a><a href="assets/history/h05.jpg" target="_blank" title="换届、公益捐赠与各地联络中心授牌 2"><img src="assets/history/h05.jpg" alt="换届、公益捐赠与各地联络中心授牌 2" loading="lazy"></a><a href="assets/history/h06.jpg" target="_blank" title="换届、公益捐赠与各地联络中心授牌 3"><img src="assets/history/h06.jpg" alt="换届、公益捐赠与各地联络中心授牌 3" loading="lazy"></a><a href="assets/history/h07.jpg" target="_blank" title="换届、公益捐赠与各地联络中心授牌 4"><img src="assets/history/h07.jpg" alt="换届、公益捐赠与各地联络中心授牌 4" loading="lazy"></a><a href="assets/history/h08.jpg" target="_blank" title="换届、公益捐赠与各地联络中心授牌 5"><img src="assets/history/h08.jpg" alt="换届、公益捐赠与各地联络中心授牌 5" loading="lazy"></a><a href="assets/history/h09.jpg" target="_blank" title="换届、公益捐赠与各地联络中心授牌 6"><img src="assets/history/h09.jpg" alt="换届、公益捐赠与各地联络中心授牌 6" loading="lazy"></a></div><div class="hist-body"><h3 style="margin-bottom:6px">深化服务 · 重要纪事</h3><p style="font-size:11px;color:var(--muted);letter-spacing:1px;margin:0 0 10px">换届、公益捐赠与各地联络中心授牌</p><ul><li><b>换届稳步发展：</b>2019年12月6日召开第二届第一次全体会员大会，完成第一届至第二届领导班子更替。</li><li><b>公益链接：</b>举办“致敬英雄”礼品捐赠等公益活动，践行社会责任，展现山西标识人的温度与担当。</li><li><b>各地联络中心：</b>陆续成立临汾、阳泉、大同、忻州等联络中心，服务影响辐射全省，提升服务能力。</li></ul></div></div></div>
+        <div class="hist-row"><div class="hist-yr"><b>2021—2022</b><span>稳步发展</span></div><div class="hist-card"><div class="hist-gal g1"><a href="assets/history/h10.jpg" target="_blank" title="省内会员单位走访交流 1"><img src="assets/history/h10.jpg" alt="省内会员单位走访交流 1" loading="lazy"></a></div><div class="hist-body"><h3 style="margin-bottom:6px">稳步发展 · 重要纪事</h3><p style="font-size:11px;color:var(--muted);letter-spacing:1px;margin:0 0 10px">省内会员单位走访交流</p><ul><li><b>专业委员会建设：</b>完善协会各专业委员会组件，新增设计专业委员会。</li><li><b>会员单位走访：</b>坚定执行会员单位走访活动，加强省内会员之间的交流与合作。</li></ul></div></div></div>
+        <div class="hist-row"><div class="hist-yr"><b>2023—2024</b><span>强化资源</span></div><div class="hist-card"><div class="hist-gal g3"><a href="assets/history/h11.jpg" target="_blank" title="校企签约、华鑫杯论坛与第三届换届 1"><img src="assets/history/h11.jpg" alt="校企签约、华鑫杯论坛与第三届换届 1" loading="lazy"></a><a href="assets/history/h12.jpg" target="_blank" title="校企签约、华鑫杯论坛与第三届换届 2"><img src="assets/history/h12.jpg" alt="校企签约、华鑫杯论坛与第三届换届 2" loading="lazy"></a><a href="assets/history/h13.jpg" target="_blank" title="校企签约、华鑫杯论坛与第三届换届 3"><img src="assets/history/h13.jpg" alt="校企签约、华鑫杯论坛与第三届换届 3" loading="lazy"></a></div><div class="hist-body"><h3 style="margin-bottom:6px">强化资源 · 重要纪事</h3><p style="font-size:11px;color:var(--muted);letter-spacing:1px;margin:0 0 10px">校企签约、华鑫杯论坛与第三届换届</p><ul><li><b>校企合作：</b>组织会员企业走进山西财贸职业技术学院签订合作协议，互授“技术创新中心”“产教融合实训基地”牌匾。</li><li><b>产业论坛：</b>举办“华鑫杯”第二届泛西北七省（区）标识产业发展论坛，展现山西标协团结力量与行业担当。</li><li><b>换届更替：</b>根据章程及换届选举办法，顺利召开第三届第一次会员大会，完成第二届至第三届领导班子更替。</li></ul></div></div></div>
+        <div class="hist-row"><div class="hist-yr"><b>2025—</b><span>未来展望</span></div><div class="hist-card"><div class="hist-gal g1"><a href="assets/history/h14.jpg" target="_blank" title="锋标公益大讲堂走进山西 1"><img src="assets/history/h14.jpg" alt="锋标公益大讲堂走进山西 1" loading="lazy"></a></div><div class="hist-body"><h3 style="margin-bottom:6px">未来展望 · 重要纪事</h3><p style="font-size:11px;color:var(--muted);letter-spacing:1px;margin:0 0 10px">锋标公益大讲堂走进山西</p><ul><li><b>公益大讲堂：</b>开展“锋标公益大讲堂——走进山西”讲座，邀请全国行业精英分享最新信息与经营理念。</li><li><b>新址落成：</b>在会长单位、秘书长单位及全体会员支持下，协会乔迁现代化办公空间，集会议、培训、展示于一体，成为山西标识人的“共享之家”。</li></ul></div></div></div>
       </div>
     </div>
   </section>
@@ -631,12 +646,12 @@ img{max-width:100%;height:auto}
         </div></div>
       </div>
       <div class="f-info">
-        <div class="f-col"><h4>快速导航</h4><div class="f-links"><a href="index_gradient.html">协会首页</a><a href="about.html">协会介绍</a><a href="news.html">协会动态</a><a href="index_gradient.html#service">供求信息</a><a href="index_gradient.html#members">会员单位</a><a href="index_gradient.html#tech">行业资讯</a><a href="index_gradient.html#service">广告招募</a><a href="contact.html">联系我们</a></div></div>
+        <div class="f-col"><h4>快速导航</h4><div class="f-links"><a href="index_gradient.html">协会首页</a><a href="about.html">关于协会</a><a href="about.html?sec=history">发展历程</a><a href="news.html">协会动态</a><a href="tech.html">行业资讯</a><a href="member.html">会员服务</a><a href="people.html">会员风采</a><a href="contact.html">联系我们</a></div></div>
         <div class="f-col"><h4>联系我们</h4><ul class="f-ct"><li><b>地址</b><span>太原市迎泽区迎东广告园3号楼104室</span></li><li><b>电话</b><span>15536996051</span></li></ul></div>
         <div class="f-qr"><h4>微信公众号</h4><div class="qr"><img src="assets/about_qrcode.png" alt="协会微信公众号二维码"></div></div>
       </div>
     </div>
-    <div class="wrap f-bottom"><span class="f-copy">© 2017 山西省标识行业协会 版权所有</span><span class="f-meta">协会概况 · About the Association</span></div>
+    <div class="wrap f-bottom"><span class="f-copy">© 2017 山西省标识行业协会 版权所有</span><span class="f-meta">关于协会 · About the Association</span></div>
   </footer>
 
 </div>
@@ -650,9 +665,8 @@ img{max-width:100%;height:auto}
       <path d="M138,8 C114,18 114,28 138,40 C162,52 162,62 138,74 C114,86 114,96 138,108 C162,120 162,130 138,142"/>
     </svg>
     <a class="sn-item on" href="#intro"><i class="sn-dot"></i><span class="sn-txt">协会简介</span><i class="sn-dot"></i></a>
-    <a class="sn-item" href="#charter"><i class="sn-dot"></i><span class="sn-txt">协会章程</span><i class="sn-dot"></i></a>
     <a class="sn-item" href="#structure"><i class="sn-dot"></i><span class="sn-txt">协会机构</span><i class="sn-dot"></i></a>
-    <a class="sn-item" href="#honor"><i class="sn-dot"></i><span class="sn-txt">荣誉资质</span><i class="sn-dot"></i></a>
+    <a class="sn-item" href="#history"><i class="sn-dot"></i><span class="sn-txt">发展历程</span><i class="sn-dot"></i></a>
   </div>
 </nav>
 
@@ -675,120 +689,23 @@ if(location.search.indexOf('static')>=0) document.body.classList.add('static-exp
   place(); window.addEventListener('load',place); window.addEventListener('resize',place);
 })();
 
-/* 协会章程：真实条款数据（摘自客户《山西省标识行业协会章程（修改完整版）》） */
-var charter=[
-  {t:'第一章 总 则',r:'第一条 — 第六条',a:[
-    ['第一条','本协会的名称：山西省标识行业协会（以下简称“标协”）。   英文名称:Shanxi Sign Industry Association ，缩写SXSIA。'],
-    ['第二条','本协会的性质是由山西地区从事标识设计、制作、规划等相关专家及其他相关的企、事业单位自愿结成的全省性、行业性、非盈利性的社会组织，具有独立法人资格。'],
-    ['第三条','本协会的宗旨：遵守宪法、法律、法规和国家政策，践行社会主义核心价值观，弘扬爱国主义精神，遵守社会道德风尚；为会员服务，为行业服务，为政府服务；在政府和会员单位之间发挥桥梁和纽带作用；维护会员单位和本行业的合法权益，促进标识行业的发展。'],
-    ['第四条','本协会坚持中国共产党的全面领导，根据《中国共产党章程》的规定，设立中国共产党的组织，开展党的活动，为党组织的活动提供必要条件。'],
-    ['第五条','本协会接受行业管理部门山西省市场监督管理局的业务指导，接受社团登记管理机关山西省民政厅的监督与管理。'],
-    ['第六条','协会的住所：山西省太原市小店区亲贤北街157号。'],
-  ]},
-  {t:'第二章 业务范围',r:'第七条',a:[
-    ['第七条','协会的业务范围：<br>（一）收集行业信息，开展产业状况调研、产业发展战略与对策研究，为地方政府制定产业规划、产业政策和产业决策提供参考；<br>（二）协助政府落实相关产业扶持政策，履行行业自律职能，参与行业管理，推行行业标准，保护知识产权，实施行业监督，维护行业的共同利益和会员的合法权益；<br>（三）加强行业内外及业内企业之间的交流与合作，促进产、学、研、商紧密结合，为配置人才、技术、市场、资金等生产要素和相关资源提供服务，加速实现科技优势向经济优势的转化，争取实现多方共赢；<br>（四）积极组织会员单位参与国内外各种形式的行业交流与合作，大力引进国内外智力，对行业内重大招商引智项目提供咨询服务，并组织开展行业内的各种培训；<br>（五）组织、协调、引导行业企业实施“专利、标准和人才”战略，协助会员企业解决发展中遇到的难题，提供信息与技术、政策与法律、管理与融资、市场营销等方面的咨询服务，提高会员单位自身的经济效益；<br>（六）接受政府、部门委托的相关工作和任务。'],
-  ]},
-  {t:'第三章 会员',r:'第八条 — 第十四条',a:[
-    ['第八条','本协会的会员为单位会员。'],
-    ['第九条','申请加入协会的会员，必须具备下列条件：<br>（一）拥护协会的章程；<br>（二）有加入协会的意愿；<br>（三）在本标识的业务领域内具有一定的影响的合法组织。'],
-    ['第十条','会员入会的程序是：<br>（一）提交入会申请书；<br>（二）经理事会研究通过；<br>（三）对热心协会工作的企业或有显著成就、特殊贡献的个人，由会长提名、理事会讨论通过，可聘为本协会荣誉会员；<br>（四）会员证由协会秘书处颁发。'],
-    ['第十一条','会员享有下列权利：<br>（一）协会的选举权、被选举权和表决权；<br>（二）参加本协会活动；<br>（三）获得本协会服务的优先权；<br>（四）对协会工作的批评建议权和监督权；<br>（五）入会自愿，退会自由；<br>（六）请求协会提供帮助和提出合法权益保护的权利；<br>（七）通过协会向政府反映行业问题和情况；'],
-    ['第十二条','会员履行下列义务：<br>（一）执行协会的决议；<br>（二）维护协会合法权益；<br>（三）完成协会交办的各项工作；<br>（四）按规定交纳会费；<br>（五）及时向协会反映情况，提供有关资料。'],
-    ['第十三条','会员退会应书面通知协会，并交回会员牌证。<br>会员如果一年不缴纳会费或不参加协会活动的，视为自动退会。'],
-    ['第十四条','会员如有严重违反本章程的行为，经理事会表决通过，予以除名。'],
-  ]},
-  {t:'第四章 组织机构和负责人产生、罢免',r:'第十五条 — 第二十六条',a:[
-    ['第十五条','本团体的最高权力机构是会员大会，会员大会的职权是：<br>（一）制定和修改章程；<br>（二）选举和罢免理事、监事；<br>（三）审议理事会的工作报告和财务报告；<br>（四）决定终止事宜；<br>（五）审议会员会费的收缴标准及办法；<br>（六）决定其他重大事宜。'],
-    ['第十六条','会员大会须有2/3以上的会员出席方可召开，其决议须经到会会员2/3以上表决通过方能生效。'],
-    ['第十七条','会员大会每届4年（会员代表大会每届最长不超过5年）。因特殊情况需提前或延期换届的，须由理事会表决通过，报业务主管单位审查并经社团登记管理机关批准同意。但延期换届最长不超过1年。'],
-    ['第十八条','理事会由会员大会选举产生，是会员大会的执行机构，在闭会期间领导本团体开展日常工作，对会员大会负责。理事人数一般不超过会员人数的1/3。'],
-    ['第十九条','理事会的职权是：<br>（一）执行会员大会的决议；<br>（二）选举和罢免会长（理事长）、副会长（副理事长）、秘书长；<br>（三）筹备召开会员大会；<br>（四）向会员大会报告工作和财务状况；<br>（五）决定会员的吸收或除名；<br>（六）决定设立办事机构、分支机构、代表机构和实体机构；<br>（七）决定副秘书长、各机构主要负责人的聘任；<br>（八）领导本协会各机构开展工作；<br>（九）制定内部管理制度；<br>（十）决定其他重大事项。'],
-    ['第二十条','召开理事会会议，会长或召集人需提前5日通知全体理事、监事。理事会须有2／3以上理事出席方能召开，其决议须经到会理事1/2以上表决通过方能生效。因故不能参加者，可书面委托代表出席。<br>如有1/3理事提议，必须召开理事会会议。会长不能召集，提议理事可推选召集人。'],
-    ['第二十一条','理事会每年至少召开一次会议；情况特殊的，也可采用通讯形式召开。'],
-    ['第二十二条','本协会的会长、副会长、秘书长、监事长必须具备下列条件：<br>（一）坚持中国共产党领导，拥护中国特色社会主义，坚决执行党的路线、方针、政策，具备良好的政治素质；<br>（二）遵纪守法，勤勉尽职，个人社会信用记录良好；<br>（三）具备相应的专业知识、经验和能力，熟悉行业情况，在本会业务领域有较大影响；<br>（四）会长、副会长、秘书长身体健康，能正常履责，最高任职年龄不超过70周岁，秘书长为专职；<br>（五）具有完全民事行为能力；<br>（六）能够忠实、勤勉履行职责，维护本会和会员的合法权益；<br>（七）未被确认为失信被执行人；<br>（八）无法律、法规、国家有关规定不得担任的其他情形。<br>会长、秘书长不得兼任其他社会团体的会长、秘书长，会长和秘书长不得由同一人兼任，并不得来自于统一会员单位。'],
-    ['第二十三条','本协会会长、副会长、秘书长每届任期四年，最长不超过两届。因特殊情况需延长任期的，须经会员大会2/3以上会员表决通过，经登记管理机关批准同意后，方可任职。'],
-    ['第二十四条','本协会法定代表人由会长担任。（协会法定代表人一般应有会长担任。如因特殊情况须由副会长或秘书长担任法定代表人，经登记管理机关批准同意后，方可担任，并在章程中写明）<br>本协会法定代表人不兼任其他团体的法定代表人。'],
-    ['第二十五条','本协会会长行使下列职权：<br>（一）召集和主持理事会;<br>（二）检查会员大会、理事会决议的落实情况;<br>（三）代表本协会签署有关重要文件。<br>（四）指导秘书长及秘书处开展工作;<br>（五）提名秘书长人选，并交会员大会决定。'],
-    ['第二十六条','本协会秘书长行使下列职权：<br>（一）主持办事机构开展日常工作，组织实施年度工作计划；<br>（二）协调各分支机构、代表机构、实体机构开展工作；<br>（三）提名副秘书长以及各办事机构、分支机构、代表机构和实体机构主要负责人，交理事会决定；<br>（四）决定办事机构、代表机构、实体机构专职工作人员的聘用。<br>（五）处理其他日常事务。'],
-  ]},
-  {t:'第五章 监事会',r:'第二十七条 — 第三十条',a:[
-    ['第二十七条','本会设立监事会，监事为3人。监事会由会员大会选举产生，监事任期与理事任期相同，期满可以连选连任，协会负责人、理事、财务管理人员不得兼任监事。'],
-    ['第二十八条','监事行使下列职权：<br>（一）列席会员大会、理事会会议，确认参会人员资格，监督会员大会和理事会的选举、罢免程序；<br>（二）列席理事会并对决议事项提出质询或建议；<br>（三）监督理事会遵守法律和章程的情况。对负责人、理事、财务管理人员损害本团体利益的行为，及时予以纠正，必要时向会员大会或政府相关部门报告。<br>监事应当遵守有关法律法规和本会章程，接受会员大会领导，切实履行职责。<br>（四）检查本会财务和会计资料，向会员大会报告监事会的工作并提出建议，必要时向登记管理机关以及税务、会计主管部门反映情况；<br>（五）监事（会）有权提出召开理事会协调有关事项表决议案,依法依章、公平公正协调处理内部矛盾，并维护当事人申辩权利；'],
-    ['第二十九条','监事长职责：<br>（一）领导监事会开展工作<br>（二）召集和主持监事会会议<br>（三）签署监事会文件<br>（四）监督、检查监事（会)工作'],
-    ['第三十条','监事长因故不履行职责时，由监事长指定一名监事代行监事长职责。'],
-  ]},
-  {t:'第六章 资产管理、使用原则',r:'第三十一条 — 第三十九条',a:[
-    ['第三十一条','本协会经费来源：<br>（一）会费；<br>（二）捐赠、赞助；<br>（三）政府资助；<br>（四）在核准的业务范围内开展活动或服务的收入；<br>（五）利息；<br>（六）其他合法收入。'],
-    ['第三十二条','协会按照国家有关规定收取会员会费。'],
-    ['第三十三条','协会经费必须用于本章程规定的业务范围和事业的发展，不得在会员中分配。'],
-    ['第三十四条','协会建立严格的财务管理制度，保证会计资料合法、真实、准确、完整。'],
-    ['第三十五条','协会配备具有专业资格的会计人员。会计不得兼任出纳。会计人员必须进行会计核算，落实会计监督。会计人员调动工作或离职时，必须与接管人员办清交接手续。'],
-    ['第三十六条','协会的资产管理必须执行国家规定的财务管理制度，接受会员代表大会和财政部门的监督。资产来源属于国家拨款或者社会捐赠、资助的，必须接受审计机关的监督，并将有关情况以适当方式向社会公布。'],
-    ['第三十七条','协会换届或更换法定代表人之前必须受社团登记管理机关的财务审计。'],
-    ['第三十八条','协会的资产，任何单位、个人不得侵占、私分和挪用。'],
-    ['第三十九条','协会专职工作人员的工资、保险和福利待遇，参照国家对事业单位的有关规定执行。'],
-  ]},
-  {t:'第七章 章程的修改程序',r:'第四十条 — 第四十一条',a:[
-    ['第四十条','对协会章程的修改，须经理事会表决通过后报会员大会审议。'],
-    ['第四十一条','协会修改的章程，须在会员代表大会通过后15日内，经社团登记管理机关核准后生效。'],
-  ]},
-  {t:'第八章 终止程序及终止后的财产处理',r:'第四十二条 — 第四十六条',a:[
-    ['第四十二条','协会完成宗旨或自行解散或由于分立、合并等原因需要注销的，由理事会提出终止动议。'],
-    ['第四十三条','协会终止动议须经会员大会表决通过，并报登记管理机关审查同意。'],
-    ['第四十四条','协会终止前，须在有关机关指导下成立清算组织，清理债权债务，处理善后事宜。清算期间，不开展清算以外的活动。'],
-    ['第四十五条','协会经社团登记管理机关办理注销登记手续后即为终止。'],
-    ['第四十六条','协会终止后的剩余财产，在社团登记管理机关的监督下，按照国家有关规定，用于发展与协会宗旨相关的事业。'],
-  ]},
-  {t:'第九章　附则',r:'第四十七条 — 第四十九条',a:[
-    ['第四十七条','本章程经2024年1月13日第三届第一次会员大会表决通过。'],
-    ['第四十八条','本章程的解释权属本协会的理事会。'],
-    ['第四十九条','本章程自社团登记管理机关核准之日起生效。'],
-  ]},
-];
-(function(){
-  var main=document.getElementById('chMain'); if(!main) return;
-  function render(i){
-    var c=charter[i], s='<div class="ch-panel on"><div class="ch-t">'+c.t+'</div><div class="ch-range">'+c.r+'</div><div class="ch-articles">';
-    c.a.forEach(function(x){ s+='<div class="ch-art"><b>'+x[0]+'</b><p>'+x[1]+'</p></div>'; });
-    s+='</div></div>';
-    main.innerHTML=s;
-  }
-  render(0);
-  document.querySelectorAll('#chList button').forEach(function(b){
-    b.addEventListener('click',function(){
-      document.querySelectorAll('#chList button').forEach(function(x){x.classList.remove('on')});
-      b.classList.add('on');
-      render(parseInt(b.getAttribute('data-i'),10));
-    });
-  });
-})();
-
 /* 第三届领导班子：复用首页真实头像与资料 */
 var leaders=[
-  {n:'李 俊',r:'会长',t:'会长 · 太原市天河标识有限公司',img:'assets/leader_lijun.jpg',e:'太原市天河标识有限公司',a:'太原市高新区长治路249号619室'},
-  {n:'雷 晶',r:'秘书长',t:'秘书长 · 山西省标识行业协会',img:'',e:'山西省标识行业协会秘书处',a:'太原市迎泽区迎东广告园3号楼104室'},
-  {n:'刘国耀',r:'副秘书长',t:'副秘书长 · 国华电子器材经销部',img:'assets/leader_liuguoyao.jpg',e:'国华电子器材经销部',a:'太原市迎泽区新建路42号-7'},
-  {n:'郭国立',r:'执行会长',t:'执行会长 · 太原市泰和国力广告有限公司',img:'assets/leader_guoguoli.jpg',e:'太原市泰和国力广告有限公司',a:'太原市小店区亲贤北街茂业天地三号楼'},
-  {n:'林 柱',r:'副会长',t:'副会长 · 山西典亮科技有限公司',img:'assets/leader_linzhu.jpg',e:'山西典亮科技有限公司',a:'太原市迎泽区建设南路73号中正悦湾'},
-  {n:'郭海龙',r:'副会长',t:'副会长 · 山西极目标识设计制作股份有限公司',img:'assets/leader_guohailong.jpg',e:'山西极目标识设计制作股份有限公司',a:'临汾市秦蜀路40号'},
-  {n:'郑文君',r:'副会长',t:'副会长 · 阳泉正是电器有限公司',img:'assets/leader_zhengwenjun.jpg',e:'阳泉正是电器有限公司',a:'阳泉市城区晋东化工厂内'},
-  {n:'彭支林',r:'副会长',t:'副会长 · 太原市森奥标识设计制作有限公司',img:'assets/leader_pengzhilin.jpg',e:'太原市森奥标识设计制作有限公司',a:'太原市小店区体育路亲贤苑1号楼'}
+  {n:'李 俊',id:'lijun',r:'会长',t:'会长 · 太原市天河标识有限公司',img:'assets/leader_lijun.jpg',e:'太原市天河标识有限公司',a:'太原市高新区长治路249号619室'},
+  {n:'雷 晶',id:'leijing',r:'秘书长',t:'秘书长 · 山西省标识行业协会',img:'',e:'山西省标识行业协会秘书处',a:'太原市迎泽区迎东广告园3号楼104室'},
+  {n:'刘国耀',id:'liuguoyao',r:'副秘书长',t:'副秘书长 · 国华电子器材经销部',img:'assets/leader_liuguoyao.jpg',e:'国华电子器材经销部',a:'太原市迎泽区新建路42号-7'},
+  {n:'郭国立',id:'guoguoli',r:'执行会长',t:'执行会长 · 太原市泰和国力广告有限公司',img:'assets/leader_guoguoli.jpg',e:'太原市泰和国力广告有限公司',a:'太原市小店区亲贤北街茂业天地三号楼'},
+  {n:'林 柱',id:'linzhu',r:'副会长',t:'副会长 · 山西典亮科技有限公司',img:'assets/leader_linzhu.jpg',e:'山西典亮科技有限公司',a:'太原市迎泽区建设南路73号中正悦湾'},
+  {n:'郭海龙',id:'guohailong',r:'副会长',t:'副会长 · 山西极目标识设计制作股份有限公司',img:'assets/leader_guohailong.jpg',e:'山西极目标识设计制作股份有限公司',a:'临汾市秦蜀路40号'},
+  {n:'郑文君',id:'zhengwenjun',r:'副会长',t:'副会长 · 阳泉正是电器有限公司',img:'assets/leader_zhengwenjun.jpg',e:'阳泉正是电器有限公司',a:'阳泉市城区晋东化工厂内'},
+  {n:'彭支林',id:'pengzhilin',r:'副会长',t:'副会长 · 太原市森奥标识设计制作有限公司',img:'assets/leader_pengzhilin.jpg',e:'太原市森奥标识设计制作有限公司',a:'太原市小店区体育路亲贤苑1号楼'}
 ];
 (function(){
   var g=document.getElementById('leaderGrid'); if(!g) return;
   g.innerHTML=leaders.map(function(p){
     var photo=p.img?'<div class="p-photo has-photo"><img src="'+p.img+'" alt="'+p.n.replace(/ /g,'')+'"></div>':'<div class="p-photo"><div class="p-avatar">'+p.n.charAt(0)+'</div></div>';
-    return '<div class="person">'+photo+'<div class="p-role">'+p.r+'</div><div class="p-body"><h4>'+p.n+'</h4><div class="p-title">'+p.t+'</div><div class="p-info"><div><b>企业</b><span>'+p.e+'</span></div><div><b>地址</b><span>'+p.a+'</span></div></div></div></div>';
+    return '<a class="person" href="member-detail.html?id='+p.id+'" title="查看 '+p.n.replace(/ /g,'')+' 详情">'+photo+'<div class="p-role">'+p.r+'</div><div class="p-body"><h4>'+p.n+'</h4><div class="p-title">'+p.t+'</div><div class="p-info"><div><b>企业</b><span>'+p.e+'</span></div><div><b>地址</b><span>'+p.a+'</span></div></div></div><span class="p-more">查看详情 ↗</span></a>';
   }).join('');
-})();
-
-/* header「协会概况」下拉：触屏点击展开 / 外部点击收起 */
-(function(){
-  var item=document.getElementById('aboutNav'), trig=item.querySelector('a');
-  trig.addEventListener('click',function(e){
-    if(window.matchMedia('(hover: none)').matches){e.preventDefault();item.classList.toggle('open')}
-  });
-  document.addEventListener('click',function(e){if(!item.contains(e.target)) item.classList.remove('open')});
 })();
 
 /* 子栏目锚点 + 侧边索引：滚动高亮与平滑滚动 */
@@ -841,6 +758,35 @@ var leaders=[
   });
   window.addEventListener('resize',function(){if(window.innerWidth>900) close()});
 })();
+</script>
+
+<script>
+/* 二级菜单跳转：只显示所选板块 */
+(function(){
+  var m=location.search.match(/[?&]sec=([^&]+)/); if(!m) return;
+  var sec=decodeURIComponent(m[1]);
+  var map={intro:1,structure:1,history:1,latest:1,archive:1,flow:1,guide:1,rules:1,apply:1};
+  if(!map[sec]) return;
+  document.body.classList.add('sec-only');
+  /* 隐藏其它内容板块 */
+  var sections=['intro','structure','history','latest','archive','flow','guide','rules','apply'];
+  sections.forEach(function(id){
+    var el=document.getElementById(id);
+    if(el && id!==sec) el.style.display='none';
+  });
+  /* 侧栏只保留当前板块与顶部 */
+  [].slice.call(document.querySelectorAll('.sn-item')).forEach(function(a){
+    var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#' && h.slice(1)!==sec && h.slice(1)!=='top') a.style.display='none';
+  });
+  /* 高亮对应二级菜单 */
+  [].slice.call(document.querySelectorAll('.nd-list a')).forEach(function(a){
+    a.classList.toggle('on',(a.getAttribute('href')||'').indexOf('sec='+sec)>=0);
+  });
+})();
+
+
+
 </script>
 </body>
 </html>

@@ -347,12 +347,48 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
         <span><span class="cn">山西省标识行业协会</span><span class="en">SHANXI SIGNAGE ASSOCIATION</span></span>
       </a>
 <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
-      <nav class="nav"><a href="about.html">关于协会</a>
+      <nav class="nav">
+        <div class="nav-item" id="aboutNav">
+          <a href="javascript:;">关于协会<i class="caret"></i></a>
+          <div class="nav-drop"><div class="nd-list">
+            <a href="about.html?sec=intro">协会简介</a>
+            <a href="about.html?sec=structure">协会机构</a>
+            <a href="about.html?sec=history">发展历程</a>
+          </div></div>
+        </div>
         <a href="news.html">协会动态</a>
-        <a href="tech.html" class="on">行业资讯</a>
-        <a href="member.html">会员服务</a>
-        <a href="people.html">会员风采</a>
-        <a href="contact.html">联系我们</a></nav>
+        <div class="nav-item" id="industryNav">
+          <a href="javascript:;" class="on">行业资讯<i class="caret"></i></a>
+          <div class="nav-drop"><div class="nd-list">
+            <a href="tech.html?sec=latest">最新资讯</a>
+            <a href="tech.html?sec=archive">技术交流</a>
+          </div></div>
+        </div>
+        <div class="nav-item" id="serviceNav">
+          <a href="javascript:;">会员服务<i class="caret"></i></a>
+          <div class="nav-drop"><div class="nd-list">
+            <a href="member.html?sec=flow">入会流程</a>
+            <a href="member.html?sec=guide">入会须知</a>
+            <a href="member.html?sec=rules">规章制度</a>
+            <a href="member.html?sec=apply">会员申请</a>
+          </div></div>
+        </div>
+        <div class="nav-item" id="peopleNav">
+          <a href="javascript:;">会员风采<i class="caret"></i></a>
+          <div class="nav-drop"><div class="nd-list">
+            <a href="people.html?sec=honor">名誉会长单位</a>
+            <a href="people.html?sec=chairman">会展单位</a>
+            <a href="people.html?sec=secretary">秘书长单位</a>
+            <a href="people.html?sec=deputy">副秘书长单位</a>
+            <a href="people.html?sec=vice">副会长单位</a>
+            <a href="people.html?sec=chief">监事长单位</a>
+            <a href="people.html?sec=supervisor">监事单位</a>
+            <a href="people.html?sec=director">理事单位</a>
+            <a href="people.html?sec=member">会员单位</a>
+          </div></div>
+        </div>
+        <a href="contact.html">联系我们</a>
+      </nav>
     </div>
   </header>
 
@@ -418,7 +454,7 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
         <div class="f-since">EST. 2015 · TAIYUAN</div>
       </div></div></div>
       <div class="f-info">
-        <div class="f-col"><h4>快速导航</h4><div class="f-links"><a href="index_gradient.html">协会首页</a><a href="about.html">协会介绍</a><a href="news.html">协会动态</a><a href="index_gradient.html#service">供求信息</a><a href="member.html">会员服务</a><a href="index_gradient.html#tech">行业资讯</a><a href="index_gradient.html#service">广告招募</a><a href="contact.html">联系我们</a></div></div>
+        <div class="f-col"><h4>快速导航</h4><div class="f-links"><a href="index_gradient.html">协会首页</a><a href="about.html">关于协会</a><a href="about.html?sec=history">发展历程</a><a href="news.html">协会动态</a><a href="tech.html">行业资讯</a><a href="member.html">会员服务</a><a href="people.html">会员风采</a><a href="contact.html">联系我们</a></div></div>
         <div class="f-col"><h4>联系我们</h4><ul class="f-ct"><li><b>地址</b><span>太原市迎泽区迎东广告园3号楼104室</span></li><li><b>电话</b><span>15536996051</span></li></ul></div>
         <div class="f-qr"><h4>微信公众号</h4><div class="qr"><img src="assets/about_qrcode.png" alt="协会微信公众号二维码"></div></div>
       </div>
@@ -475,6 +511,35 @@ if(location.search.indexOf('static')>=0) document.body.classList.add('static-exp
   });
   window.addEventListener('resize',function(){if(window.innerWidth>900) close()});
 })();
+</script>
+
+<script>
+/* 二级菜单跳转：只显示所选板块 */
+(function(){
+  var m=location.search.match(/[?&]sec=([^&]+)/); if(!m) return;
+  var sec=decodeURIComponent(m[1]);
+  var map={intro:1,structure:1,latest:1,archive:1,flow:1,guide:1,rules:1,apply:1};
+  if(!map[sec]) return;
+  document.body.classList.add('sec-only');
+  /* 隐藏其它内容板块 */
+  var sections=['intro','structure','latest','archive','flow','guide','rules','apply'];
+  sections.forEach(function(id){
+    var el=document.getElementById(id);
+    if(el && id!==sec) el.style.display='none';
+  });
+  /* 侧栏只保留当前板块与顶部 */
+  [].slice.call(document.querySelectorAll('.sn-item')).forEach(function(a){
+    var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#' && h.slice(1)!==sec && h.slice(1)!=='top') a.style.display='none';
+  });
+  /* 高亮对应二级菜单 */
+  [].slice.call(document.querySelectorAll('.nd-list a')).forEach(function(a){
+    a.classList.toggle('on',(a.getAttribute('href')||'').indexOf('sec='+sec)>=0);
+  });
+})();
+
+
+
 </script>
 </body>
 </html>
