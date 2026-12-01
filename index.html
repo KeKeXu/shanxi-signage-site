@@ -154,22 +154,6 @@ ul{list-style:none}
 .about-pic .cap{position:absolute;left:26px;bottom:22px;z-index:2;color:#fff}
 .about-pic .cap b{display:block;font-size:16px;letter-spacing:2px}
 .about-pic .cap span{display:block;font-family:Georgia,serif;font-size:9px;letter-spacing:1.6px;opacity:.72;margin-top:6px}
-.about-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;background:rgba(255,255,255,.7);border-radius:16px;box-shadow:var(--shadow-s);overflow:hidden}
-.about-stats .st{text-align:center;padding:30px 0;border-right:1px solid rgba(30,90,168,.10)}
-.about-stats .st:last-child{border-right:0}
-.about-stats b{font-family:Georgia,serif;font-size:40px;color:var(--b-800)}
-.about-stats b small{font-size:15px;color:var(--gold);margin-left:4px;font-family:var(--sans)}
-.about-stats span{display:block;font-size:13px;color:var(--muted);letter-spacing:2px;margin-top:8px}
-/* 荣誉 */
-.honor{margin-top:44px}
-.honor h3{font-size:16px;color:var(--b-900);letter-spacing:2px;margin-bottom:20px;display:flex;align-items:center;gap:12px}
-.honor h3:before{content:'';width:4px;height:18px;background:var(--gold);border-radius:2px}
-.honor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.honor-item{background:rgba(255,255,255,.82);border:1px solid rgba(30,90,168,.08);border-radius:12px;padding:22px 20px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-s)}
-.honor-item .hi-ico{width:44px;height:44px;border-radius:50%;background:linear-gradient(140deg,#E3C68E,#C79A4B);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
-.honor-item b{display:block;font-size:15px;color:var(--b-900);letter-spacing:.5px}
-.honor-item span{display:block;font-size:11.5px;color:var(--muted);margin-top:5px}
-
 /* ===== 5 协会动态 图文 ===== */
 .dynamic{padding:92px 0;position:relative;background:radial-gradient(1100px 360px at 50% 0%,rgba(30,90,168,.028),transparent 76%),linear-gradient(180deg,rgba(246,250,255,.50) 0%,rgba(255,255,255,0) 52%,rgba(240,247,255,.28) 100%)}
 .dynamic .tech-grid{opacity:.6}
@@ -477,7 +461,7 @@ img{max-width:100%;height:auto}
   .hero-in{width:100%!important;max-width:100%!important}
   .h-tag,.h-title,.h-sub{max-width:100%!important}
   .dyn-grid,.nf-wrap,.tech-grid,.pub-grid,.f-info{grid-template-columns:1fr!important}
-  .honor-grid,.tech-panel,.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  .tech-panel,.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
   .mem-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
           .article-head h1{font-size:24px}
   .article-main{padding:26px 20px}
@@ -512,11 +496,6 @@ img{max-width:100%;height:auto}
   .art-side{grid-template-columns:1fr!important}
   .mem-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
   /* 手机端四列卡片改两列并压缩尺寸，避免拥挤 */
-  .honor-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-  .honor-item{padding:12px 10px;gap:8px;flex-direction:column;text-align:center;align-items:center}
-  .honor-item .hi-ico{width:36px;height:36px}
-  .honor-item b{font-size:12.5px;letter-spacing:0}
-  .honor-item span{font-size:10px;line-height:1.4;margin-top:3px}
   .tech-panel{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
   .tech-card{height:180px}
   .tech-card .tc-cap{padding:32px 10px 10px}
@@ -573,13 +552,6 @@ img{max-width:100%;height:auto}
 }
 @media (max-width:640px){
   .menu-toggle{width:38px;height:36px}
-}
-
-/* ===== 响应式补全 v5：手机端统计条降列（纯 CSS3） ===== */
-@media (max-width:640px){
-  .about-stats{grid-template-columns:repeat(2,1fr)!important;gap:0}
-  .about-stats>div{padding:16px 0}
-  .about-stats b{font-size:28px}
 }
 
 </style>
@@ -656,21 +628,6 @@ img{max-width:100%;height:auto}
           <p>目前协会共有117家会员单位，涵盖标识全产业链。2026年1月成功举办第三届三次会员大会暨2026年度盛会，回顾十年发展历程，展望行业未来。</p>
         </div>
         <div class="about-pic"><div class="cap"><b>协会活动 · 标识行业职业技能大赛山西赛区合影</b><span>ASSOCIATION EVENT · SHANXI SIGNAGE SKILLS COMPETITION</span></div></div>
-      </div>
-      <div class="about-stats">
-        <div class="st"><b>2015<small>年</small></b><span>协会成立</span></div>
-        <div class="st"><b>117<small>家</small></b><span>会员单位</span></div>
-        <div class="st"><b>28<small>位</small></b><span>理事会成员</span></div>
-        <div class="st"><b>5A<small>级</small></b><span>社会组织</span></div>
-      </div>
-      <div class="honor">
-        <h3>协会荣誉</h3>
-        <div class="honor-grid">
-          <div class="honor-item"><div class="hi-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/></svg></div><div><b>5A级社会组织</b><span>山西省民政厅评定</span></div></div>
-          <div class="honor-item"><div class="hi-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.4 5.9.9-4.3 4.2 1 5.9L12 16.6l-5.2 2.8 1-5.9L3.5 9.3l5.9-.9z"/></svg></div><div><b>全国"四好"商会</b><span>全国工商联表彰</span></div></div>
-          <div class="honor-item"><div class="hi-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/></svg></div><div><b>抗击疫情先进商协会</b><span>省级表彰</span></div></div>
-          <div class="honor-item"><div class="hi-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><b>影响太原十佳商协会</b><span>服务高质量发展出彩社会组织</span></div></div>
-        </div>
       </div>
     </div>
   </section>
