@@ -62,11 +62,15 @@ ul{list-style:none}
 
 /* 章节头 */
 .chapter{padding:82px 0 88px;position:relative}
-.ch-head{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:22px;padding-bottom:20px;border-bottom:2px solid var(--b-900);position:relative;z-index:2}
-.ch-no{font-family:Georgia,serif;font-size:52px;font-weight:700;color:rgba(199,154,75,.38);line-height:.86;letter-spacing:-3px;user-select:none;align-self:center}
-.ch-title b{display:block;font-family:var(--serif);font-size:27px;color:var(--b-900);letter-spacing:5px;line-height:1.2}
-.ch-title em{display:block;font-family:Georgia,serif;font-size:10.5px;font-style:normal;letter-spacing:3.2px;color:var(--gold);margin-top:9px}
-.ch-note{font-size:11.5px;color:var(--muted);letter-spacing:2px;padding-bottom:4px}
+/* 标题区：模仿参考站「浅灰超大英文水印 + 居中中文标题 + 短横线」 */
+.ch-head{position:relative;text-align:center;padding:46px 0 40px;border-bottom:1px solid rgba(30,90,168,.10);z-index:2}
+.ch-watermark{position:absolute;left:50%;top:2px;transform:translateX(-50%);width:100%;text-align:center;
+  font-family:Georgia,serif;font-size:clamp(50px,7vw,112px);font-weight:700;letter-spacing:14px;
+  color:rgba(30,90,168,.045);white-space:nowrap;line-height:1;user-select:none;pointer-events:none;z-index:0}
+.ch-title{position:relative;z-index:1}
+.ch-title b{display:block;font-family:var(--serif);font-size:33px;color:var(--b-900);letter-spacing:9px;line-height:1.2}
+.ch-title em{display:block;width:42px;height:3px;background:var(--gold);margin:16px auto 0;border-radius:2px}
+.ch-note{font-size:11.5px;color:var(--muted);letter-spacing:2px;margin-top:14px;position:relative;z-index:1}
 
 /* 协会领导 */
 .leaders{background:linear-gradient(118deg,#FFFEFA 0%,#F8FBFF 60%,#EDF4FC 100%)}
@@ -303,11 +307,15 @@ img{max-width:100%;height:auto}
   .nav .nav-drop{position:static!important;width:100%!important;opacity:1!important;visibility:visible!important;
        transform:none!important;pointer-events:auto!important;background:rgba(255,255,255,.04)!important;
        border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
-  .nav .nav-drop:before{display:none!important}
+  .nav .nav-drop:before,.nav .nav-drop:after{display:none!important}
   .nav .nd-list a{display:flex;padding:10px 32px!important;color:rgba(255,255,255,.72)!important;
        font-size:13px!important;border-bottom:0!important}
   .nav .nd-list a:hover,.nav .nd-list a.on{color:#E3C68E!important;background:rgba(255,255,255,.05)!important}
   .nav .nd-list a:before{display:none!important}
+  .nav .nd-list{padding:0!important}
+  .nav .nd-list:before{display:none!important}
+  .nav .nd-list a{margin:0!important;border-radius:0!important}
+  .nav .nd-list a:hover{transform:none!important}
 }
 @media (max-width:640px){
   .menu-toggle{width:38px;height:36px}
@@ -318,17 +326,26 @@ img{max-width:100%;height:auto}
   .leader-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
   .stat-strip{grid-template-columns:repeat(2,1fr)!important}
   .logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
-  .logo-wall{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+  .logo-wall{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px 14px!important}
+  .member-entry{padding:0 8px 2px}
+  .member-entry .me-name{font-size:13.5px}
+  .logo-cell{gap:14px;padding:14px 16px}
+  .logo-cell .lc-logo{flex:0 0 112px;width:112px;height:74px;padding:8px}
   .event-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
 }
 @media (max-width:640px){
   .leader-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
   .stat-strip{grid-template-columns:repeat(2,1fr)!important}
   .stat-strip .st{padding:18px 0}
-  .logo-wall{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .logo-wall{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 10px!important}
+  .member-entry{padding:0 6px 2px}
+  .member-entry .me-logo img{max-height:56px}
+  .member-entry .me-name{font-size:12.5px;letter-spacing:0}
+  .logo-cell .lc-logo{flex:0 0 92px;width:92px;height:64px;padding:6px}
+  .logo-cell .lc-name{font-size:15px}
   .logo-cell{min-height:112px;padding:10px 8px 8px}
-  .logo-cell .lc-logo{height:52px}
-  .logo-cell .lc-name{font-size:10.5px;min-height:34px;margin-top:7px;padding-top:7px}
+  .logo-cell .lc-logo{height:auto}
+  .logo-cell .lc-name{font-size:14px}
   .stat-strip b{font-size:26px}
   .logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
   .event-grid{grid-template-columns:1fr!important;gap:14px!important}
@@ -338,19 +355,20 @@ img{max-width:100%;height:auto}
 .nav-item>a{display:flex;align-items:center;gap:8px}
 .nav-item .caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid rgba(255,255,255,.72);transition:transform .25s}
 .nav-item:hover .caret,.nav-item.open .caret{transform:rotate(180deg)}
-.nav-drop{position:absolute;top:100%;right:-30px;width:260px;padding:8px 0;border-radius:2px;
-  background:#FAF8F2;border:1px solid rgba(30,90,168,.16);box-shadow:0 18px 40px rgba(3,18,40,.22);
-  opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;transition:all .25s;z-index:80}
-.nav-item:hover .nav-drop,.nav-item.open .nav-drop{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
-.nav-drop:before{content:'';position:absolute;top:-7px;right:66px;width:12px;height:12px;background:#FAF8F2;border-left:1px solid rgba(30,90,168,.16);border-top:1px solid rgba(30,90,168,.16);transform:rotate(45deg)}
-.nd-list{display:flex;flex-direction:column;margin:0}
-.nd-list a{display:flex;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(30,90,168,.09);color:var(--body)!important;font-weight:400!important;font-size:14px!important;letter-spacing:1.2px!important;line-height:1.5;transition:background .22s,color .22s;position:relative}
-.nd-list a:last-child{border-bottom:0}
+.nav-drop{position:absolute;top:calc(100% + 6px);left:50%;width:max-content;min-width:130px;padding:8px 0 9px;border-radius:9px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F7FAFE 100%);border:1px solid rgba(30,90,168,.14);box-shadow:0 18px 42px rgba(9,32,64,.17),0 4px 12px rgba(9,32,64,.07),inset 0 1px 0 rgba(255,255,255,.9);
+  opacity:0;visibility:hidden;transform:translate(-50%,-8px);pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:80}
+.nav-item:hover .nav-drop,.nav-item.open .nav-drop{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+.nav-drop:before{content:'';position:absolute;top:-6px;left:50%;margin-left:-6px;width:12px;height:12px;background:#FFFFFF;border-left:1px solid rgba(30,90,168,.14);border-top:1px solid rgba(30,90,168,.14);transform:rotate(45deg);border-radius:2px 0 0 0}
+.nav-drop:after{content:'';position:absolute;left:0;right:0;top:-8px;height:8px;background:transparent}
+.nd-list{position:relative;display:flex;flex-direction:column;margin:0;padding:0 7px}
+.nd-list:before{content:'';position:absolute;top:0;left:14px;right:14px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(30,90,168,.42),rgba(199,154,75,.42),transparent)}
+.nd-list a{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:11px 20px;margin:1px 0;border-radius:6px;color:var(--body)!important;font-weight:400!important;font-size:13.5px!important;letter-spacing:1.2px!important;line-height:1.5;transition:background .22s,color .22s,transform .22s;position:relative}
 .nd-list a:after{display:none!important}
-.nd-list a:hover{color:var(--b-900)!important;background:rgba(30,90,168,.045)}
-.nd-list a.on{color:var(--b-900)!important;font-weight:700!important;background:linear-gradient(90deg,rgba(199,154,75,.16),rgba(199,154,75,0))}
-.nd-list a.on:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
-body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer-events:auto;top:74px;right:0}
+.nd-list a:hover{color:var(--b-900)!important;background:linear-gradient(90deg,rgba(30,90,168,.05),rgba(30,90,168,.14),rgba(30,90,168,.05))!important;transform:translateX(2px)}
+.nd-list a.on{color:var(--b-900)!important;font-weight:700!important;background:linear-gradient(90deg,rgba(30,90,168,.07),rgba(30,90,168,.13),rgba(30,90,168,.07))!important}
+
+body.static-export .nav-drop{opacity:1;visibility:visible;transform:translateX(-50%);pointer-events:auto;top:86px;right:auto}
 
 
 /* ===== 会员风采：职务筛选 + 统一 logo 墙 ===== */
@@ -358,25 +376,16 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
 .sub-head{font-size:17px;color:var(--b-900);letter-spacing:2px;margin:48px 0 20px;display:flex;align-items:center;gap:12px;position:relative;z-index:2}
 .sub-head:before{content:'';width:4px;height:19px;background:var(--gold);border-radius:2px}
 .sub-head small{font-family:Georgia,serif;font-size:10px;letter-spacing:1.6px;color:var(--muted);font-weight:400;margin-left:6px}
-/* logo 墙 */
-.logo-wall{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px;position:relative;z-index:2}
-.logo-cell{min-height:138px;background:#fff;border:1px solid rgba(30,90,168,.07);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 12px 10px;box-shadow:var(--shadow-s);transition:all .25s;position:relative;overflow:hidden}
-.logo-cell:hover{transform:translateY(-4px);box-shadow:var(--shadow-m)}
-.logo-cell .lc-logo{height:66px;width:100%;display:flex;align-items:center;justify-content:center}
-.logo-cell img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .3s}
-.logo-cell:hover img{transform:scale(1.05)}
-.logo-cell .lc-name{width:100%;margin-top:9px;padding-top:9px;border-top:1px solid rgba(30,90,168,.08);font-size:11.5px;color:#334A63;line-height:1.45;text-align:center;min-height:42px;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 会员条目：多列详情式排列（无卡片），logo + 名称 + 文本纵向展示 */
+.logo-wall{position:relative;z-index:2;margin-top:30px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 18px}
+.member-entry{min-width:0;text-align:center;padding:0 10px 4px;position:relative;z-index:2}
+.member-entry:only-child,.logo-wall.single .member-entry{grid-column:1/-1;justify-self:center;width:min(100%,320px)}
+.member-entry:hover .me-name{color:var(--b-600)}
+.member-entry .me-logo{margin:0 auto 10px;min-height:66px;display:flex;align-items:center;justify-content:center}
+.member-entry .me-logo img{max-height:72px;max-width:90%;object-fit:contain}
+.member-entry .me-name{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--b-900);letter-spacing:.5px;line-height:1.55;word-break:break-word;transition:color .2s}
+.member-entry .me-text{margin:8px auto 0;font-size:12px;line-height:1.8;color:var(--body);letter-spacing:.4px;text-align:center;word-break:break-word}
 .logo-note{text-align:center;margin-top:24px;font-size:12px;color:var(--muted);letter-spacing:2px;position:relative;z-index:2}
-/* 职务筛选按钮（联动 logo 墙） */
-.role-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:2}
-.role-tabs button{border:1px solid rgba(30,90,168,.14);background:rgba(255,255,255,.7);color:var(--body);font-family:inherit;font-size:12.5px;letter-spacing:.6px;padding:9px 16px;border-radius:20px;cursor:pointer;transition:all .22s}
-.role-tabs button:hover{border-color:var(--b-500);color:var(--b-700)}
-.role-tabs button.on{background:linear-gradient(100deg,var(--b-700),var(--b-500));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(30,90,168,.24)}
-.role-tabs button em{font-family:Georgia,serif;font-style:normal;font-size:10px;opacity:.75;margin-left:6px}
-.role-tabs button.empty{opacity:.5}
-.role-tabs button.empty:hover{opacity:.78}
-.logo-empty{grid-column:1/-1;padding:54px 20px;text-align:center;background:rgba(255,255,255,.72);border:1px dashed rgba(30,90,168,.22);border-radius:12px;color:var(--b-800);font-size:13.5px;letter-spacing:1px}
 
 </style>
 </head>
@@ -420,7 +429,7 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
           <a href="javascript:;" class="on">会员风采<i class="caret"></i></a>
           <div class="nav-drop"><div class="nd-list">
             <a href="people.html?sec=honor">名誉会长单位</a>
-            <a href="people.html?sec=chairman">会展单位</a>
+            <a href="people.html?sec=chairman">会长单位</a>
             <a href="people.html?sec=secretary">秘书长单位</a>
             <a href="people.html?sec=deputy">副秘书长单位</a>
             <a href="people.html?sec=vice">副会长单位</a>
@@ -448,13 +457,11 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
   <section class="chapter role-directory" id="directory">
     <div class="wrap">
       <div class="ch-head">
-        <div class="ch-no">01</div>
-        <div class="ch-title"><b>会员名单</b><em>MEMBERS LIST</em></div>
-        <div class="ch-note">按职务层级浏览 · 客户提供的会员单位标识</div>
+        <div class="ch-watermark" id="chWatermark">MEMBERS LIST</div>
+        <div class="ch-title"><b id="chTitle">会员名单</b><em></em></div>
+        <div class="ch-note" id="chDesc">汇聚会员单位力量，共绘标识行业新图景</div>
       </div>
 
-      <div class="sub-head">按职务层级浏览 <small>BY POSITION</small></div>
-      <div class="role-tabs" id="roleTabs"></div>
       <div class="logo-wall" id="logoWall"></div>
       <div class="logo-note" id="logoNote">— 以上为部分会员单位标识展示（排名不分先后） —</div>
     </div>
@@ -536,6 +543,9 @@ var LOGO_FULLNAME={
  '阳泉大禹致诚':'阳泉市大禹致诚广告有限公司',
  '太原冰冰传媒有限公司':'太原冰冰做字传媒有限公司'
 };
+/* 会员文字介绍：客户后续提供后，按企业名称补充到此映射即会显示在名称下方；暂无文本则只显示 logo + 名称 */
+var LOGO_INTRO={
+};
 /* 各 logo 对应职务层级：来自《logo收集名单.xlsx》中的真实层级；未标注层级的客户 logo 归入会员单位 */
 var LOGO_ROLE={
  '太原市天河标识有限公司':'会长单位',
@@ -544,45 +554,18 @@ var LOGO_ROLE={
  '山西鑫立等广告喷印有限公司':'理事单位'
 };
 (function(){
-  var g=document.getElementById('logoWall'), tabs=document.getElementById('roleTabs'), note=document.getElementById('logoNote');
-  if(!g) return;
+  var g=document.getElementById('logoWall'); if(!g) return;
   var full=function(l){return LOGO_FULLNAME[l[1]]||l[1]};
   var roleOf=function(l){return LOGO_ROLE[full(l)]||'会员单位'};
   var cellHtml=function(l){
-    var name=full(l);
-    return '<div class="logo-cell" data-role="'+roleOf(l)+'"><div class="lc-logo"><img src="assets/member-logos/'+l[0]+'" alt="'+name+'"></div><div class="lc-name" title="'+name+'">'+name+'</div></div>';
+    var name=full(l), role=roleOf(l), intro=LOGO_INTRO[name]||'';
+    return '<div class="member-entry" data-role="'+role+'">'
+      +'<div class="me-logo"><img src="assets/member-logos/'+l[0]+'" alt="'+name+'"></div>'
+      +'<div class="me-name">'+name+'</div>'
+      +(intro?'<div class="me-text">'+intro+'</div>':'')
+      +'</div>';
   };
   g.innerHTML=LOGOS.map(cellHtml).join('');
-  if(!tabs) return;
-  var countOf=function(r){return LOGOS.filter(function(l){return roleOf(l)===r}).length};
-  var labels=[['all','全部标识'],[0,'名誉会长'],[1,'会长单位'],[2,'秘书长单位'],[3,'副秘书长单位'],[4,'监事长单位'],[5,'监事单位'],[6,'副会长单位'],[7,'理事单位'],[8,'会员单位']];
-  tabs.innerHTML=labels.map(function(pair,idx){
-    var r=pair[0]==='all'?'all':ROLE_ORDER[pair[0]], n=pair[0]==='all'?LOGOS.length:countOf(r);
-    return '<button data-r="'+r+'"'+(idx===0?' class="on"':'')+(n===0?' empty':'')+'>'+pair[1]+'<em>'+n+'</em></button>';
-  }).join('');
-  function apply(role){
-    var shown=0;
-    [].slice.call(g.querySelectorAll('.logo-cell')).forEach(function(c){
-      var ok=role==='all'||c.getAttribute('data-role')===role;
-      c.style.display=ok?'':'none'; if(ok) shown++;
-    });
-    var old=g.querySelector('.logo-empty'); if(old) old.parentNode.removeChild(old);
-    if(shown===0){
-      var tip=document.createElement('div');
-      tip.className='logo-empty';
-      tip.innerHTML='可切换「全部标识」或其他层级查看。';
-      g.appendChild(tip);
-    }
-    if(note) note.textContent=role==='all'
-      ? '— 以上为部分会员单位标识展示（排名不分先后） —'
-      : '— '+role+' · 共 '+shown+' 家单位标识（排名不分先后） —';
-  }
-  [].slice.call(tabs.querySelectorAll('button')).forEach(function(b){
-    b.addEventListener('click',function(){
-      [].slice.call(tabs.querySelectorAll('button')).forEach(function(x){x.classList.remove('on')});
-      b.classList.add('on'); apply(b.getAttribute('data-r'));
-    });
-  });
 })();
 
 
@@ -632,16 +615,32 @@ if(location.search.indexOf('extract')>=0) document.title='HEIGHT:'+document.body
 </script>
 
 <script>
-/* 二级菜单跳转：会员风采只显示所选类别 */
+/* 二级菜单跳转：标题区跟随菜单项，仅显示所选类别会员 */
 (function(){
   var m=location.search.match(/[?&]sec=([^&]+)/); if(!m) return;
-  var keys={honor:'名誉会长',chairman:'会长单位',secretary:'秘书长单位',deputy:'副秘书长单位',
-            vice:'副会长单位',chief:'监事长单位',supervisor:'监事单位',director:'理事单位',member:'会员单位'};
-  var role=keys[m[1]]; if(!role) return;
-  var tabs=document.getElementById('roleTabs'); if(!tabs) return;
-  var btns=[].slice.call(tabs.querySelectorAll('button'));
-  var b=btns.filter(function(x){return x.getAttribute('data-r')===role})[0];
-  if(b) b.click();
+  var keys={
+    honor:{role:'名誉会长',name:'名誉会长单位',en:'HONORARY CHAIRMAN'},
+    chairman:{role:'会长单位',name:'会长单位',en:'CHAIRMAN'},
+    secretary:{role:'秘书长单位',name:'秘书长单位',en:'SECRETARY GENERAL'},
+    deputy:{role:'副秘书长单位',name:'副秘书长单位',en:'DEPUTY SECRETARY'},
+    vice:{role:'副会长单位',name:'副会长单位',en:'VICE CHAIRMAN'},
+    chief:{role:'监事长单位',name:'监事长单位',en:'CHIEF SUPERVISOR'},
+    supervisor:{role:'监事单位',name:'监事单位',en:'SUPERVISOR'},
+    director:{role:'理事单位',name:'理事单位',en:'DIRECTOR UNIT'},
+    member:{role:'会员单位',name:'会员单位',en:'MEMBER UNIT'}
+  };
+  var k=keys[m[1]]; if(!k) return;
+  var wt=document.getElementById('chWatermark'), tt=document.getElementById('chTitle'),
+      note=document.getElementById('logoNote');
+  if(wt){wt.textContent=k.en;wt.style.fontSize='clamp(28px,4.2vw,68px)';wt.style.letterSpacing='8px'}
+  if(tt) tt.textContent=k.name;
+  var shown=0;
+  [].slice.call(document.querySelectorAll('.member-entry')).forEach(function(c){
+    var ok=c.getAttribute('data-role')===k.role; c.style.display=ok?'':'none'; if(ok) shown++;
+  });
+  var wall=document.querySelector('.logo-wall');
+  if(wall && shown===1) wall.classList.add('single');
+  if(note) note.textContent='— '+k.name+' · 排名不分先后 —';
   document.body.classList.add('sec-only');
   [].slice.call(document.querySelectorAll('.nd-list a')).forEach(function(a){
     a.classList.toggle('on',(a.getAttribute('href')||'').indexOf('sec='+m[1])>=0);

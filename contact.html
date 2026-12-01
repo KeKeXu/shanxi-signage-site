@@ -61,8 +61,7 @@ a{text-decoration:none;color:inherit}
 
 /* 章节头 */
 .chapter{padding:82px 0 88px;position:relative}
-.ch-head{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:22px;padding-bottom:20px;border-bottom:2px solid var(--b-900);position:relative;z-index:2}
-.ch-no{font-family:Georgia,serif;font-size:52px;font-weight:700;color:rgba(199,154,75,.38);line-height:.86;letter-spacing:-3px;user-select:none;align-self:center}
+.ch-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:22px;padding-bottom:20px;border-bottom:2px solid var(--b-900);position:relative;z-index:2}
 .ch-title b{display:block;font-family:var(--serif);font-size:27px;color:var(--b-900);letter-spacing:5px;line-height:1.2}
 .ch-title em{display:block;font-family:Georgia,serif;font-size:10.5px;font-style:normal;letter-spacing:3.2px;color:var(--gold);margin-top:9px}
 .ch-note{font-size:11.5px;color:var(--muted);letter-spacing:2px;padding-bottom:4px}
@@ -290,11 +289,15 @@ img{max-width:100%;height:auto}
   .nav .nav-drop{position:static!important;width:100%!important;opacity:1!important;visibility:visible!important;
        transform:none!important;pointer-events:auto!important;background:rgba(255,255,255,.04)!important;
        border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
-  .nav .nav-drop:before{display:none!important}
+  .nav .nav-drop:before,.nav .nav-drop:after{display:none!important}
   .nav .nd-list a{display:flex;padding:10px 32px!important;color:rgba(255,255,255,.72)!important;
        font-size:13px!important;border-bottom:0!important}
   .nav .nd-list a:hover,.nav .nd-list a.on{color:#E3C68E!important;background:rgba(255,255,255,.05)!important}
   .nav .nd-list a:before{display:none!important}
+  .nav .nd-list{padding:0!important}
+  .nav .nd-list:before{display:none!important}
+  .nav .nd-list a{margin:0!important;border-radius:0!important}
+  .nav .nd-list a:hover{transform:none!important}
 }
 @media (max-width:640px){
   .menu-toggle{width:38px;height:36px}
@@ -303,19 +306,20 @@ img{max-width:100%;height:auto}
 .nav-item>a{display:flex;align-items:center;gap:8px}
 .nav-item .caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid rgba(255,255,255,.72);transition:transform .25s}
 .nav-item:hover .caret,.nav-item.open .caret{transform:rotate(180deg)}
-.nav-drop{position:absolute;top:100%;right:-30px;width:260px;padding:8px 0;border-radius:2px;
-  background:#FAF8F2;border:1px solid rgba(30,90,168,.16);box-shadow:0 18px 40px rgba(3,18,40,.22);
-  opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;transition:all .25s;z-index:80}
-.nav-item:hover .nav-drop,.nav-item.open .nav-drop{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
-.nav-drop:before{content:'';position:absolute;top:-7px;right:66px;width:12px;height:12px;background:#FAF8F2;border-left:1px solid rgba(30,90,168,.16);border-top:1px solid rgba(30,90,168,.16);transform:rotate(45deg)}
-.nd-list{display:flex;flex-direction:column;margin:0}
-.nd-list a{display:flex;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(30,90,168,.09);color:var(--body)!important;font-weight:400!important;font-size:14px!important;letter-spacing:1.2px!important;line-height:1.5;transition:background .22s,color .22s;position:relative}
-.nd-list a:last-child{border-bottom:0}
+.nav-drop{position:absolute;top:calc(100% + 6px);left:50%;width:max-content;min-width:130px;padding:8px 0 9px;border-radius:9px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F7FAFE 100%);border:1px solid rgba(30,90,168,.14);box-shadow:0 18px 42px rgba(9,32,64,.17),0 4px 12px rgba(9,32,64,.07),inset 0 1px 0 rgba(255,255,255,.9);
+  opacity:0;visibility:hidden;transform:translate(-50%,-8px);pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:80}
+.nav-item:hover .nav-drop,.nav-item.open .nav-drop{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+.nav-drop:before{content:'';position:absolute;top:-6px;left:50%;margin-left:-6px;width:12px;height:12px;background:#FFFFFF;border-left:1px solid rgba(30,90,168,.14);border-top:1px solid rgba(30,90,168,.14);transform:rotate(45deg);border-radius:2px 0 0 0}
+.nav-drop:after{content:'';position:absolute;left:0;right:0;top:-8px;height:8px;background:transparent}
+.nd-list{position:relative;display:flex;flex-direction:column;margin:0;padding:0 7px}
+.nd-list:before{content:'';position:absolute;top:0;left:14px;right:14px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(30,90,168,.42),rgba(199,154,75,.42),transparent)}
+.nd-list a{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:11px 20px;margin:1px 0;border-radius:6px;color:var(--body)!important;font-weight:400!important;font-size:13.5px!important;letter-spacing:1.2px!important;line-height:1.5;transition:background .22s,color .22s,transform .22s;position:relative}
 .nd-list a:after{display:none!important}
-.nd-list a:hover{color:var(--b-900)!important;background:rgba(30,90,168,.045)}
-.nd-list a.on{color:var(--b-900)!important;font-weight:700!important;background:linear-gradient(90deg,rgba(199,154,75,.16),rgba(199,154,75,0))}
-.nd-list a.on:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
-body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer-events:auto;top:74px;right:0}
+.nd-list a:hover{color:var(--b-900)!important;background:linear-gradient(90deg,rgba(30,90,168,.05),rgba(30,90,168,.14),rgba(30,90,168,.05))!important;transform:translateX(2px)}
+.nd-list a.on{color:var(--b-900)!important;font-weight:700!important;background:linear-gradient(90deg,rgba(30,90,168,.07),rgba(30,90,168,.13),rgba(30,90,168,.07))!important}
+
+body.static-export .nav-drop{opacity:1;visibility:visible;transform:translateX(-50%);pointer-events:auto;top:86px;right:auto}
 
 </style>
 </head>
@@ -359,7 +363,7 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
           <a href="javascript:;">会员风采<i class="caret"></i></a>
           <div class="nav-drop"><div class="nd-list">
             <a href="people.html?sec=honor">名誉会长单位</a>
-            <a href="people.html?sec=chairman">会展单位</a>
+            <a href="people.html?sec=chairman">会长单位</a>
             <a href="people.html?sec=secretary">秘书长单位</a>
             <a href="people.html?sec=deputy">副秘书长单位</a>
             <a href="people.html?sec=vice">副会长单位</a>
@@ -388,7 +392,7 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer
     <div class="bg-art" style="background-image:url('assets/patterns/art-geometry.svg')"></div>
     <div class="wrap">
       <div class="ch-head">
-        <div class="ch-no">01</div>
+        
         <div class="ch-title"><b>联系方式</b><em>CONTACT CHANNELS</em></div>
         <div class="ch-note">协会官方渠道与秘书处联系信息</div>
       </div>

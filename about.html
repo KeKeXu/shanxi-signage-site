@@ -37,18 +37,17 @@ ul{list-style:none}
   width:620px;height:560px;right:-40px;top:60px}
 .sections-bg .bg-art{left:-60px;right:auto}
 /* 章节带（与首页一致：编号+标题+英文+副标题+右侧入口） */
-.chead{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:24px;row-gap:2px;position:relative;z-index:2;min-height:86px;margin-bottom:8px}
-.chead .ch-num{grid-column:1;grid-row:1/3;font-family:Georgia,serif;font-size:58px;font-weight:700;line-height:.86;color:rgba(199,154,75,.42);letter-spacing:-4px;user-select:none}
-.chead h2{grid-column:2;grid-row:1/3;font-size:40px;font-weight:700;color:var(--b-900);letter-spacing:6px;white-space:nowrap;text-shadow:0 2px 0 rgba(255,255,255,.85),0 8px 20px rgba(30,90,168,.12)}
-.chead .en{grid-column:3;grid-row:1;align-self:end;font-family:Georgia,serif;font-size:10.5px;letter-spacing:5px;color:var(--b-500);text-transform:uppercase;display:inline-flex;align-items:center;gap:12px}
+.chead{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:24px;row-gap:2px;position:relative;z-index:2;min-height:86px;margin-bottom:8px}
+.chead h2{grid-column:1;grid-row:1/3;font-size:40px;font-weight:700;color:var(--b-900);letter-spacing:6px;white-space:nowrap;text-shadow:0 2px 0 rgba(255,255,255,.85),0 8px 20px rgba(30,90,168,.12)}
+.chead .en{grid-column:2;grid-row:1;align-self:end;font-family:Georgia,serif;font-size:10.5px;letter-spacing:5px;color:var(--b-500);text-transform:uppercase;display:inline-flex;align-items:center;gap:12px}
 .chead .en:after{content:'';width:30px;height:1px;background:linear-gradient(90deg,transparent,rgba(74,143,216,.55));transform:scaleX(-1)}
-.chead p{grid-column:3;grid-row:2;align-self:start;font-size:12.5px;color:var(--muted);letter-spacing:2px;margin-top:0}
+.chead p{grid-column:2;grid-row:2;align-self:start;font-size:12.5px;color:var(--muted);letter-spacing:2px;margin-top:0}
 .chead > *{position:relative;z-index:1}
 .chead-deco{position:absolute;left:50%;top:50%;width:1480px;height:170px;transform:translate(-50%,-50%);pointer-events:none;z-index:0;opacity:.9;background:center center/contain no-repeat}
 .chead-deco.d1{background-image:url('assets/title_deco.png')}
 .chead-deco.d2{background-image:url('assets/title_deco1.png')}
 .chead-deco.d3{background-image:url('assets/title_deco3.png')}
-.chead .chead-more{grid-column:4;grid-row:1/3;justify-self:end;letter-spacing:2px}
+.chead .chead-more{grid-column:3;grid-row:1/3;justify-self:end;letter-spacing:2px}
 .more-link{position:relative;display:inline-flex;align-items:center;gap:16px;padding:6px 0;color:var(--b-700);font-size:14px;font-weight:600;letter-spacing:2px;transition:color .25s}
 .more-link .ml-txt{position:relative;padding-bottom:9px}
 .more-link .ml-txt:before{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:rgba(30,90,168,.16)}
@@ -77,21 +76,20 @@ ul{list-style:none}
 .nav-item .caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid rgba(255,255,255,.72);transition:transform .25s}
 .nav-item:hover .caret,.nav-item.open .caret{transform:rotate(180deg)}
 /* 下拉：暖白纸质编辑部风格，仅保留栏目名 */
-.nav-drop{position:absolute;top:100%;right:-30px;width:260px;padding:8px 0;border-radius:2px;
-  background:#FAF8F2;border:1px solid rgba(30,90,168,.16);
-  box-shadow:0 26px 60px rgba(6,28,58,.34),0 6px 16px rgba(6,28,58,.14);
-  opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;
-  transition:opacity .26s,transform .30s cubic-bezier(.2,.7,.3,1),visibility .26s;z-index:50}
-.nav-item:hover .nav-drop,.nav-item.open .nav-drop{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
-.nav-drop:before{content:'';position:absolute;top:-7px;right:66px;width:12px;height:12px;background:#FAF8F2;border-left:1px solid rgba(30,90,168,.16);border-top:1px solid rgba(30,90,168,.16);transform:rotate(45deg)}
-.nd-list{display:flex;flex-direction:column;margin:0}
-.nd-list a{display:flex;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(30,90,168,.09);color:var(--body)!important;font-weight:400!important;font-size:14px!important;letter-spacing:1.2px!important;line-height:1.5;transition:background .22s,color .22s;position:relative}
-.nd-list a:last-child{border-bottom:0}
+.nav-drop{position:absolute;top:calc(100% + 6px);left:50%;width:max-content;min-width:130px;padding:8px 0 9px;border-radius:9px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F7FAFE 100%);border:1px solid rgba(30,90,168,.14);box-shadow:0 18px 42px rgba(9,32,64,.17),0 4px 12px rgba(9,32,64,.07),inset 0 1px 0 rgba(255,255,255,.9);
+  opacity:0;visibility:hidden;transform:translate(-50%,-8px);pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:80}
+.nav-item:hover .nav-drop,.nav-item.open .nav-drop{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+.nav-drop:before{content:'';position:absolute;top:-6px;left:50%;margin-left:-6px;width:12px;height:12px;background:#FFFFFF;border-left:1px solid rgba(30,90,168,.14);border-top:1px solid rgba(30,90,168,.14);transform:rotate(45deg);border-radius:2px 0 0 0}
+.nav-drop:after{content:'';position:absolute;left:0;right:0;top:-8px;height:8px;background:transparent}
+.nd-list{position:relative;display:flex;flex-direction:column;margin:0;padding:0 7px}
+.nd-list:before{content:'';position:absolute;top:0;left:14px;right:14px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(30,90,168,.42),rgba(199,154,75,.42),transparent)}
+.nd-list a{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:11px 20px;margin:1px 0;border-radius:6px;color:var(--body)!important;font-weight:400!important;font-size:13.5px!important;letter-spacing:1.2px!important;line-height:1.5;transition:background .22s,color .22s,transform .22s;position:relative}
 .nd-list a:after{display:none!important}
-.nd-list a:hover{color:var(--b-900)!important;background:rgba(30,90,168,.045)}
-.nd-list a.on{color:var(--b-900)!important;font-weight:700!important;background:linear-gradient(90deg,rgba(199,154,75,.16),rgba(199,154,75,0))}
-.nd-list a.on:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
-body.static-export .nav-drop{opacity:1;visibility:visible;transform:none;pointer-events:auto;top:74px;right:0}
+.nd-list a:hover{color:var(--b-900)!important;background:linear-gradient(90deg,rgba(30,90,168,.05),rgba(30,90,168,.14),rgba(30,90,168,.05))!important;transform:translateX(2px)}
+.nd-list a.on{color:var(--b-900)!important;font-weight:700!important;background:linear-gradient(90deg,rgba(30,90,168,.07),rgba(30,90,168,.13),rgba(30,90,168,.07))!important}
+
+body.static-export .nav-drop{opacity:1;visibility:visible;transform:translateX(-50%);pointer-events:auto;top:86px;right:auto}
 
 /* ===== 2 内页 HERO ===== */
 .inner-hero{height:368px;position:relative;overflow:hidden;padding-top:86px;
@@ -386,11 +384,15 @@ img{max-width:100%;height:auto}
   .nav .nav-drop{position:static!important;width:100%!important;opacity:1!important;visibility:visible!important;
        transform:none!important;pointer-events:auto!important;background:rgba(255,255,255,.04)!important;
        border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
-  .nav .nav-drop:before{display:none!important}
+  .nav .nav-drop:before,.nav .nav-drop:after{display:none!important}
   .nav .nd-list a{display:flex;padding:10px 32px!important;color:rgba(255,255,255,.72)!important;
        font-size:13px!important;border-bottom:0!important}
   .nav .nd-list a:hover,.nav .nd-list a.on{color:#E3C68E!important;background:rgba(255,255,255,.05)!important}
   .nav .nd-list a:before{display:none!important}
+  .nav .nd-list{padding:0!important}
+  .nav .nd-list:before{display:none!important}
+  .nav .nd-list a{margin:0!important;border-radius:0!important}
+  .nav .nd-list a:hover{transform:none!important}
 }
 @media (max-width:640px){
   .menu-toggle{width:38px;height:36px}
@@ -512,7 +514,7 @@ img{max-width:100%;height:auto}
           <a href="javascript:;">会员风采<i class="caret"></i></a>
           <div class="nav-drop"><div class="nd-list">
             <a href="people.html?sec=honor">名誉会长单位</a>
-            <a href="people.html?sec=chairman">会展单位</a>
+            <a href="people.html?sec=chairman">会长单位</a>
             <a href="people.html?sec=secretary">秘书长单位</a>
             <a href="people.html?sec=deputy">副秘书长单位</a>
             <a href="people.html?sec=vice">副会长单位</a>
@@ -542,7 +544,7 @@ img{max-width:100%;height:auto}
   <section class="intro" id="intro">
     <div class="bg-art" style="background-image:url('assets/patterns/art-hall.svg')"></div>
     <div class="wrap">
-      <div class="chead"><div class="chead-deco d1"></div><span class="ch-num">01</span><div class="en">Association Introduction</div><h2>协会简介</h2><p>全省性 · 行业性 · 非营利性社会组织</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
+      <div class="chead"><div class="chead-deco d1"></div><div class="en">Association Introduction</div><h2>协会简介</h2><p>全省性 · 行业性 · 非营利性社会组织</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
       <div class="intro-lead">
         <div class="intro-txt">
           <p class="drop">山西省标识行业协会是由山西省从事标识设计、制作等相关的企、事业单位、学术机构及专家等自愿结成的全省性、行业性、非盈利性的社会组织，具有独立法人资格。"服务、自律、协调发展"是本协会的基本宗旨；遵守国家的法律和社会道德风尚；维护会员单位和本行业的合法权益；在政府、社会和会员单位之间发挥桥梁和纽带作用；引导全省标识行业的自我约束、自我完善，倡导良好的行业风气，提升山西标识行业的品质、形象，促进山西省标识业的健康发展。</p>
@@ -560,7 +562,7 @@ img{max-width:100%;height:auto}
   <section class="structure" id="structure">
     <div class="bg-art" style="background-image:url('assets/patterns/art-pagoda.svg')"></div>
     <div class="wrap">
-      <div class="chead"><div class="chead-deco d3"></div><span class="ch-num">02</span><div class="en">Association Organization</div><h2>协会机构</h2><p>会员大会 · 理事会 · 监事会 · 秘书处</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
+      <div class="chead"><div class="chead-deco d3"></div><div class="en">Association Organization</div><h2>协会机构</h2><p>会员大会 · 理事会 · 监事会 · 秘书处</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
       <div class="org-chart">
         <svg viewBox="0 0 1240 580" aria-label="协会组织架构图">
           <defs>
@@ -622,7 +624,7 @@ img{max-width:100%;height:auto}
   <section class="history" id="history">
     <div class="bg-art" style="background-image:url('assets/patterns/art-hall.svg')"></div>
     <div class="wrap">
-      <div class="chead"><div class="chead-deco d2"></div><span class="ch-num">03</span><div class="en">Development History</div><h2>发展历程</h2><p>2015—2025 · 十年深耕，与行业共成长</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
+      <div class="chead"><div class="chead-deco d2"></div><div class="en">Development History</div><h2>发展历程</h2><p>2015—2025 · 十年深耕，与行业共成长</p><a class="more-link chead-more" href="#top"><span class="ml-txt">返回顶部</span><i class="ml-ico">↗</i></a></div>
       <div class="hist-v">
         <div class="hist-row"><div class="hist-yr"><b>2015—2016</b><span>奠基启航</span></div><div class="hist-card"><div class="hist-gal g2"><a href="assets/history/h01.jpg" target="_blank" title="协会成立初期座谈与成立大会合影 1"><img src="assets/history/h01.jpg" alt="协会成立初期座谈与成立大会合影 1" loading="lazy"></a><a href="assets/history/h02.jpg" target="_blank" title="协会成立初期座谈与成立大会合影 2"><img src="assets/history/h02.jpg" alt="协会成立初期座谈与成立大会合影 2" loading="lazy"></a></div><div class="hist-body"><h3 style="margin-bottom:6px">奠基启航 · 重要纪事</h3><p style="font-size:11px;color:var(--muted);letter-spacing:1px;margin:0 0 10px">协会成立初期座谈与成立大会合影</p><ul><li><b>协会诞生：</b>2015年10月23日，山西省标识行业协会正式成立，首批会员单位携手搭建行业交流平台，标志着山西标识行业步入规范化、协作化发展新阶段。</li><li><b>首任领导班子选举：</b>民主推选会长、秘书长及理事会成员，确立“服务、自律、协调发展”三大核心职能，为行业发展锚定方向。</li></ul></div></div></div>
         <div class="hist-row"><div class="hist-yr"><b>2017—2018</b><span>聚力成长</span></div><div class="hist-card"><div class="hist-gal g1"><a href="assets/history/h03.jpg" target="_blank" title="首届全国标识行业职业技能大赛·山西赛区 1"><img src="assets/history/h03.jpg" alt="首届全国标识行业职业技能大赛·山西赛区 1" loading="lazy"></a></div><div class="hist-body"><h3 style="margin-bottom:6px">聚力成长 · 重要纪事</h3><p style="font-size:11px;color:var(--muted);letter-spacing:1px;margin:0 0 10px">首届全国标识行业职业技能大赛·山西赛区</p><ul><li><b>标准先行，规范行业：</b>规范协会工作活动程序，完善经费管理规范，遵守维护流程规定。</li><li><b>技术赋能，驱动创新：</b>举办首届全国标识行业职业技能大赛·山西赛区“大森林数控杯”职业技能大赛，搭建会员交流桥梁。</li><li><b>诚信体系认定：</b>开展《诚信企业》认定与山西省标识企业资质等级认定，形成行业自律规范与共同遵守的行为准则。</li></ul></div></div></div>
