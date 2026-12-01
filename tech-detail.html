@@ -184,7 +184,7 @@ img{max-width:100%;height:auto}
 *,*::before,*::after{box-sizing:border-box}
 
 /* ---------- 中屏及所有窄于 1600px：核心修复 ---------- */
-@media (max-width:1599px){
+@media (max-width:1919px){
   .page{width:100%!important;max-width:100%;overflow:hidden}
   .wrap{width:calc(100% - 48px)!important;max-width:1480px!important}
   .header{height:auto;min-height:76px;position:relative;background:rgba(14,47,92,.94)}
@@ -270,6 +270,40 @@ img{max-width:100%;height:auto}
   .f-bottom{flex-direction:column;gap:6px;text-align:center;font-size:10px}
   .official-site{padding:12px 16px;font-size:13px;width:100%;justify-content:center}
 }
+
+/* ===== 移动端汉堡菜单（三条横线） ===== */
+.menu-toggle{display:none;width:42px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.42);border-radius:6px;cursor:pointer;flex-shrink:0;padding:0}
+.menu-toggle i{display:block;width:21px;height:2px;background:#fff;border-radius:2px;transition:transform .28s,opacity .2s}
+.menu-toggle[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+@media (max-width:900px){
+  .header .wrap{flex-wrap:nowrap!important;gap:10px!important;justify-content:space-between!important}
+  .brand{width:auto!important;justify-content:flex-start!important;text-align:left!important;flex:1 1 auto;min-width:0}
+  .menu-toggle{display:flex!important}
+  .nav{position:absolute!important;top:100%;left:0;right:0;width:100%!important;
+       display:none!important;flex-direction:column;align-items:stretch;gap:0!important;justify-content:flex-start!important;
+       background:rgba(10,38,74,.98);backdrop-filter:blur(14px);box-shadow:0 20px 40px rgba(3,18,40,.30);
+       padding:6px 0 10px;max-height:calc(100vh - 80px);overflow-y:auto;z-index:60}
+  .nav.open{display:flex!important}
+  .nav>a,.nav>.nav-item>a{display:flex;width:100%;padding:13px 18px!important;font-size:14px!important;
+       letter-spacing:1px!important;color:rgba(255,255,255,.92)!important;border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav a:after{display:none!important}
+  .nav .nav-item{width:100%;height:auto;display:block}
+  .nav .nav-drop{position:static!important;width:100%!important;opacity:1!important;visibility:visible!important;
+       transform:none!important;pointer-events:auto!important;background:rgba(255,255,255,.04)!important;
+       border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+  .nav .nav-drop:before{display:none!important}
+  .nav .nd-list a{display:flex;padding:10px 32px!important;color:rgba(255,255,255,.72)!important;
+       font-size:13px!important;border-bottom:0!important}
+  .nav .nd-list a:hover,.nav .nd-list a.on{color:#E3C68E!important;background:rgba(255,255,255,.05)!important}
+  .nav .nd-list a:before{display:none!important}
+}
+@media (max-width:640px){
+  .menu-toggle{width:38px;height:36px}
+}
 </style>
 </head>
 <body>
@@ -282,12 +316,15 @@ img{max-width:100%;height:auto}
         <span class="logo"><img src="assets/logo_association_vertical.png" alt="山西省标识行业协会"></span>
         <span><span class="cn">山西省标识行业协会</span><span class="en">SHANXI SIGNAGE ASSOCIATION</span></span>
       </a>
+<button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
       <nav class="nav">
         <a href="index_gradient.html">首页</a>
         <a href="about.html">协会概况</a>
-        <a href="member.html">会员服务</a>
         <a href="news.html">新闻动态</a>
-        <a class="on" href="index_gradient.html#tech">技术交流</a><a href="people.html">会员风采</a><a href="contact.html">联系我们</a>
+        <a class="on" href="tech.html">技术交流</a>
+        <a href="member.html">会员服务</a>
+        <a href="people.html">会员风采</a>
+        <a href="contact.html">联系我们</a>
       </nav>
     </div>
   </header>
@@ -296,7 +333,7 @@ img{max-width:100%;height:auto}
   <section class="article-head" id="articleTop">
     <div class="ah-photo"></div><div class="ah-tint"></div><div class="ah-grid"></div>
     <div class="wrap">
-      <div class="crumb"><a href="tech.html">技术交流</a><i>/</i><span>技术工艺</span><i>/</i><span>正文</span></div>
+      <div class="crumb"><a href="tech.html">行业资讯</a><i>/</i><span>技术工艺</span><i>/</i><span>正文</span></div>
       <span class="ah-cat">技术工艺</span>
       <h1>烫金工艺九大问题和解决方法</h1>
       <div class="ah-meta"><span><b>时间</b> 2017-01-19</span><span><b>来源</b> 原站技术栏目</span></div>
@@ -315,10 +352,10 @@ img{max-width:100%;height:auto}
               <div class="cover-cap">技术工艺资料图鉴</div>
             </div>
           </figure>
-<p class="lead">本期资料围绕烫金工艺常见问题展开，属于技术交流栏目“技术工艺”分类的演示详情页。</p><div class="fact-strip"><div><b>技术工艺<small></small></b><span>所属栏目</span></div><div><b>2017-01-19<small></small></b><span>发布日期</span></div><div><b>29<small></small></b><span>资料编号</span></div></div><h2 class="art-h" id="sec1"><span class="hn">一</span>资料信息</h2><p class="art-p">资料名称：烫金工艺九大问题和解决方法。所属栏目：技术工艺。发布日期：2017-01-19。</p><h2 class="art-h" id="sec2"><span class="hn">二</span>图鉴说明</h2><p class="art-p">本页以图鉴形式展示技术资料，聚焦烫金工艺常见问题及对应的处理思路。</p><h2 class="art-h" id="sec3"><span class="hn">三</span>同类资料</h2><ul class="agenda"><li>亚克力标牌丝网印刷环节应注重哪些（2017-01-19）</li><li>激光切割机穿孔的两种方式分析（2017-01-19）</li><li>浅析数码印刷的关键技术（2017-01-19）</li></ul>
-          <div class="art-tags"><span>技术交流</span><span>技术工艺</span><span>烫金工艺</span></div>
+<p class="lead">本期资料围绕烫金工艺常见问题展开，属于行业资讯栏目“技术工艺”分类的演示详情页。</p><div class="fact-strip"><div><b>技术工艺<small></small></b><span>所属栏目</span></div><div><b>2017-01-19<small></small></b><span>发布日期</span></div><div><b>29<small></small></b><span>资料编号</span></div></div><h2 class="art-h" id="sec1"><span class="hn">一</span>资料信息</h2><p class="art-p">资料名称：烫金工艺九大问题和解决方法。所属栏目：技术工艺。发布日期：2017-01-19。</p><h2 class="art-h" id="sec2"><span class="hn">二</span>图鉴说明</h2><p class="art-p">本页以图鉴形式展示技术资料，聚焦烫金工艺常见问题及对应的处理思路。</p><h2 class="art-h" id="sec3"><span class="hn">三</span>同类资料</h2><ul class="agenda"><li>亚克力标牌丝网印刷环节应注重哪些（2017-01-19）</li><li>激光切割机穿孔的两种方式分析（2017-01-19）</li><li>浅析数码印刷的关键技术（2017-01-19）</li></ul>
+          <div class="art-tags"><span>行业资讯</span><span>技术工艺</span><span>烫金工艺</span></div>
           <div class="pager">
-            <a href="tech.html"><em>PREVIOUS</em>← 返回技术交流</a>
+            <a href="tech.html"><em>PREVIOUS</em>← 返回行业资讯</a>
             <a href="tech.html"><em>NEXT</em>更多技术资料 →</a>
           </div>
         </article>
@@ -354,8 +391,8 @@ img{max-width:100%;height:auto}
         <div class="f-since">EST. 2015 · TAIYUAN</div>
       </div></div></div>
       <div class="f-info">
-        <div class="f-col"><h4>快速导航</h4><div class="f-links"><a href="index_gradient.html">协会首页</a><a href="about.html">协会介绍</a><a href="news.html">新闻动态</a><a href="index_gradient.html#service">供求信息</a><a href="member.html">会员服务</a><a href="index_gradient.html#tech">技术交流</a><a href="index_gradient.html#service">广告招募</a><a href="contact.html">联系我们</a></div></div>
-        <div class="f-col"><h4>联系我们</h4><ul class="f-ct"><li><b>地址</b><span>山西省太原市小店区亲贤北街157号</span></li><li><b>电话</b><span>15383613821、15383613823</span></li><li><b>微信/QQ</b><span>2694870406</span></li><li><b>邮箱</b><span>2694870406@qq.com</span></li></ul></div>
+        <div class="f-col"><h4>快速导航</h4><div class="f-links"><a href="index_gradient.html">协会首页</a><a href="about.html">协会介绍</a><a href="news.html">新闻动态</a><a href="index_gradient.html#service">供求信息</a><a href="member.html">会员服务</a><a href="index_gradient.html#tech">行业资讯</a><a href="index_gradient.html#service">广告招募</a><a href="contact.html">联系我们</a></div></div>
+        <div class="f-col"><h4>联系我们</h4><ul class="f-ct"><li><b>地址</b><span>太原市迎泽区迎东广告园3号楼104室</span></li><li><b>电话</b><span>15536996051</span></li></ul></div>
         <div class="f-qr"><h4>微信公众号</h4><div class="qr"><img src="assets/about_qrcode.png" alt="协会微信公众号二维码"></div></div>
       </div>
     </div>
@@ -389,6 +426,27 @@ if(location.search.indexOf('static')>=0) document.body.classList.add('static-exp
     secs.forEach(function(s,i){if(s.offsetTop<=y)idx=i});
     links.forEach(function(a,i){a.classList.toggle('on',i===idx)});
   },{passive:true});
+})();
+
+/* 移动端汉堡菜单：三条横线点击展开/收起 */
+(function(){
+  var btn=document.querySelector('.menu-toggle'), nav=document.querySelector('.header .nav');
+  if(!btn||!nav) return;
+  function close(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=!nav.classList.contains('open');
+    nav.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a'):null;
+    if(a && !a.querySelector('i.caret')) close();
+  });
+  document.addEventListener('click',function(e){
+    if(!nav.contains(e.target)&&!btn.contains(e.target)) close();
+  });
+  window.addEventListener('resize',function(){if(window.innerWidth>900) close()});
 })();
 </script>
 </body>
