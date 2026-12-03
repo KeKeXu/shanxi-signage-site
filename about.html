@@ -160,29 +160,6 @@ body.static-export .nav-drop{opacity:1;visibility:visible;transform:translateX(-
 .orr-note span{font-size:12px;color:var(--body);letter-spacing:1px;display:flex;align-items:center;gap:8px}
 .orr-note i{width:9px;height:9px;border-radius:50%;background:var(--b-600);display:block}
 .orr-note span:last-child i{background:var(--gold)}
-.org-head{font-size:17px;color:var(--b-900);letter-spacing:2px;margin:44px 0 20px;display:flex;align-items:center;gap:12px;position:relative;z-index:2}
-.org-head:before{content:'';width:4px;height:19px;background:var(--gold);border-radius:2px}
-/* 领导班子（复用首页人物卡） */
-.leader-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;z-index:2}
-.person{position:relative;height:320px;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,var(--b-100),#DFEAF8);box-shadow:var(--shadow-s);transition:transform .32s,box-shadow .32s}
-.person{position:relative;display:block;text-decoration:none;cursor:pointer;transition:transform .28s,box-shadow .28s}
-.person:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(30,90,168,.18)}
-.p-more{position:absolute;right:16px;top:16px;font-size:11px;letter-spacing:1px;color:var(--b-600);opacity:0;transition:opacity .25s}
-.person:hover .p-more{opacity:1}
-
-.person:hover{transform:translateY(-7px);box-shadow:var(--shadow-m)}
-.person .p-photo{position:absolute;inset:0;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.person .p-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;position:relative;z-index:1;transition:transform .6s}
-.person:hover .p-photo img{transform:scale(1.05)}
-.person .p-avatar{width:96px;height:96px;border-radius:50%;background:linear-gradient(140deg,var(--b-700),var(--b-500));color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:38px;font-weight:700;letter-spacing:2px;box-shadow:0 12px 28px rgba(30,90,168,.25);position:relative;z-index:2;transform:translateY(-28px)}
-.person .p-role{position:absolute;right:14px;top:14px;z-index:4;background:rgba(255,255,255,.95);color:var(--b-700);font-size:11px;font-weight:700;letter-spacing:1px;padding:6px 12px;border-radius:14px;box-shadow:0 6px 16px rgba(10,40,80,.16)}
-.person .p-body{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:16px 20px 18px;border-radius:0 0 18px 18px;background:rgba(255,255,255,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.78);box-shadow:0 -10px 30px rgba(10,40,80,.12)}
-.person .p-body h4{font-size:17px;color:var(--b-900);letter-spacing:1px}
-.person .p-title{font-size:12.5px;color:var(--gold);margin-top:4px;font-weight:700;letter-spacing:.5px}
-.person .p-info{margin-top:11px;padding-top:11px;border-top:1px solid rgba(30,90,168,.12)}
-.person .p-info div{display:flex;gap:8px;font-size:11.5px;color:var(--body);line-height:1.6}
-.person .p-info div b{color:var(--muted);font-weight:400;flex-shrink:0}
-
 /* ===== 10 FOOTER（与首页完全一致） ===== */
 .footer{background:radial-gradient(900px 380px at 78% 0%,rgba(90,150,225,.16),transparent 72%),linear-gradient(118deg,#0B2A4C 0%,#09233F 46%,#06172D 100%);color:rgba(255,255,255,.68);position:relative;overflow:hidden}
 .footer:before{content:'';position:absolute;inset:0;pointer-events:none;
@@ -281,7 +258,6 @@ img{max-width:100%;height:auto}
   .side-nav{display:none!important}
   .idx-side{width:100%!important;max-width:100%!important;float:none!important}
   /* 首页板块栅格降列 */
-  .chead-deco,.bg-art{display:none!important}
   .quick{padding:0 14px;gap:10px}
 }
 
@@ -403,7 +379,6 @@ img{max-width:100%;height:auto}
   .intro-lead{grid-template-columns:1fr!important;gap:26px!important}
   .timeline{grid-template-columns:repeat(2,1fr)!important;row-gap:28px}
   .timeline:before{display:none}
-  .leader-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
 }
 @media (max-width:640px){
   .intro-lead{grid-template-columns:1fr!important}
@@ -416,7 +391,6 @@ img{max-width:100%;height:auto}
   .tl-item .yr{font-size:18px}
   .tl-item b{font-size:12px}
   .tl-item p{font-size:11px;line-height:1.6}
-  .leader-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 }
 
 
@@ -470,6 +444,10 @@ img{max-width:100%;height:auto}
   .hist-gal.g2,.hist-gal.g3,.hist-gal.g4{grid-template-columns:repeat(2,1fr)}
   .hist-body{padding:14px 15px}
   .hist-body h3{font-size:15px}
+}
+
+@media (max-width:640px){
+  .chead-deco,.bg-art{display:none!important}
 }
 </style>
 </head>
@@ -612,10 +590,6 @@ img{max-width:100%;height:auto}
         </svg>
         <div class="orr-note"><span><i></i>结构依据《山西省标识行业协会介绍（详细版）》中的组织架构图整理</span></div>
       </div>
-      <div class="org-head">第三届领导班子</div>
-      <div class="leader-grid" id="leaderGrid">
-        <!-- 人物卡由 JS 渲染，复用首页真实头像 -->
-      </div>
     </div>
   </section>
 
@@ -689,25 +663,6 @@ if(location.search.indexOf('static')>=0) document.body.classList.add('static-exp
     });
   }
   place(); window.addEventListener('load',place); window.addEventListener('resize',place);
-})();
-
-/* 第三届领导班子：复用首页真实头像与资料 */
-var leaders=[
-  {n:'李 俊',id:'lijun',r:'会长',t:'会长 · 太原市天河标识有限公司',img:'assets/leader_lijun.jpg',e:'太原市天河标识有限公司',a:'太原市高新区长治路249号619室'},
-  {n:'雷 晶',id:'leijing',r:'秘书长',t:'秘书长 · 山西省标识行业协会',img:'',e:'山西省标识行业协会秘书处',a:'太原市迎泽区迎东广告园3号楼104室'},
-  {n:'刘国耀',id:'liuguoyao',r:'副秘书长',t:'副秘书长 · 国华电子器材经销部',img:'assets/leader_liuguoyao.jpg',e:'国华电子器材经销部',a:'太原市迎泽区新建路42号-7'},
-  {n:'郭国立',id:'guoguoli',r:'执行会长',t:'执行会长 · 太原市泰和国力广告有限公司',img:'assets/leader_guoguoli.jpg',e:'太原市泰和国力广告有限公司',a:'太原市小店区亲贤北街茂业天地三号楼'},
-  {n:'林 柱',id:'linzhu',r:'副会长',t:'副会长 · 山西典亮科技有限公司',img:'assets/leader_linzhu.jpg',e:'山西典亮科技有限公司',a:'太原市迎泽区建设南路73号中正悦湾'},
-  {n:'郭海龙',id:'guohailong',r:'副会长',t:'副会长 · 山西极目标识设计制作股份有限公司',img:'assets/leader_guohailong.jpg',e:'山西极目标识设计制作股份有限公司',a:'临汾市秦蜀路40号'},
-  {n:'郑文君',id:'zhengwenjun',r:'副会长',t:'副会长 · 阳泉正是电器有限公司',img:'assets/leader_zhengwenjun.jpg',e:'阳泉正是电器有限公司',a:'阳泉市城区晋东化工厂内'},
-  {n:'彭支林',id:'pengzhilin',r:'副会长',t:'副会长 · 太原市森奥标识设计制作有限公司',img:'assets/leader_pengzhilin.jpg',e:'太原市森奥标识设计制作有限公司',a:'太原市小店区体育路亲贤苑1号楼'}
-];
-(function(){
-  var g=document.getElementById('leaderGrid'); if(!g) return;
-  g.innerHTML=leaders.map(function(p){
-    var photo=p.img?'<div class="p-photo has-photo"><img src="'+p.img+'" alt="'+p.n.replace(/ /g,'')+'"></div>':'<div class="p-photo"><div class="p-avatar">'+p.n.charAt(0)+'</div></div>';
-    return '<a class="person" href="member-detail.html?id='+p.id+'" title="查看 '+p.n.replace(/ /g,'')+' 详情">'+photo+'<div class="p-role">'+p.r+'</div><div class="p-body"><h4>'+p.n+'</h4><div class="p-title">'+p.t+'</div><div class="p-info"><div><b>企业</b><span>'+p.e+'</span></div><div><b>地址</b><span>'+p.a+'</span></div></div></div><span class="p-more">查看详情 ↗</span></a>';
-  }).join('');
 })();
 
 /* 子栏目锚点 + 侧边索引：滚动高亮与平滑滚动 */
